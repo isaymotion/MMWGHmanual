@@ -688,7 +688,7 @@
     if (b.p) return '<p>' + rich(b.p) + '</p>';
     if (b.note) return '<p class="sec-note">' + rich(b.note) + '</p>';
     if (b.ul) return '<ul>' + b.ul.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>';
-    if (b.ol) return '<ol>' + b.ol.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ol>';
+    if (b.ol) return '<ol' + (b.start ? ' start="' + (+b.start) + '"' : '') + '>' + b.ol.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ol>';
     if (b.fig) return '<figure class="fig"><img src="' + esc(b.fig) + '" alt="' + esc((b.cap || '').split('.').slice(0, 2).join('.')) + '" loading="lazy" decoding="async">' + (b.cap ? '<figcaption>' + rich(b.cap) + '</figcaption>' : '') + '</figure>';
     if (b.pfig) {
       var src = PRIV.images[b.pfig];
