@@ -120,6 +120,7 @@
     { label: 'Saved', tkey: 'nav.saved', href: '#/saved', icon: 'mark', group: 'Start', tile: false },
     /* one entry per manual section and the appendices are added by manualNav() below */
     { label: 'Private data', href: '#/private', icon: 'lock', group: 'App', tile: false },
+    { label: 'What changed', href: '#/changes', icon: 'info', group: 'App', tile: false },
     { label: 'What’s new', tkey: 'nav.whatsNew', href: '#/whats-new', icon: 'news', group: 'App', tile: false, badge: 'news' },
     { label: 'About', tkey: 'nav.about', href: '#/about', icon: 'info', group: 'App', tile: false }
   ];
@@ -494,6 +495,7 @@
     var unseen = {};
     unseenNews().forEach(function (e) { unseen[String(e.version)] = true; });
     var html = '<div class="wrap page news"><header class="page__head"><h1>' + esc(t('nav.whatsNew')) + '</h1><p>' + esc(t('news.intro1')) + '<span class="news__new">' + esc(t('news.new')) + '</span>' + esc(t('news.intro2')) + '</p></header>' +
+      '<a class="card news-strip" href="#/changes"><strong>What changed from the printed manual</strong><span class="muted">Roster update, spelling fixes, and items kept as printed.</span></a>' +
       CHANGELOG.map(function (e) {
         var isNew = !!unseen[String(e.version)];
         return '<article class="news__entry' + (isNew ? ' is-new' : '') + '"><div class="news__date"><time datetime="' + esc(e.date) + '">' + esc(fmtDate(e.date)) + '</time><span class="news__ver">' + esc(tf('news.version', { v: e.version })) + '</span>' + (isNew ? '<span class="news__new">' + esc(t('news.new')) + '</span>' : '') + '</div>' +
@@ -517,7 +519,7 @@
   VIEWS.about = function () {
     var sizes = TEXT_SIZES.map(function (z) { return [z[0], t(z[1])]; });
     return '<div class="wrap page"><header class="page__head"><h1>' + esc(t('nav.about')) + '</h1><p>' + esc(META.tagline || '') + '</p></header>' +
-      '<div class="prose"><p><strong>' + esc(APP_NAME) + '</strong> · ' + esc(t('about.version')) + ' ' + esc(META.version || '') + '</p><p>' + esc(ATTRIBUTION) + '</p></div>' +
+      '<div class="prose"><p><strong>' + esc(APP_NAME) + '</strong> · ' + esc(t('about.version')) + ' ' + esc(META.version || '') + '</p><p>' + esc(ATTRIBUTION) + '</p><p>Content: MMWGH PPMH-RTP Manual 2026 (Version 4), with a few updates and corrections. <a href="#/changes">See what changed from the printed manual</a>.</p></div>' +
       '<h2>' + esc(t('about.settings')) + '</h2><div class="card">' +
         segGroup('lang', t('about.language'), [['en', t('about.langEn')], ['tl', t('about.langTl')]], lang) +
         segGroup('theme', t('theme.title'), [['auto', t('theme.auto')], ['light', t('theme.light')], ['dark', t('theme.dark')]], getTheme()) +
@@ -1056,6 +1058,7 @@
     if (!QUIZ.length) return '<div class="wrap page"><header class="page__head"><h1>Quiz</h1></header><div class="empty"><h2>Coming soon</h2></div></div>';
     if (key) {
       var set = findSet(key);
+      if (!set && key === 'missed') return '<div class="wrap page quiz"><p class="crumb"><a href="#/quiz">Quiz</a> / Review missed</p><div class="empty"><h2>Nothing to review</h2><p>No questions are marked as missed right now. Questions you get wrong appear here.</p><p><a class="btn btn--solid" href="#/quiz">All quizzes</a></p></div></div>';
       if (!set) return missingView();
       if (!RUN || RUN.set !== key || RUN.done) startRun(set);
       return '<div class="wrap page quiz"><p class="crumb"><a href="#/quiz">Quiz</a> / ' + esc(set.label) + '</p><div id="quiz-run">' + runHtml() + '</div></div>';
@@ -1147,6 +1150,24 @@
   };
 
   /* ----- Saved: bookmarks + notes ----- */
+  /* ===== What changed: where the app differs from the printed manual (data/changes.js) ===== */
+  TITLES.changes = 'What changed from the printed manual';
+  VIEWS.changes = function () {
+    var C = window.MANUAL_CHANGES || { updated: [], fixed: [], asPrinted: [] };
+    function group(title, lead, list) {
+      return '<h2>' + esc(title) + '</h2><p class="muted">' + esc(lead) + '</p>' + list.map(function (x) {
+        return '<div class="row chg-row"><span><h3>' + (x.href ? '<a href="' + esc(x.href) + '">' + esc(x.where) + '</a>' : esc(x.where)) + '</h3><p>' + esc(x.text) + '</p></span></div>';
+      }).join('');
+    }
+    return '<div class="wrap page"><header class="page__head"><h1>What changed</h1><p>' + esc(C.intro || '') + '</p></header>' +
+      group('Brought up to date', 'Changed on purpose so the app matches the program today.', C.updated) +
+      group('Spelling slips corrected', 'Obvious misspellings fixed; the meaning is unchanged.', C.fixed) +
+      group('Kept as printed', 'These look inconsistent but are shown exactly as printed while the program checks them. If in doubt, ask the Training Officer.', C.asPrinted) +
+      '<p class="news__note">Last checked ' + esc(fmtDate(C.asOf || '')) + '. Spotted another difference? Email <a href="mailto:isaymotion@gmail.com">isaymotion@gmail.com</a>.</p>' +
+      '<p><a class="btn" href="#/whats-new">' + esc(t('nav.whatsNew')) + '</a> <a class="btn" href="#/contents">Contents</a></p></div>';
+  };
+  SEARCH_INDEX.push({ title: 'What changed from the printed manual', text: 'Differences from the printed manual: roster updated to January 2027, spelling corrections, items kept as printed, inconsistencies, errata.', href: '#/changes', kind: 'App' });
+
   TITLES.saved = 'Saved';
   VIEWS.saved = function () {
     var m = marks(), n = notes(), noteIds = ALL_SECS.filter(function (s) { return n[s.id]; });

@@ -4,6 +4,17 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.16.0',
+    date: '2026-12-12',
+    title: "What changed from the printed manual, and a final check",
+    items: [
+      { type: 'feature', text: "What changed: a new page listing every place where the app differs from the printed manual. It covers the January 2027 roster update, the spelling slips that were corrected, and the items kept exactly as printed while the program checks them. Find it under What’s new, About, or the menu.", href: '#/changes' },
+      { type: 'update', text: "Offline: the original form pages (Appendices III and V) are now saved for offline use the first time you open the app, not only after you view them." },
+      { type: 'fix', text: "Quiz: “Review missed” now says “Nothing to review” instead of “Page not found” when you have no missed questions.", href: '#/quiz' },
+      { type: 'update', text: "Final check of the whole app: every page in light and dark mode, search, offline use and printing." }
+    ]
+  },
+  {
     version: '1.15.2',
     date: '2026-12-12',
     title: "Kaplan Quiz Bee in My residency",
