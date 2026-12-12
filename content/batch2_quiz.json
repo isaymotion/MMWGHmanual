@@ -1,0 +1,1322 @@
+[
+ {
+  "id": "qz-s06-01",
+  "sec": "s06",
+  "sub": "6.1",
+  "level": 1,
+  "q": "How long is the MMWGH residency training program?",
+  "options": [
+   "Two years",
+   "Three years",
+   "Four years",
+   "Five years"
+  ],
+  "answer": 1,
+  "why": "The program is a three (3) year residency in Psychiatry and Public Mental Health."
+ },
+ {
+  "id": "qz-s06-02",
+  "sec": "s06",
+  "sub": "6.1",
+  "level": 1,
+  "q": "Which educational framework is the program built upon?",
+  "options": [
+   "Outcome-Based Education (OBE)",
+   "Problem-Based Learning",
+   "Competency-Free Apprenticeship",
+   "Case-Method Teaching"
+  ],
+  "answer": 0,
+  "why": "Section 6.1 states the program is built upon an Outcome-Based Education framework."
+ },
+ {
+  "id": "qz-s06-03",
+  "sec": "s06",
+  "sub": "6.1",
+  "level": 2,
+  "q": "Which law mandates culture- and gender-sensitive, rights- and recovery-based, deinstitutionalized services in the specific objectives?",
+  "options": [
+   "RA 6713",
+   "RA 11223",
+   "RA 9165",
+   "RA 11036 (Mental Health Act of 2018)"
+  ],
+  "answer": 3,
+  "why": "Specific objective 2 cites RA 11036 (Mental Health Act of 2018)."
+ },
+ {
+  "id": "qz-s06-04",
+  "sec": "s06",
+  "sub": "6.1",
+  "level": 2,
+  "q": "How many specific objectives does the program have?",
+  "options": [
+   "Three",
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "answer": 2,
+  "why": "Section 6.1 lists five specific objectives."
+ },
+ {
+  "id": "qz-s06-05",
+  "sec": "s06",
+  "sub": "6.2",
+  "level": 1,
+  "q": "How many Prescribed Learning Outcomes (PLOs) are listed?",
+  "options": [
+   "Eight",
+   "Ten",
+   "Twelve",
+   "Eleven"
+  ],
+  "answer": 1,
+  "why": "Table 6.2.1 lists PLO 1–10."
+ },
+ {
+  "id": "qz-s06-06",
+  "sec": "s06",
+  "sub": "6.2",
+  "level": 2,
+  "q": "PLO 10 is which core competency?",
+  "options": [
+   "Practice the principles of social accountability",
+   "Engage in research activities",
+   "Demonstrate clinical competence",
+   "Utilize systems-based approach to healthcare"
+  ],
+  "answer": 0,
+  "why": "PLO 10 is social accountability (relevance, equity, quality, cost effectiveness)."
+ },
+ {
+  "id": "qz-s06-07",
+  "sec": "s06",
+  "sub": "6.2",
+  "level": 3,
+  "q": "The PLOs are based on which CHED issuance?",
+  "options": [
+   "Memorandum No. 17, series of 2010",
+   "Memorandum No. 01, series of 2017",
+   "Memorandum No. 18, series of 2026",
+   "Memorandum No. 18, series of 2016"
+  ],
+  "answer": 3,
+  "why": "Section 6.2 cites CHED memorandum no. 18, series of 2016."
+ },
+ {
+  "id": "qz-s06-08",
+  "sec": "s06",
+  "sub": "6.2",
+  "level": 2,
+  "q": "The coded objectives WPA 1a–5b come from which body?",
+  "options": [
+   "Philippine Psychiatric Association",
+   "Commission on Higher Education",
+   "World Psychiatric Association",
+   "Civil Service Commission"
+  ],
+  "answer": 2,
+  "why": "Table 6.2.2 is adapted from the WPA framework for training psychiatrists."
+ },
+ {
+  "id": "qz-s06-09",
+  "sec": "s06",
+  "sub": "6.3",
+  "level": 1,
+  "q": "How many Intended Learning Outcomes (ILOs) does the MMWGH PPMH-RTP have?",
+  "options": [
+   "Ten",
+   "Twelve",
+   "Eight",
+   "Fifteen"
+  ],
+  "answer": 1,
+  "why": "Table 6.3.1 lists ILO1–ILO12."
+ },
+ {
+  "id": "qz-s06-10",
+  "sec": "s06",
+  "sub": "6.3",
+  "level": 2,
+  "q": "The ILOs were guided by the PPA vision to produce which kind of psychiatrists?",
+  "options": [
+   "LEADERS",
+   "SPECIALISTS",
+   "CHAMPIONS",
+   "PIONEERS"
+  ],
+  "answer": 0,
+  "why": "Section 6.3 says the outcomes are guided by the PPA vision to produce LEADERS."
+ },
+ {
+  "id": "qz-s06-11",
+  "sec": "s06",
+  "sub": "6.3",
+  "level": 2,
+  "q": "Which ILO focuses on clinical supervision and peer-to-peer mentorship of junior trainees?",
+  "options": [
+   "ILO3",
+   "ILO8",
+   "ILO12",
+   "ILO11"
+  ],
+  "answer": 3,
+  "why": "ILO11 covers pedagogical skills, supervision and mentorship."
+ },
+ {
+  "id": "qz-s06-12",
+  "sec": "s06",
+  "sub": "6.3",
+  "level": 2,
+  "q": "Which ILO focuses on innovative, translational and policy-relevant research?",
+  "options": [
+   "ILO4",
+   "ILO7",
+   "ILO8",
+   "ILO10"
+  ],
+  "answer": 2,
+  "why": "ILO8 is about advancing psychiatric practice through research."
+ },
+ {
+  "id": "qz-s06-13",
+  "sec": "s06",
+  "sub": "6.3",
+  "level": 3,
+  "q": "Which PPA LEADERS attribute is assigned to ILO11?",
+  "options": [
+   "Researcher",
+   "Educator",
+   "Advocate",
+   "Diagnostician"
+  ],
+  "answer": 1,
+  "why": "Table 6.3.2 aligns ILO11 with Educator."
+ },
+ {
+  "id": "qz-s06-14",
+  "sec": "s06",
+  "sub": "6.3",
+  "level": 3,
+  "q": "Which ILO is aligned with the Researcher attribute?",
+  "options": [
+   "ILO8",
+   "ILO2",
+   "ILO6",
+   "ILO11"
+  ],
+  "answer": 0,
+  "why": "Table 6.3.2 aligns ILO8 with Researcher."
+ },
+ {
+  "id": "qz-s06-15",
+  "sec": "s06",
+  "sub": "6.4",
+  "level": 1,
+  "q": "How many domains make up the curriculum components?",
+  "options": [
+   "Three",
+   "Four",
+   "Six",
+   "Five"
+  ],
+  "answer": 3,
+  "why": "Basic, Subspecialty, Clinical Rotation, Special and Public Mental Health courses."
+ },
+ {
+  "id": "qz-s06-16",
+  "sec": "s06",
+  "sub": "6.4",
+  "level": 1,
+  "q": "Which is NOT one of the curriculum domains?",
+  "options": [
+   "Basic Courses",
+   "Special Courses",
+   "Research Fellowship Courses",
+   "Clinical Rotation Courses"
+  ],
+  "answer": 2,
+  "why": "The five domains are Basic, Subspecialty, Clinical Rotation, Special and Public Mental Health."
+ },
+ {
+  "id": "qz-s06-17",
+  "sec": "s06",
+  "sub": "6.4",
+  "level": 2,
+  "q": "Which course is listed under Subspecialty Courses?",
+  "options": [
+   "Behavioral Medicine",
+   "Toxicology",
+   "Psychiatric Emergencies",
+   "Administrative Psychiatry"
+  ],
+  "answer": 1,
+  "why": "Toxicology is a subspecialty course; the others are Basic or Special."
+ },
+ {
+  "id": "qz-s06-18",
+  "sec": "s06",
+  "sub": "6.4",
+  "level": 2,
+  "q": "Which is a Special Course?",
+  "options": [
+   "Pedagogy & Andragogy",
+   "Geriatric Psychiatry",
+   "Mood Disorders",
+   "Emergency Room Rotation"
+  ],
+  "answer": 0,
+  "why": "Special Courses include Pedagogy & Andragogy."
+ },
+ {
+  "id": "qz-s06-19",
+  "sec": "s06",
+  "sub": "6.4",
+  "level": 2,
+  "q": "Which program is part of the Public Mental Health Course?",
+  "options": [
+   "Cognitive Behavior Therapy Intensive",
+   "Parent Management Training Series",
+   "Transplant Psychiatry Module",
+   "Katatagan Plus Community-Based Resilience Building Program"
+  ],
+  "answer": 3,
+  "why": "Katatagan Plus is a Public Mental Health subcourse."
+ },
+ {
+  "id": "qz-s06-20",
+  "sec": "s06",
+  "sub": "6.4",
+  "level": 3,
+  "q": "Where is the complete set of course syllabi found?",
+  "options": [
+   "Section 6.5 only",
+   "Appendix V",
+   "Appendix I",
+   "The Evaluation Forms appendix"
+  ],
+  "answer": 2,
+  "why": "Table 6.4.2 refers to Appendix I for complete syllabi."
+ },
+ {
+  "id": "qz-s06-21",
+  "sec": "s06",
+  "sub": "6.5",
+  "level": 1,
+  "q": "What is the expected outcome of the first year?",
+  "options": [
+   "The Expert Clinician",
+   "An Adept Clinician",
+   "The Public Psychiatrist",
+   "The Research Scholar"
+  ],
+  "answer": 1,
+  "why": "Table 6.5 labels First Year as An Adept Clinician."
+ },
+ {
+  "id": "qz-s06-22",
+  "sec": "s06",
+  "sub": "6.5",
+  "level": 1,
+  "q": "What is the expected outcome of the third year?",
+  "options": [
+   "The Public Psychiatrist",
+   "An Adept Clinician",
+   "The Expert Clinician",
+   "The Hospital Administrator"
+  ],
+  "answer": 0,
+  "why": "Third Year is The Public Psychiatrist (Public Psychiatry)."
+ },
+ {
+  "id": "qz-s06-23",
+  "sec": "s06",
+  "sub": "6.5",
+  "level": 1,
+  "q": "Which prevention tier is the public mental health competency of the first year?",
+  "options": [
+   "Primary prevention",
+   "Secondary prevention",
+   "Quaternary prevention",
+   "Tertiary prevention"
+  ],
+  "answer": 3,
+  "why": "First Year is tied to Tertiary Prevention."
+ },
+ {
+  "id": "qz-s06-24",
+  "sec": "s06",
+  "sub": "6.5",
+  "level": 2,
+  "q": "Which prevention tier belongs to the second year?",
+  "options": [
+   "Tertiary prevention",
+   "Primary prevention",
+   "Secondary prevention",
+   "Universal prevention"
+  ],
+  "answer": 2,
+  "why": "Table 6.5 pairs Second Year with Secondary Prevention."
+ },
+ {
+  "id": "qz-s06-25",
+  "sec": "s06",
+  "sub": "6.5",
+  "level": 2,
+  "q": "Which year level is tied to primary prevention?",
+  "options": [
+   "First year",
+   "Third year",
+   "Second year",
+   "All year levels equally"
+  ],
+  "answer": 1,
+  "why": "Third Year is Primary Prevention."
+ },
+ {
+  "id": "qz-s06-26",
+  "sec": "s06",
+  "sub": "6.5.1",
+  "level": 1,
+  "q": "Where does a first-year resident rotate?",
+  "options": [
+   "Acute crisis intervention unit, chronic wards and outpatient unit",
+   "Emergency room, forensic unit and geriatric unit",
+   "Community health centers only",
+   "Consultation-liaison and toxicology services"
+  ],
+  "answer": 0,
+  "why": "6.5.1 names the crisis unit, chronic wards and outpatient unit."
+ },
+ {
+  "id": "qz-s06-27",
+  "sec": "s06",
+  "sub": "6.5.1",
+  "level": 2,
+  "q": "Which is a prerequisite for first-year training?",
+  "options": [
+   "Completion of a psychiatry fellowship",
+   "Two years of prior psychiatry practice",
+   "A published research manuscript",
+   "A medical degree and a PRC physician license"
+  ],
+  "answer": 3,
+  "why": "The first-year prerequisite is a Medical Degree and PRC Physician License, among other qualities."
+ },
+ {
+  "id": "qz-s06-28",
+  "sec": "s06",
+  "sub": "6.5.1",
+  "level": 2,
+  "q": "Which rotation is part of the first-year syllabus?",
+  "options": [
+   "Forensic Psychiatry",
+   "Geriatric Psychiatry",
+   "Admission & Crisis Intervention",
+   "Addiction Psychiatry"
+  ],
+  "answer": 2,
+  "why": "First-year rotations: Admission & Crisis Intervention, Ward Inpatient, Outpatient Service."
+ },
+ {
+  "id": "qz-s06-29",
+  "sec": "s06",
+  "sub": "6.5.2",
+  "level": 2,
+  "q": "What does a second-year resident's training emphasize?",
+  "options": [
+   "Primarily supervising junior residents",
+   "Further frontline services and deeper exposure to subspecialty cases",
+   "Community policy-making",
+   "Orientation to the hospital"
+  ],
+  "answer": 1,
+  "why": "6.5.2 describes further frontline services and subspecialty exposure."
+ },
+ {
+  "id": "qz-s06-30",
+  "sec": "s06",
+  "sub": "6.5.2",
+  "level": 2,
+  "q": "Which prerequisite applies to entering the second year?",
+  "options": [
+   "Passing the first-year assessments",
+   "Passing the Philippine Psychiatric Association board",
+   "Completing a case report",
+   "Completing a 12-month extension"
+  ],
+  "answer": 0,
+  "why": "The second-year prerequisite includes successfully passing the first-year assessments."
+ },
+ {
+  "id": "qz-s06-31",
+  "sec": "s06",
+  "sub": "6.5.2",
+  "level": 3,
+  "q": "Which rotation is in the second-year syllabus?",
+  "options": [
+   "Geriatric Psychiatry Rotation",
+   "Ward Inpatient Rotation",
+   "Liaison Psychiatry",
+   "Forensic Psychiatry Rotation"
+  ],
+  "answer": 3,
+  "why": "Second-year rotations: Outpatient, Addiction, Consultation and Forensic."
+ },
+ {
+  "id": "qz-s06-32",
+  "sec": "s06",
+  "sub": "6.5.3",
+  "level": 1,
+  "q": "Which responsibility is added in the third year?",
+  "options": [
+   "Passing the pre-residency program",
+   "Working only in the outpatient unit",
+   "Supervising junior residents",
+   "Learning basic interviewing"
+  ],
+  "answer": 2,
+  "why": "Third-year residents assume supervisory responsibilities guiding junior residents."
+ },
+ {
+  "id": "qz-s06-33",
+  "sec": "s06",
+  "sub": "6.5.3",
+  "level": 2,
+  "q": "Which subject is taught in the third year?",
+  "options": [
+   "Behavioral Medicine",
+   "Geriatric Psychiatry",
+   "Medical Toxicology",
+   "Normality and Human Development"
+  ],
+  "answer": 1,
+  "why": "Geriatric Psychiatry is the first course of the third-year syllabus."
+ },
+ {
+  "id": "qz-s06-34",
+  "sec": "s06",
+  "sub": "6.5.3",
+  "level": 3,
+  "q": "Which psychotherapy topics are taught in the third year?",
+  "options": [
+   "Group therapy and couples therapy",
+   "CBT and IPT",
+   "DBT and family therapy",
+   "Supportive and psychodynamic therapy"
+  ],
+  "answer": 0,
+  "why": "Table 6.5.3 lists group therapy and couples therapy."
+ },
+ {
+  "id": "qz-s06-35",
+  "sec": "s06",
+  "sub": "6.5.3",
+  "level": 2,
+  "q": "Which prerequisite is stated for the third year?",
+  "options": [
+   "A completed extension period",
+   "Two published research papers",
+   "A Certificate of Attendance",
+   "Willingness to be developed into a public psychiatrist"
+  ],
+  "answer": 3,
+  "why": "The third-year prerequisite includes willingness to be developed into a public psychiatrist."
+ },
+ {
+  "id": "qz-s07-01",
+  "sec": "s07",
+  "sub": "7.1.3",
+  "level": 1,
+  "q": "How long is the mandatory pre-residency program?",
+  "options": [
+   "One week",
+   "One month",
+   "Two weeks",
+   "Six months"
+  ],
+  "answer": 2,
+  "why": "Applicants undergo a two-week pre-residency program."
+ },
+ {
+  "id": "qz-s07-02",
+  "sec": "s07",
+  "sub": "7.1.2",
+  "level": 2,
+  "q": "Which office first screens the applicants' submitted documents?",
+  "options": [
+   "Hospital Medical Credentialing Committee",
+   "Human Resource Management Unit",
+   "Training Committee",
+   "Legal Unit"
+  ],
+  "answer": 1,
+  "why": "HRMU screens first; qualified applications then go to the credentialing committee."
+ },
+ {
+  "id": "qz-s07-03",
+  "sec": "s07",
+  "sub": "7.1.3.1",
+  "level": 2,
+  "q": "What is the pre-resident Duty Status schedule?",
+  "options": [
+   "24 hours at the Acute Crisis Intervention Unit & Admitting",
+   "8:00 AM–5:00 PM at the Outpatient Unit",
+   "8:00 AM–5:00 PM at the Wards",
+   "12 hours at the Emergency Room"
+  ],
+  "answer": 0,
+  "why": "Duty Status is 24 hours at the Acute Crisis Intervention Unit & Admitting."
+ },
+ {
+  "id": "qz-s07-04",
+  "sec": "s07",
+  "sub": "7.1.3.1",
+  "level": 2,
+  "q": "Who monitors pre-residents' attendance at the daily Admitting Conference and Endorsements?",
+  "options": [
+   "The Training Officer",
+   "The Medical Center Chief",
+   "The HR unit",
+   "The chief resident"
+  ],
+  "answer": 3,
+  "why": "Attendance is actively monitored by the chief resident."
+ },
+ {
+  "id": "qz-s07-05",
+  "sec": "s07",
+  "sub": "7.1.3.2",
+  "level": 1,
+  "q": "Which pre-residency evaluation components carry the highest weight (25% each)?",
+  "options": [
+   "Credentials and Written Examination",
+   "Case Presentation and Written Examination",
+   "Consultant's Interview and Rotation Clinical Performance & Professionalism",
+   "Credentials and Consultant's Interview"
+  ],
+  "answer": 2,
+  "why": "Interview 25% and rotation performance 25%; case/didactics 20%, credentials 15%, written 15%."
+ },
+ {
+  "id": "qz-s07-06",
+  "sec": "s07",
+  "sub": "7.1.3.2",
+  "level": 2,
+  "q": "What weight does the pre-residency Written Examination carry?",
+  "options": [
+   "10%",
+   "15%",
+   "20%",
+   "25%"
+  ],
+  "answer": 1,
+  "why": "The written examination is 15% of the matrix."
+ },
+ {
+  "id": "qz-s07-07",
+  "sec": "s07",
+  "sub": "7.1.3.2",
+  "level": 3,
+  "q": "The two 30-minute didactic lectures in the pre-residency are worth how much?",
+  "options": [
+   "10%",
+   "5%",
+   "15%",
+   "20%"
+  ],
+  "answer": 0,
+  "why": "Case presentation (10%) and two didactic lectures (10%) make up the 20% component."
+ },
+ {
+  "id": "qz-s07-08",
+  "sec": "s07",
+  "sub": "7.1.3.3",
+  "level": 2,
+  "q": "Which is part of the final selection phase after the two-week pre-residency?",
+  "options": [
+   "Third written examination",
+   "A research defense",
+   "A 12-month probation",
+   "Hospital Personnel Selection Board interview"
+  ],
+  "answer": 3,
+  "why": "The final phase includes the HPSB interview, psychological testing and neuropsychiatric evaluation."
+ },
+ {
+  "id": "qz-s07-09",
+  "sec": "s07",
+  "sub": "7.1.3.3",
+  "level": 2,
+  "q": "At what level do transferees from other institutions enter the program?",
+  "options": [
+   "The level matching their prior training",
+   "Second year, with no probation",
+   "First-year level, with six-month probation",
+   "Third year, with three-month probation"
+  ],
+  "answer": 2,
+  "why": "Transferees enter at first year regardless of previous level, with mandatory six-month probation."
+ },
+ {
+  "id": "qz-s07-10",
+  "sec": "s07",
+  "sub": "7.2.1",
+  "level": 1,
+  "q": "How long is the probationary period for incoming first-year residents?",
+  "options": [
+   "Three months",
+   "Six months",
+   "One year",
+   "Two years"
+  ],
+  "answer": 1,
+  "why": "A six-month probationary period is enforced per CSC standards."
+ },
+ {
+  "id": "qz-s07-11",
+  "sec": "s07",
+  "sub": "7.2.1",
+  "level": 2,
+  "q": "What decision threshold applies to the viva voce on a probationary resident?",
+  "options": [
+   "Majority (50% + 1) of the Psychiatry Consultants Core Group",
+   "Unanimous vote of consultants",
+   "Two-thirds of consultants",
+   "Decision of the Chief Resident alone"
+  ],
+  "answer": 0,
+  "why": "The viva voce requires a majority decision (50% + 1)."
+ },
+ {
+  "id": "qz-s07-12",
+  "sec": "s07",
+  "sub": "7.2.1",
+  "level": 2,
+  "q": "Who takes definitive action on the consultants' recommendation for a probationary resident?",
+  "options": [
+   "Training Officer",
+   "Chief Resident",
+   "Head of the Legal Unit",
+   "Medical Center Chief"
+  ],
+  "answer": 3,
+  "why": "The final recommendation is submitted to the Medical Center Chief for definitive action."
+ },
+ {
+  "id": "qz-s07-13",
+  "sec": "s07",
+  "sub": "7.2.1.1",
+  "level": 1,
+  "q": "How often must a resident satisfactorily pass the IPCR?",
+  "options": [
+   "Every month",
+   "Every year",
+   "Every six months",
+   "Every two years"
+  ],
+  "answer": 2,
+  "why": "Residents must pass the IPCR every six months per CSC mandates."
+ },
+ {
+  "id": "qz-s07-14",
+  "sec": "s07",
+  "sub": "7.2.1.1",
+  "level": 2,
+  "q": "How often do immediate supervisors evaluate residents using the RCEF?",
+  "options": [
+   "Once a year",
+   "Twice a year",
+   "Every month",
+   "Every quarter"
+  ],
+  "answer": 1,
+  "why": "Supervisors evaluate residents twice a year with the RCEF."
+ },
+ {
+  "id": "qz-s07-15",
+  "sec": "s07",
+  "sub": "7.2.1.1",
+  "level": 2,
+  "q": "The 360-degree evaluation is conducted how often?",
+  "options": [
+   "Annually",
+   "Every six months",
+   "Every bimester",
+   "Only before graduation"
+  ],
+  "answer": 0,
+  "why": "A comprehensive 360-degree evaluation is done annually."
+ },
+ {
+  "id": "qz-s07-16",
+  "sec": "s07",
+  "sub": "7.2.1.2",
+  "level": 1,
+  "q": "When is the Annual Comprehensive Written Examination held?",
+  "options": [
+   "First Monday of October",
+   "Last Friday of December",
+   "Second Friday of October",
+   "Second Friday of November"
+  ],
+  "answer": 3,
+  "why": "It is conducted strictly on the second Friday of November."
+ },
+ {
+  "id": "qz-s07-17",
+  "sec": "s07",
+  "sub": "7.2.1.2",
+  "level": 2,
+  "q": "When are the annual oral examinations conducted?",
+  "options": [
+   "Between January and February",
+   "Between June and July",
+   "Between October and November",
+   "In December only"
+  ],
+  "answer": 2,
+  "why": "Oral exams are held annually between October and November."
+ },
+ {
+  "id": "qz-s07-18",
+  "sec": "s07",
+  "sub": "7.2.1.3",
+  "level": 1,
+  "q": "What is the minimum passing grade for the written exams (average), oral exam and Grand Rounds?",
+  "options": [
+   "70%",
+   "75%",
+   "80%",
+   "85%"
+  ],
+  "answer": 1,
+  "why": "Each of the three domains requires at least 75%."
+ },
+ {
+  "id": "qz-s07-19",
+  "sec": "s07",
+  "sub": "7.2.1.3",
+  "level": 1,
+  "q": "Who authorizes promotion to the next year level?",
+  "options": [
+   "The consultants of the residency training program",
+   "The Chief Resident",
+   "The Medical Center Chief alone",
+   "The HR Committee"
+  ],
+  "answer": 0,
+  "why": "Promotion is strictly merit-based and authorized by the consultants."
+ },
+ {
+  "id": "qz-s07-20",
+  "sec": "s07",
+  "sub": "7.2.1.3",
+  "level": 2,
+  "q": "If you fail one core academic domain, how many remediation opportunities do you get?",
+  "options": [
+   "Two",
+   "Three",
+   "None",
+   "Exactly one"
+  ],
+  "answer": 3,
+  "why": "The resident gets exactly one opportunity (removal exam or repeat Grand Rounds)."
+ },
+ {
+  "id": "qz-s07-21",
+  "sec": "s07",
+  "sub": "7.2.1.3",
+  "level": 2,
+  "q": "What is the remediation for a failed Grand Rounds?",
+  "options": [
+   "Submit an extra manuscript",
+   "Take the written exam again within a week",
+   "Repeat the Grand Rounds presentation at the end of the year",
+   "Repeat the entire year level"
+  ],
+  "answer": 2,
+  "why": "Failing residents may repeat Grand Rounds or take a removal exam at year's end."
+ },
+ {
+  "id": "qz-s07-22",
+  "sec": "s07",
+  "sub": "7.2.1.3",
+  "level": 1,
+  "q": "What overall rating on the Cumulative Residency Performance Record is needed to proceed to the next year?",
+  "options": [
+   "70%",
+   "75%",
+   "80%",
+   "90%"
+  ],
+  "answer": 1,
+  "why": "An overall rating of 75% is required for a recommendation to proceed."
+ },
+ {
+  "id": "qz-s07-23",
+  "sec": "s07",
+  "sub": "7.2.1.3",
+  "level": 2,
+  "q": "What does an overall grade of 70.00 to 74.99 result in?",
+  "options": [
+   "Recommendation for renewal under probation status",
+   "Immediate termination",
+   "Automatic promotion",
+   "Certificate of Attendance"
+  ],
+  "answer": 0,
+  "why": "A grade between 70.00 and 74.99 results in a renewal-under-probation recommendation."
+ },
+ {
+  "id": "qz-s07-24",
+  "sec": "s07",
+  "sub": "7.2.1.3",
+  "level": 1,
+  "q": "What happens when a resident incurs a second probation period during residency?",
+  "options": [
+   "A 12-month extension",
+   "Repeat of the year level",
+   "A written reprimand only",
+   "Recommendation for termination from the program"
+  ],
+  "answer": 3,
+  "why": "A second PROBATION at any time earns a recommendation for TERMINATION."
+ },
+ {
+  "id": "qz-s07-25",
+  "sec": "s07",
+  "sub": "7.2.1.3",
+  "level": 3,
+  "q": "Who gives final approval of a dismissal recommendation?",
+  "options": [
+   "Training Officer and Chief Resident",
+   "PETRU and the Medical Service Head",
+   "Medical Center Chief, Human Resource Committee and Legal Unit",
+   "Chair and program consultants only"
+  ],
+  "answer": 2,
+  "why": "Dismissals need processing and final approval from those three bodies."
+ },
+ {
+  "id": "qz-s07-26",
+  "sec": "s07",
+  "sub": "7.3",
+  "level": 1,
+  "q": "How many clinical Case Reports are required at minimum for graduation?",
+  "options": [
+   "At least three",
+   "At least one",
+   "At least five",
+   "None, only the research output"
+  ],
+  "answer": 1,
+  "why": "Graduation requires the final research output and at least one clinical Case Report."
+ },
+ {
+  "id": "qz-s07-27",
+  "sec": "s07",
+  "sub": "7.3",
+  "level": 2,
+  "q": "Which certificate is awarded to residents who complete all clinical requirements and competency standards?",
+  "options": [
+   "Certificate of Completion",
+   "Certificate of Attendance",
+   "Certificate of Excellence",
+   "Certificate of Eligibility"
+  ],
+  "answer": 0,
+  "why": "Those meeting requirements get a Certificate of Completion."
+ },
+ {
+  "id": "qz-s07-28",
+  "sec": "s07",
+  "sub": "7.3",
+  "level": 1,
+  "q": "Which certificate does a resident receive after finishing the duration of training without meeting competency standards?",
+  "options": [
+   "Certificate of Completion",
+   "Certificate of Extension",
+   "No certificate",
+   "Certificate of Attendance"
+  ],
+  "answer": 3,
+  "why": "Such residents are issued only a Certificate of Attendance."
+ },
+ {
+  "id": "qz-s07-29",
+  "sec": "s07",
+  "sub": "7.3",
+  "level": 3,
+  "q": "When are graduation certificates formally conferred?",
+  "options": [
+   "At the end of the third quarter",
+   "Immediately after the Grand Rounds",
+   "At the end of the calendar year",
+   "Every June"
+  ],
+  "answer": 2,
+  "why": "Certificates are conferred at the end of the calendar year."
+ },
+ {
+  "id": "qz-s07-30",
+  "sec": "s07",
+  "sub": "7.4",
+  "level": 1,
+  "q": "What is the maximum extension period for residents who cannot complete graduation requirements in three years?",
+  "options": [
+   "Three months",
+   "Twelve months",
+   "Six months",
+   "Twenty-four months"
+  ],
+  "answer": 1,
+  "why": "A maximum extension of twelve (12) months may be granted."
+ },
+ {
+  "id": "qz-s07-31",
+  "sec": "s07",
+  "sub": "7.4",
+  "level": 2,
+  "q": "Which residents may receive a compensated extension?",
+  "options": [
+   "Assistant Chief Resident or Chief Resident",
+   "Any third-year resident",
+   "Residents with a failed removal exam",
+   "Residents on probation"
+  ],
+  "answer": 0,
+  "why": "Extensions are uncompensated except for the Assistant Chief Resident or Chief Resident."
+ },
+ {
+  "id": "qz-s07-32",
+  "sec": "s07",
+  "sub": "7.4",
+  "level": 2,
+  "q": "What happens if a resident fails to finalize requirements during the extension?",
+  "options": [
+   "Another 12-month extension",
+   "Repeat of the third year",
+   "Automatic dismissal",
+   "Permanent default to a Certificate of Attendance"
+  ],
+  "answer": 3,
+  "why": "Failure permanently defaults the status to a Certificate of Attendance."
+ },
+ {
+  "id": "qz-s07-33",
+  "sec": "s07",
+  "sub": "7.4",
+  "level": 3,
+  "q": "What must the resident sign to formalize an uncompensated extension?",
+  "options": [
+   "Waiver with the Legal Unit",
+   "Probation contract with the Training Officer",
+   "Memorandum of Agreement with Human Resources",
+   "Affidavit with PETRU"
+  ],
+  "answer": 2,
+  "why": "The resident signs an MOA with HR formalizing the uncompensated appointment."
+ },
+ {
+  "id": "qz-s07-34",
+  "sec": "s07",
+  "sub": "7.5",
+  "level": 2,
+  "q": "Which form is the master document consolidating evaluations and used to determine promotion readiness?",
+  "options": [
+   "Rotation Grading Sheet",
+   "Performance Evaluation Summary Form",
+   "Journal Presentation Grading Sheet",
+   "Supervision and Mentoring Form"
+  ],
+  "answer": 1,
+  "why": "The Performance Evaluation Summary Form is the definitive consolidating instrument."
+ },
+ {
+  "id": "qz-s07-35",
+  "sec": "s07",
+  "sub": "7.5",
+  "level": 2,
+  "q": "How often are the program's outputs rated through the IPCR?",
+  "options": [
+   "Every semester",
+   "Every week",
+   "Every month",
+   "Once every three years"
+  ],
+  "answer": 0,
+  "why": "All outputs are translated into the IPCR and rated every semester."
+ },
+ {
+  "id": "qz-s07-36",
+  "sec": "s07",
+  "sub": "7.5",
+  "level": 3,
+  "q": "Which core values ground the evaluation system?",
+  "options": [
+   "Excellence, loyalty and obedience",
+   "Speed, volume and efficiency",
+   "Hierarchy, discipline and secrecy",
+   "Fairness, accountability and continuous improvement"
+  ],
+  "answer": 3,
+  "why": "Section 7.5 cites fairness, accountability and continuous improvement."
+ },
+ {
+  "id": "qz-s07-37",
+  "sec": "s07",
+  "sub": "7.6",
+  "level": 1,
+  "q": "Who is ultimately responsible for AI-assisted clinical documentation and academic outputs?",
+  "options": [
+   "The AI tool provider",
+   "The training committee",
+   "The resident",
+   "The consultant on duty"
+  ],
+  "answer": 2,
+  "why": "Residents retain full and ultimate responsibility regardless of AI involvement."
+ },
+ {
+  "id": "qz-s07-38",
+  "sec": "s07",
+  "sub": "7.6",
+  "level": 1,
+  "q": "Which may be entered into a public AI model?",
+  "options": [
+   "Patient names with initials",
+   "No personally identifiable information or PHI; only properly de-identified data",
+   "Full chart notes for faster summarizing",
+   "Institutional proprietary data when urgent"
+  ],
+  "answer": 1,
+  "why": "PII, PHI and proprietary data are prohibited in public or unverified AI models; data must be de-identified."
+ },
+ {
+  "id": "qz-s07-39",
+  "sec": "s07",
+  "sub": "7.6",
+  "level": 2,
+  "q": "Which is an acceptable use of AI?",
+  "options": [
+   "Drafting study outlines or literature reviews as a supplementary aid",
+   "Replacing direct patient evaluation",
+   "Generating core scientific arguments",
+   "Fabricating missing study data"
+  ],
+  "answer": 0,
+  "why": "AI may supplement reviews and outlines but must not replace clinical judgment."
+ },
+ {
+  "id": "qz-s07-40",
+  "sec": "s07",
+  "sub": "7.6",
+  "level": 2,
+  "q": "What must accompany a document or presentation drafted with AI help?",
+  "options": [
+   "Consultant's written permission",
+   "Approval from the Legal Unit",
+   "A copy of the AI chat logs",
+   "A declaration statement that AI assisted"
+  ],
+  "answer": 3,
+  "why": "A proper declaration of AI assistance is required."
+ },
+ {
+  "id": "qz-s07-41",
+  "sec": "s07",
+  "sub": "7.6",
+  "level": 2,
+  "q": "Which constitutes a severe breach of academic integrity?",
+  "options": [
+   "Using AI for formatting assistance",
+   "Using AI for language refinement",
+   "Submitting AI-generated text without proper attribution",
+   "Disclosing the AI model used"
+  ],
+  "answer": 2,
+  "why": "Unattributed AI text, fabricated data and AI-generated core arguments are severe breaches."
+ },
+ {
+  "id": "qz-s07-42",
+  "sec": "s07",
+  "sub": "7.6",
+  "level": 3,
+  "q": "Who reviews violations of the AI policy?",
+  "options": [
+   "The Medical Center Chief alone",
+   "The training committee",
+   "The Credentialing Committee",
+   "The Philippine Psychiatric Association"
+  ],
+  "answer": 1,
+  "why": "Violations are reviewed by the training committee under standard disciplinary procedures."
+ },
+ {
+  "id": "qz-s07-43",
+  "sec": "s07",
+  "sub": "7.7.2",
+  "level": 1,
+  "q": "How many hours of service per week do CSC rules require?",
+  "options": [
+   "Forty hours",
+   "Thirty-six hours",
+   "Forty-eight hours",
+   "Eighty hours"
+  ],
+  "answer": 0,
+  "why": "All personnel render forty (40) hours of service per week."
+ },
+ {
+  "id": "qz-s07-44",
+  "sec": "s07",
+  "sub": "7.7.2",
+  "level": 2,
+  "q": "What is the monthly tardiness threshold for habitual tardiness?",
+  "options": [
+   "At least three times a month",
+   "At least five times a month",
+   "At least fifteen times a month",
+   "At least ten times a month"
+  ],
+  "answer": 3,
+  "why": "Habitual tardiness is at least ten times a month for at least two months in a semester or two consecutive months."
+ },
+ {
+  "id": "qz-s07-45",
+  "sec": "s07",
+  "sub": "7.7.2",
+  "level": 2,
+  "q": "What is the penalty for a second habitual tardiness offense?",
+  "options": [
+   "Reprimand",
+   "Dismissal from the service",
+   "Suspension of 1 to 30 days",
+   "Fine of one month's salary"
+  ],
+  "answer": 2,
+  "why": "2nd offense: suspension for one (1) to thirty (30) days."
+ },
+ {
+  "id": "qz-s07-46",
+  "sec": "s07",
+  "sub": "7.7.2",
+  "level": 1,
+  "q": "What is the penalty for a third habitual tardiness offense?",
+  "options": [
+   "Reprimand",
+   "Dismissal from the service",
+   "Suspension of 1 to 30 days",
+   "Transfer to another unit"
+  ],
+  "answer": 1,
+  "why": "3rd offense: dismissal from the service."
+ },
+ {
+  "id": "qz-s07-47",
+  "sec": "s07",
+  "sub": "7.7.2",
+  "level": 3,
+  "q": "Under CSC MC No. 17, s. 2010, how is an unauthorized morning absence counted?",
+  "options": [
+   "As one instance of tardiness",
+   "As undertime",
+   "As a full-day leave",
+   "As two instances of tardiness"
+  ],
+  "answer": 0,
+  "why": "A morning absence counts as tardiness; an afternoon absence counts as undertime."
+ },
+ {
+  "id": "qz-s07-48",
+  "sec": "s07",
+  "sub": "7.7.3",
+  "level": 1,
+  "q": "How far in advance must planned leaves be filed?",
+  "options": [
+   "At least one week",
+   "At least one month",
+   "At least three days",
+   "At least two weeks"
+  ],
+  "answer": 3,
+  "why": "Planned leaves are filed at least two weeks in advance."
+ },
+ {
+  "id": "qz-s07-49",
+  "sec": "s07",
+  "sub": "7.7.3",
+  "level": 2,
+  "q": "Who approves planned leaves of absence?",
+  "options": [
+   "Chief Resident and Consultant on duty",
+   "HR Unit only",
+   "Training Officer and Medical Center Chief",
+   "Head of Psychiatry Unit and PETRU"
+  ],
+  "answer": 2,
+  "why": "Leaves must be approved by the Training Officer and the Medical Center Chief."
+ },
+ {
+  "id": "qz-s07-50",
+  "sec": "s07",
+  "sub": "7.7.3",
+  "level": 1,
+  "q": "Who must be notified immediately for an emergency sick leave?",
+  "options": [
+   "The Medical Center Chief",
+   "The Chief Resident",
+   "The Legal Unit",
+   "The Training Officer by letter after a week"
+  ],
+  "answer": 1,
+  "why": "Residents immediately notify the Chief Resident and submit a medical certificate on return."
+ },
+ {
+  "id": "qz-s07-51",
+  "sec": "s07",
+  "sub": "7.8",
+  "level": 1,
+  "q": "Which law is adopted together with the Revised DOH Code of Conduct (March 2009)?",
+  "options": [
+   "Republic Act No. 6713",
+   "Republic Act No. 11036",
+   "Republic Act No. 292",
+   "Republic Act No. 9165"
+  ],
+  "answer": 0,
+  "why": "The program adopts the Revised DOH Code of Conduct and RA 6713."
+ },
+ {
+  "id": "qz-s07-52",
+  "sec": "s07",
+  "sub": "7.8",
+  "level": 2,
+  "q": "Do amendments to the Code of Conduct need the Manual to be revised before applying?",
+  "options": [
+   "Yes, only after the Manual is reprinted",
+   "Yes, after a vote by the residents",
+   "Only if the Training Officer approves",
+   "No; they automatically apply upon their effective date"
+  ],
+  "answer": 3,
+  "why": "New issuances form part of the framework automatically on effectivity."
+ },
+ {
+  "id": "qz-s07-53",
+  "sec": "s07",
+  "sub": "7.8",
+  "level": 2,
+  "q": "Who ensures timely dissemination and orientation on Code updates?",
+  "options": [
+   "Chief Resident only",
+   "Human Resource Management",
+   "Program Head or Training Officer",
+   "Medical Service Head"
+  ],
+  "answer": 2,
+  "why": "The Program Head or Training Officer ensures dissemination."
+ }
+]

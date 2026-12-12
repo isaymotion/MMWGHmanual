@@ -1,0 +1,1060 @@
+[
+ {
+  "id": "qa-s08-01",
+  "sec": "s08",
+  "sub": "8.1",
+  "topic": "Teaching",
+  "q": "What kinds of learning methods does the program use?",
+  "a": "A balanced mix of **traditional lectures, case-based discussions, and self-directed learning**, plus asynchronous technology (instructional videos, medical podcasts, digital apps).",
+  "tags": [
+   "methods",
+   "technology"
+  ]
+ },
+ {
+  "id": "qa-s08-02",
+  "sec": "s08",
+  "sub": "8.1",
+  "topic": "Teaching",
+  "q": "How are learning outcomes set for each year?",
+  "a": "**Measurable, milestone-based outcomes** are established for each year of residency to guide progressive levels of clinical responsibility, and all instruction is mapped to core competencies (patient care, medical knowledge, professionalism, interpersonal skills).",
+  "tags": [
+   "CBME",
+   "outcomes"
+  ]
+ },
+ {
+  "id": "qa-s08-03",
+  "sec": "s08",
+  "sub": "8.2",
+  "topic": "Four pillars",
+  "q": "What are the four pillars of training activity?",
+  "a": "**I. Clinical Work • II. Didactic Activity • III. Community-Hospital Integration Activity • IV. Research Activity**.",
+  "tags": [
+   "pillars"
+  ]
+ },
+ {
+  "id": "qa-s08-04",
+  "sec": "s08",
+  "sub": "8.2",
+  "topic": "Four pillars",
+  "q": "What must I complete before the end of training?",
+  "a": "A minimum of **one research paper** and **one narrative report** on a Community-Hospital Integration Program.",
+  "tags": [
+   "research",
+   "narrative report",
+   "requirements"
+  ]
+ },
+ {
+  "id": "qa-s08-05",
+  "sec": "s08",
+  "sub": "8.2",
+  "topic": "Four pillars",
+  "q": "What does the narrative report need to be accredited?",
+  "a": "It is the Accreditation Metric of the Community-Hospital Integration pillar: **submission and presentation of a formal narrative report** for approval by the consultants and the training office.",
+  "tags": [
+   "narrative report",
+   "community"
+  ]
+ },
+ {
+  "id": "qa-s08-06",
+  "sec": "s08",
+  "sub": "8.2",
+  "topic": "Four pillars",
+  "q": "Where does clinical work take place?",
+  "a": "In the **ACIU, Chronic Wards, and OPU**, in community-based health facilities, and through psychiatric consultation for medical and surgical wards of identified government centers and hospitals. Residents also supervise medical clerks and interns on psychiatric rotation.",
+  "tags": [
+   "clinical work",
+   "ACIU",
+   "OPU"
+  ]
+ },
+ {
+  "id": "qa-s08-07",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "How often is Grand Rounds held and who leads it?",
+  "a": "**Monthly or bi-monthly**, led by **residents under direct consultant supervision**. Topics are complex diagnostic dilemmas, psychotherapeutic modalities, or public health topics.",
+  "tags": [
+   "grand rounds",
+   "frequency"
+  ]
+ },
+ {
+  "id": "qa-s08-08",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "What documents support Grand Rounds for accreditation?",
+  "a": "**Sign-in sheets (attendance logs), evaluation forms, and a standardized summary of the grand rounds protocol**.",
+  "tags": [
+   "grand rounds",
+   "accreditation"
+  ]
+ },
+ {
+  "id": "qa-s08-09",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "When are core lectures (didactics) held?",
+  "a": "**Weekly, on Thursdays**, during structured, protected time. They follow a block-rotation curriculum led by attending consultants or subspecialists.",
+  "tags": [
+   "didactics",
+   "Thursday"
+  ]
+ },
+ {
+  "id": "qa-s08-10",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "What is the minimum didactics attendance?",
+  "a": "**80% attendance** is required, tracked through resident attendance trackers. Post-lecture evaluation quizzes are also used.",
+  "tags": [
+   "didactics",
+   "attendance",
+   "80%"
+  ]
+ },
+ {
+  "id": "qa-s08-11",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "What must my didactics notes include?",
+  "a": "Date • Time started • Time ended • Topic title • Name of presenter • **Name and signature of faculty member** • Objectives • Summary of key learnings • Areas for applying key learnings.",
+  "tags": [
+   "didactics",
+   "notes format"
+  ]
+ },
+ {
+  "id": "qa-s08-12",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "How often are case conferences, and what happens in them?",
+  "a": "**Weekly.** They include Admissions/Morbidity & Mortality (M&M) Conferences where residents present recent complex or adverse cases: history and physical, then a moderated discussion of differential diagnoses, evidence-based management, and systems-based improvements.",
+  "tags": [
+   "case conference",
+   "M&M"
+  ]
+ },
+ {
+  "id": "qa-s08-13",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "What documents support case conferences?",
+  "a": "**Case presentation logs, de-identified case protocols, and signed consultant feedback forms**.",
+  "tags": [
+   "case conference",
+   "accreditation"
+  ]
+ },
+ {
+  "id": "qa-s08-14",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "How often is Journal Club and what must the presentation use?",
+  "a": "**Quarterly.** Residents critically appraise a recent peer-reviewed landmark trial or high-impact study using a **structured appraisal tool** covering study design, sample size, biases, statistical validity, and clinical applicability to the local patient population.",
+  "tags": [
+   "journal club",
+   "quarterly"
+  ]
+ },
+ {
+  "id": "qa-s08-15",
+  "sec": "s08",
+  "sub": "8.3",
+  "topic": "Core activities",
+  "q": "What is Senior-to-Junior Resident Teaching?",
+  "a": "A **continuous** activity built into daily ward rounds, endorsements, and dedicated teaching slots. Seniors give bedside teaching and supervision, use morning and evening endorsements as brief teaching sessions, and lead basic science or introductory review sessions for first-year residents.",
+  "tags": [
+   "peer teaching",
+   "seniors"
+  ]
+ },
+ {
+  "id": "qa-s08-16",
+  "sec": "s08",
+  "sub": "8.4",
+  "topic": "Other activities",
+  "q": "When is the Annual Kaplan Quiz Bee and what happens to didactics that month?",
+  "a": "Every **June**. A strict **moratorium on standard didactic lectures** is enforced so residents have protected study time.",
+  "tags": [
+   "quiz bee",
+   "June"
+  ]
+ },
+ {
+  "id": "qa-s08-17",
+  "sec": "s08",
+  "sub": "8.4",
+  "topic": "Other activities",
+  "q": "How is the Kaplan Quiz Bee run?",
+  "a": "The only reference is **Kaplan & Sadock's Synopsis of Psychiatry**, divided and tested across the four weeks of the month. It has two parts: a **written individual exam**, then a **live group quiz bee**. All year levels take part.",
+  "tags": [
+   "quiz bee",
+   "Kaplan"
+  ]
+ },
+ {
+  "id": "qa-s08-18",
+  "sec": "s08",
+  "sub": "8.4",
+  "topic": "Other activities",
+  "q": "What is the purpose of the asynchronous learning activity?",
+  "a": "To reduce synchronous learning hours and keep education going when synchronous learning is disrupted (e.g., pandemics, calamities). It uses worksheets, reading materials with guide questions, digital lectures, verified podcasts, and medical apps.",
+  "tags": [
+   "asynchronous"
+  ]
+ },
+ {
+  "id": "qa-s08-19",
+  "sec": "s08",
+  "sub": "8.4",
+  "topic": "Other activities",
+  "q": "What certifications and workshops does the program support?",
+  "a": "mhGAP (Training of Trainors) • MHPSS • Drug Dependency Examination (DDE) • Katatagan Plus facilitator • IRB & Research Ethics • Instructor Development Course • Self-Mastery Training Workshops • Supervisory Development Course (Civil Service Commission) • Basic Medico-Legal Training • Basic Toxicology Training.",
+  "tags": [
+   "certifications",
+   "workshops"
+  ]
+ },
+ {
+  "id": "qa-s08-20",
+  "sec": "s08",
+  "sub": "8.4",
+  "topic": "Other activities",
+  "q": "Who gets the Basic Toxicology Training and who runs it?",
+  "a": "**Senior residents.** It is an intensive **two-day** training facilitated by the **BGHMC Toxicology Unit**.",
+  "tags": [
+   "toxicology",
+   "BGHMC"
+  ]
+ },
+ {
+  "id": "qa-s08-21",
+  "sec": "s08",
+  "sub": "8.4",
+  "topic": "Other activities",
+  "q": "What trainings are mandatory for newly-hired employees?",
+  "a": "Basic Life Support • CODI Orientation • 18-Day Campaign to End VAWC Seminar • IPC Orientation • COSH Orientation • Orientation on HIV and Candle Lighting Ceremony • Zero Waste Awareness • Committee Orientations.",
+  "tags": [
+   "mandatory trainings",
+   "new hires"
+  ]
+ },
+ {
+  "id": "qa-s08-22",
+  "sec": "s08",
+  "sub": "8.4",
+  "topic": "Other activities",
+  "q": "What are LDNA and IDP?",
+  "a": "The **Learning Needs Assessment (LDNA)**, administered by PETRU, and the **Individual Development Plan (IDP)**, verified by the training officer. They identify core, technical, and organizational gaps among residents.",
+  "tags": [
+   "LDNA",
+   "IDP",
+   "PETRU"
+  ]
+ },
+ {
+  "id": "qa-s08-23",
+  "sec": "s08",
+  "sub": "8.5",
+  "topic": "Mentoring",
+  "q": "How often do I need a formal mentoring session?",
+  "a": "A minimum of **one formal mentoring session per quarter**, tracked with a **Mentoring log sheet**.",
+  "tags": [
+   "mentoring",
+   "quarterly"
+  ]
+ },
+ {
+  "id": "qa-s08-24",
+  "sec": "s08",
+  "sub": "8.5",
+  "topic": "Mentoring",
+  "q": "How do I get matched with a mentor?",
+  "a": "Residents are paired with a designated faculty mentor after a **1-to-2-month trial period** of interacting with various faculty, then submit their top mentor preferences.",
+  "tags": [
+   "mentor",
+   "matching"
+  ]
+ },
+ {
+  "id": "qa-s08-25",
+  "sec": "s08",
+  "sub": "8.5",
+  "topic": "Mentoring",
+  "q": "Is mentoring part of my clinical evaluation?",
+  "a": "No. The **dual-mentorship model** separates the clinical supervisor (who tracks formal grades and clinical competencies) from the mentor (a **confidential advocate**), so you can safely share personal matters.",
+  "tags": [
+   "mentoring",
+   "evaluation",
+   "confidential"
+  ]
+ },
+ {
+  "id": "qa-s08-26",
+  "sec": "s08",
+  "sub": "8.5",
+  "topic": "Mentoring",
+  "q": "How often is group mentoring held?",
+  "a": "At least **quarterly**, at the batch level, in collaboration with the year-level coordinator.",
+  "tags": [
+   "group mentoring"
+  ]
+ },
+ {
+  "id": "qa-s08-27",
+  "sec": "s08",
+  "sub": "8.6",
+  "topic": "Supervision",
+  "q": "How often must I have a new case supervision session?",
+  "a": "At least **one formal session per month**. Present all new cases to your Psychiatry consultant supervisor, with review in a safe time frame (e.g., within 24 hours of admission or immediately during outpatient consultations).",
+  "tags": [
+   "new case",
+   "supervision",
+   "monthly"
+  ]
+ },
+ {
+  "id": "qa-s08-28",
+  "sec": "s08",
+  "sub": "8.6",
+  "topic": "Supervision",
+  "q": "What goes in the Clinical Supervision Notes for a new case?",
+  "a": "Date • Time Started • Time Ended • **Name and Signature of the supervisor** • Objectives • Summary of Key Learnings (**Knowledge, Skills, Attitude**) • Action points for improving patient care.",
+  "tags": [
+   "supervision notes",
+   "format"
+  ]
+ },
+ {
+  "id": "qa-s08-29",
+  "sec": "s08",
+  "sub": "8.6",
+  "topic": "Supervision",
+  "q": "What does continuing case supervision involve?",
+  "a": "At least **one formal session per month** focused on psychotherapy skills, transference and countertransference. You present psychotherapy notes, a **video recording (with documented patient consent)**, or are directly observed by the consultant.",
+  "tags": [
+   "continuing case",
+   "psychotherapy"
+  ]
+ },
+ {
+  "id": "qa-s08-30",
+  "sec": "s08",
+  "sub": "8.6",
+  "topic": "Supervision",
+  "q": "When is group supervision used and who documents?",
+  "a": "Used when supervisors are too few to cover all residents, or to expose residents to uncommon or rare cases. It is batch-level: one resident presents, **all participate**, and **all participants independently complete** the supervision form. Feedback goes primarily to the presenter.",
+  "tags": [
+   "group supervision"
+  ]
+ },
+ {
+  "id": "qa-s09-01",
+  "sec": "s09",
+  "sub": "9.1",
+  "topic": "Duty",
+  "q": "What are the duty hours?",
+  "a": "**Weekday (Mon–Fri): 5:00 PM to 8:00 AM.** **Weekend and holiday: 8:00 AM to 8:00 AM the next day.**",
+  "tags": [
+   "duty",
+   "schedule"
+  ]
+ },
+ {
+  "id": "qa-s09-02",
+  "sec": "s09",
+  "sub": "9.1",
+  "topic": "Duty",
+  "q": "What does the JROD do?",
+  "a": "The Junior Resident on Duty manages **primary assessments, triage, and crisis management** at the **Admitting Section, ER, and ACIU**.",
+  "tags": [
+   "JROD",
+   "duty"
+  ]
+ },
+ {
+  "id": "qa-s09-03",
+  "sec": "s09",
+  "sub": "9.1",
+  "topic": "Duty",
+  "q": "What does the SROD do?",
+  "a": "The Senior Resident on Duty manages **all clinical concerns, acute interventions, and oversight within the inpatient Wards**.",
+  "tags": [
+   "SROD",
+   "duty"
+  ]
+ },
+ {
+  "id": "qa-s09-04",
+  "sec": "s09",
+  "sub": "9.1",
+  "topic": "Rotations",
+  "q": "What rotations does a first-year resident do?",
+  "a": "**ACIU & Admitting** (1-month blocks) • **Chronic Wards** (1-month blocks) • **OPU** (general rotation). Total durations are variable.",
+  "tags": [
+   "first year",
+   "rotations"
+  ]
+ },
+ {
+  "id": "qa-s09-05",
+  "sec": "s09",
+  "sub": "9.1",
+  "topic": "Rotations",
+  "q": "What rotations does a second-year resident do?",
+  "a": "**Neurology** (2 months) • **Consultation-Liaison Psychiatry** (minimum of 3 months) • **Addiction Psychiatry** (3 months) • **Forensic Psychiatry** (whole year, concurrent) • **OPU** (general rotation).",
+  "tags": [
+   "second year",
+   "rotations"
+  ]
+ },
+ {
+  "id": "qa-s09-06",
+  "sec": "s09",
+  "sub": "9.1",
+  "topic": "Rotations",
+  "q": "What rotations does a third-year resident do?",
+  "a": "**CAP** (3 months) • **Geriatric Psychiatry** (3 months) • **PMH/Social and Community Psychiatry** (3 months) • **PMH/Liaison Psychiatry** (3 months).",
+  "tags": [
+   "third year",
+   "rotations"
+  ]
+ },
+ {
+  "id": "qa-s09-07",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "ACIU & Admitting",
+  "q": "Who staffs the ACIU & Admitting rotation, and who is the consultant?",
+  "a": "One **Second-Year** and two **First-Year** residents at the same time. Consultant-in-charge: **Joeffrey D. Cruzada, MD, FPPA**.",
+  "tags": [
+   "ACIU",
+   "staffing"
+  ]
+ },
+ {
+  "id": "qa-s09-08",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "ACIU & Admitting",
+  "q": "What does the Second-Year do in the ACIU?",
+  "a": "Acts as **ER/Triage Resident and ACIU Senior**: manages emergency triage, authorizes admissions before unit transfer, and supervises the junior residents.",
+  "tags": [
+   "ACIU",
+   "second year"
+  ]
+ },
+ {
+  "id": "qa-s09-09",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "ACIU & Admitting",
+  "q": "What do First-Years do in the ACIU, and what if a patient refuses admission?",
+  "a": "They are assigned to ACIU 1 and ACIU 2 for comprehensive admission workups and daily reassessments. If a patient is inadmissible or refuses admission, the First-Year must **chart the encounter and ensure outpatient follow-up**. All admissions and consultations must be referred to the **ACIU Senior and the Consultant on Duty**.",
+  "tags": [
+   "ACIU",
+   "first year",
+   "refusal"
+  ]
+ },
+ {
+  "id": "qa-s09-10",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Chronic Wards",
+  "q": "How is the Chronic Wards rotation staffed?",
+  "a": "One Second-Year and two First-Year residents. The Second-Year is the **Ward Senior** (CCU/Pay Ward, Isolation Ward, Infirmary, Medical Wards). First-Years **alternate every two weeks** between the Female Ward (FW) and the Male/Geriatric/Neurodevelopmental (GND) Wards.",
+  "tags": [
+   "chronic wards",
+   "staffing"
+  ]
+ },
+ {
+  "id": "qa-s09-11",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Chronic Wards",
+  "q": "Who are the consultants-in-charge of the Chronic Wards?",
+  "a": "**Robert Gerard O. Kelemen, MD, FPPA** and **Heshvey Jos S. Concepcion, MD**.",
+  "tags": [
+   "chronic wards",
+   "consultants"
+  ]
+ },
+ {
+  "id": "qa-s09-12",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "OPU",
+  "q": "Who handles new outpatients: senior or junior screeners?",
+  "a": "**Senior Screeners:** non-psychotic disorders, subspecialty needs, and all newly referred forensic or court cases. **Junior Screeners:** new outpatients with psychotic disorders.",
+  "tags": [
+   "OPU",
+   "screeners"
+  ]
+ },
+ {
+  "id": "qa-s09-13",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "OPU",
+  "q": "Who follows up forensic cases at the OPU?",
+  "a": "Follow-up forensic cases stay with the **Senior Screener who did the initial evaluation**.",
+  "tags": [
+   "OPU",
+   "forensic"
+  ]
+ },
+ {
+  "id": "qa-s09-14",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "OPU",
+  "q": "What do I do if an OPU patient needs admission?",
+  "a": "The examining resident **executes all admitting orders directly at the OPU** before the patient is transferred to the ACIU.",
+  "tags": [
+   "OPU",
+   "admission"
+  ]
+ },
+ {
+  "id": "qa-s09-15",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "OPU",
+  "q": "Who is the OPU consultant-in-charge and which year levels rotate there?",
+  "a": "**Kristina Ruth B. Lindain, MD, FPPA.** The OPU rotation is for **all year levels**.",
+  "tags": [
+   "OPU",
+   "consultant"
+  ]
+ },
+ {
+  "id": "qa-s09-16",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Neurology",
+  "q": "What are the Neurology rotation's year level, length, and hours?",
+  "a": "**2nd Year, 2 months.** Main post is the Neurology OPU Clinic, **Mon–Fri, 8:00 AM to 5:00 PM**.",
+  "tags": [
+   "neurology",
+   "hours"
+  ]
+ },
+ {
+  "id": "qa-s09-17",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Neurology",
+  "q": "What does the Neurology rotator do?",
+  "a": "Manages primary neuropsychiatric cases, evaluates neurologic referrals in the ER and inpatient wards, and does follow-up exams for discharged patients referred to Neurology.",
+  "tags": [
+   "neurology",
+   "responsibilities"
+  ]
+ },
+ {
+  "id": "qa-s09-18",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Addiction",
+  "q": "How is the Addiction Psychiatry rotation structured?",
+  "a": "**2nd Year, 3 months.** A 2-month block with OPU assignment and external rotation to the **Bataan TRC every Wednesday (8 TRC duties total)**, then a 1-month dedicated OPU rotation. You must facilitate **at least one Group Therapy session** at the TRC.",
+  "tags": [
+   "addiction",
+   "TRC"
+  ]
+ },
+ {
+  "id": "qa-s09-19",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Addiction",
+  "q": "Who are the Addiction Psychiatry consultants-in-charge?",
+  "a": "**Robert Gerard O. Kelemen, MD, FPPA** and **Jerry B. Sagabaen, Jr., MD, DPCAM**.",
+  "tags": [
+   "addiction",
+   "consultants"
+  ]
+ },
+ {
+  "id": "qa-s09-20",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "CL Psychiatry",
+  "q": "How is the CL Psychiatry rotation structured?",
+  "a": "**2nd Year, minimum 3 months.** At least **one month on the Wards** receiving inpatient referrals and serving as Ward Senior; the rest at the **OPU** formulating integrated care plans for patients referred by General Medical Services (GMS). Consultant: Joeffrey D. Cruzada, MD, FPPA.",
+  "tags": [
+   "CL",
+   "consultation-liaison"
+  ]
+ },
+ {
+  "id": "qa-s09-21",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Forensic",
+  "q": "What does the Forensic Psychiatry rotation require?",
+  "a": "Court-mandated psychiatric evaluations and **expert witness testimony upon receipt of a subpoena**. All court cases must be **logged in the designated logbook** and referred to the Consultant on Duty. Submit full **Psychiatric Reports** for all assigned forensic patients. Level: 2nd and 3rd Year.",
+  "tags": [
+   "forensic",
+   "court"
+  ]
+ },
+ {
+  "id": "qa-s09-22",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Third-year rotations",
+  "q": "What are the CAP and Geriatric rotations?",
+  "a": "Both are **3rd Year, 3 months**, with the **OPU as the main post**. The rotator also handles referrals from the ACIU, Wards, and ER (CAP referrals for CAP; Geriatric referrals for Geria).",
+  "tags": [
+   "CAP",
+   "geriatric"
+  ]
+ },
+ {
+  "id": "qa-s09-23",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Third-year rotations",
+  "q": "What is the PMH/SCP rotation?",
+  "a": "**3rd Year, 3 months**, OPU as main post. You run internal and external PMH activities: community-based mental health programs, needs assessments, and **telementoring of mhGAP-capacitated rural health units**.",
+  "tags": [
+   "PMH",
+   "SCP"
+  ]
+ },
+ {
+  "id": "qa-s09-24",
+  "sec": "s09",
+  "sub": "9.2",
+  "topic": "Third-year rotations",
+  "q": "What is the PMH/Liaison Psychiatry rotation's main requirement?",
+  "a": "**3rd Year, 3 months.** Along with PMH activities, you must **propose and operationalize a capstone Liaison Program**: identify a service gap in a non-psychiatric department and successfully implement a structured liaison initiative.",
+  "tags": [
+   "PMH",
+   "liaison",
+   "capstone"
+  ]
+ },
+ {
+  "id": "qa-s09-25",
+  "sec": "s09",
+  "sub": "9.3",
+  "topic": "Multidisciplinary",
+  "q": "Which multidisciplinary activities are residents required to join?",
+  "a": "**Inter-departmental Rounds** (GMS and Neurology) • **M&M Conferences** • **Allied Health Coordination** (Psychological Services, Occupational Therapy, Social Workers) • **Academic Supervision** of Emergency Medicine rotators and medical interns.",
+  "tags": [
+   "multidisciplinary",
+   "rounds"
+  ]
+ },
+ {
+  "id": "qa-s09-26",
+  "sec": "s09",
+  "sub": "9.4",
+  "topic": "Community",
+  "q": "What does the weekly mhGAP telementoring schedule look like?",
+  "a": "Every **Tuesday**, started **February 17, 2026**, via retrospective case presentations and direct video observation of consultations for mhGAP-trained primary care providers.",
+  "tags": [
+   "telementoring",
+   "Tuesday"
+  ]
+ },
+ {
+  "id": "qa-s09-27",
+  "sec": "s09",
+  "sub": "9.4",
+  "topic": "Community",
+  "q": "What is the Step-Down Referral System?",
+  "a": "A network using a standardized **Community Referral Form** to transfer stabilized patients from specialized care back to primary care, decongesting MMWGH outpatient services while keeping continuity of care.",
+  "tags": [
+   "referral",
+   "step-down"
+  ]
+ },
+ {
+  "id": "qa-s09-28",
+  "sec": "s09",
+  "sub": "9.4",
+  "topic": "Community",
+  "q": "What is the 5-year CBMH Roadmap?",
+  "a": "The **MMWGH CBMH Roadmap (2027-2031)**, formulated at the CBMH Program Implementation Review and Strategic Planning held **June 12 to 14, 2026**, aligned with DOH Administrative Order No. 2025-0028.",
+  "tags": [
+   "CBMH",
+   "roadmap"
+  ]
+ },
+ {
+  "id": "qa-s09-29",
+  "sec": "s09",
+  "sub": "9.4",
+  "topic": "Community",
+  "q": "Who are the Katatagan Plus certified Trainors?",
+  "a": "Dr. Irene Carmelle Tan, Dr. Kristina Ruth Lindain, and Dr. Vincent Balilla. The program, led by Ateneo De Manila University and USAID, was also integrated into the Bataan High School for the Arts.",
+  "tags": [
+   "Katatagan Plus"
+  ]
+ },
+ {
+  "id": "qa-s09-30",
+  "sec": "s09",
+  "sub": "9.5",
+  "topic": "Affiliations",
+  "q": "What is the TRC Bataan affiliation?",
+  "a": "A formal **MOA** with the DOH TRC Bataan, the primary rotation site for Addiction Psychiatry. Residents manage co-occurring mental illness patients and must give capacity-building lectures for TRC staff, patient psychoeducation, and group therapy.",
+  "tags": [
+   "TRC",
+   "MOA"
+  ]
+ },
+ {
+  "id": "qa-s09-31",
+  "sec": "s09",
+  "sub": "9.5",
+  "topic": "Affiliations",
+  "q": "Who rotates at MMWGH from partner institutions?",
+  "a": "**AUFMC Post-Graduate Medical Interns** (MMWGH is their primary psychiatric training center) and **BGHMC Emergency Medicine residents** (two-week rotation at the Psychiatry Triage and ER).",
+  "tags": [
+   "AUFMC",
+   "BGHMC",
+   "interns"
+  ]
+ },
+ {
+  "id": "qa-s09-32",
+  "sec": "s09",
+  "sub": "9.5",
+  "topic": "Affiliations",
+  "q": "What is MMWGH's regional role?",
+  "a": "The designated **Advanced Comprehensive Center for Mental Health (ACCMH) for Region III (Central Luzon)** and the **apex psychiatric referral hospital** for the region. It has a formal MOA with Jose B. Lingad Memorial General Hospital for referrals of indigent patients needing medical/surgical care.",
+  "tags": [
+   "ACCMH",
+   "referral"
+  ]
+ },
+ {
+  "id": "qa-s09-33",
+  "sec": "s09",
+  "sub": "9.5",
+  "topic": "Affiliations",
+  "q": "What joint training do we have with UP-PGH?",
+  "a": "Joint didactic sessions with the UP-PGH Department of Psychiatry and Behavioral Medicine, including **Family Therapy** modules (Dr. Ma Lourdes Rosanna De Guzman) and **Child and Adolescent Psychiatry** sessions (Dr. Constantine L. Yu Chua).",
+  "tags": [
+   "UP-PGH",
+   "joint sessions"
+  ]
+ },
+ {
+  "id": "qa-s09-34",
+  "sec": "s09",
+  "sub": "9.5",
+  "topic": "Affiliations",
+  "q": "Which consortia does the program belong to?",
+  "a": "The **Child and Adolescent Psychiatry Consortium** (conferences hosted by Makati Medical Center) and the **Addiction Psychiatry Consortium** organized by the Group for Addiction Psychiatry in the Philippines (GAPP).",
+  "tags": [
+   "consortium",
+   "CAP",
+   "GAPP"
+  ]
+ },
+ {
+  "id": "qa-s09-35",
+  "sec": "s09",
+  "sub": "9.5",
+  "topic": "Affiliations",
+  "q": "What is the Patients' Wellness Program (PWP)?",
+  "a": "An institutional program guided by \"**NO Service User Left Behind**\", streamlining biological, psychological, social, and spiritual wellness interventions across hospital departments. It trains residents in systems-based practice and advocacy.",
+  "tags": [
+   "PWP",
+   "wellness"
+  ]
+ },
+ {
+  "id": "qa-s10-01",
+  "sec": "s10",
+  "sub": "10.1",
+  "topic": "Facilities",
+  "q": "How many beds does MMWGH have?",
+  "a": "**700 beds**: **100** for general medical services and **600** for inpatient psychiatric and custodial care. It is an ACCMH within a Level I General Hospital.",
+  "tags": [
+   "beds",
+   "ACCMH"
+  ]
+ },
+ {
+  "id": "qa-s10-02",
+  "sec": "s10",
+  "sub": "10.1",
+  "topic": "Facilities",
+  "q": "Describe the ACIU.",
+  "a": "The primary point of entry for inpatient psychiatric care: a two-floor unit with **27 individual rooms (14 first floor, 13 second floor)**, CCTV monitoring, for acute stabilization of a standard **10 to 14 days**.",
+  "tags": [
+   "ACIU",
+   "rooms"
+  ]
+ },
+ {
+  "id": "qa-s10-03",
+  "sec": "s10",
+  "sub": "10.1",
+  "topic": "Facilities",
+  "q": "What are the male and female wards for?",
+  "a": "**Male Ward A:** behaviorally unmanageable males after ACIU. **Male Ward B:** manageable males near discharge. **Female Ward 1:** unmanageable females. **Female Wards 2 and 3:** extended care/step-down. **Female Ward 4:** elderly females (60+) or neurodevelopmental conditions with stable, non-infectious comorbidities.",
+  "tags": [
+   "wards"
+  ]
+ },
+ {
+  "id": "qa-s10-04",
+  "sec": "s10",
+  "sub": "10.1",
+  "topic": "Facilities",
+  "q": "What is the GND Ward?",
+  "a": "The Geriatric and Neurodevelopmental Ward: extended care for males with neurodevelopmental conditions and stable medical status (**Dorm A**) and elderly patients 60 and older (**Dorm B**).",
+  "tags": [
+   "GND",
+   "ward"
+  ]
+ },
+ {
+  "id": "qa-s10-05",
+  "sec": "s10",
+  "sub": "10.1",
+  "topic": "Facilities",
+  "q": "What does the ER offer for psychiatric emergencies?",
+  "a": "The ER runs **24/7** and has a dedicated, secure area for psychiatric emergencies with **two (2) psychiatric beds**.",
+  "tags": [
+   "ER",
+   "beds"
+  ]
+ },
+ {
+  "id": "qa-s10-06",
+  "sec": "s10",
+  "sub": "10.1",
+  "topic": "Facilities",
+  "q": "Which diagnostics are in-house and which are outsourced?",
+  "a": "**In-house:** CBC, lipid profile, liver and kidney function tests, **serum lithium**, 12-lead ECG, EEG, X-ray (24/7), ultrasound, 2D echo. **Outsourced via MOA:** **Serum Valproic Acid Levels, Urine Drug Screening (THC & MET), Hepatitis Profiles**.",
+  "tags": [
+   "laboratory",
+   "diagnostics"
+  ]
+ },
+ {
+  "id": "qa-s10-07",
+  "sec": "s10",
+  "sub": "10.2",
+  "topic": "Education resources",
+  "q": "Where are endorsements and weekly didactics held?",
+  "a": "The **HEDMU Conference Room**. The Auditorium hosts hospital-wide M&M conferences, annual research competitions, grand rounds, and public mental health fora; the PETRU Conference Room is the alternative venue.",
+  "tags": [
+   "venues",
+   "HEDMU"
+  ]
+ },
+ {
+  "id": "qa-s10-08",
+  "sec": "s10",
+  "sub": "10.2",
+  "topic": "Education resources",
+  "q": "What IT resources do residents get?",
+  "a": "**24/7 high-speed institutional Wi-Fi**, at least **two dedicated training laptops** at the Training Office, and premium access to **ChatGPT, IBM SPSS Statistics, and NVivo**.",
+  "tags": [
+   "IT",
+   "software"
+  ]
+ },
+ {
+  "id": "qa-s10-09",
+  "sec": "s10",
+  "sub": "10.3",
+  "topic": "Telepsychiatry",
+  "q": "Who can use outpatient teleconsultation?",
+  "a": "Only **existing follow-up patients, bedridden individuals, and service users residing outside the province**. **New patients and those with active court cases are prohibited** and must be seen face-to-face.",
+  "tags": [
+   "teleconsultation",
+   "eligibility"
+  ]
+ },
+ {
+  "id": "qa-s10-10",
+  "sec": "s10",
+  "sub": "10.3",
+  "topic": "Telepsychiatry",
+  "q": "How does a teleconsultation work?",
+  "a": "Service users book and join through a designated **URL and unique Room ID**. The **Nurse-on-Duty verifies the Patient Health Record** before the encounter. During outages or severe weather, authorized alternative channels (e.g., official Viber or Messenger accounts) may be used.",
+  "tags": [
+   "teleconsultation",
+   "workflow"
+  ]
+ },
+ {
+  "id": "qa-s10-11",
+  "sec": "s10",
+  "sub": "10.3",
+  "topic": "Telepsychiatry",
+  "q": "How are e-prescriptions issued?",
+  "a": "The **Physician-on-Duty uploads a digitally signed E-Rx in PDF**. Patients can download it within **one week**, or claim it physically at the OPU via the Malasakit Center, documented in the **Logbook for Claimed Prescriptions**.",
+  "tags": [
+   "E-Rx",
+   "prescription"
+  ]
+ },
+ {
+  "id": "qa-s10-12",
+  "sec": "s10",
+  "sub": "10.3",
+  "topic": "Telepsychiatry",
+  "q": "What happens after a teleconsult for quality assurance?",
+  "a": "The dashboard automatically redirects the patient to the **Hospital Client Experience Survey Form (HCES)**.",
+  "tags": [
+   "HCES",
+   "quality"
+  ]
+ },
+ {
+  "id": "qa-s10-13",
+  "sec": "s10",
+  "sub": "10.3",
+  "topic": "Telepsychiatry",
+  "q": "What are the telementoring sessions' schedule and modes?",
+  "a": "Every **Tuesday**, **10:00 AM-12:00 PM** and **2:00 PM-4:00 PM**, from February 17, 2026. Modes: **Case Presentation** (retrospective) or **Direct Observation** (real-time video; **patient consent must be obtained and documented** first).",
+  "tags": [
+   "telementoring",
+   "schedule"
+  ]
+ },
+ {
+  "id": "qa-s10-14",
+  "sec": "s10",
+  "sub": "10.3",
+  "topic": "Telepsychiatry",
+  "q": "Who facilitates telementoring and what is the target?",
+  "a": "The **Senior Resident on the PMH rotation** with the **On-Duty Consultant**; they log encounters in the **Telementoring Database**. Target: a minimum of **12 RHUs per semester**.",
+  "tags": [
+   "telementoring",
+   "PMH"
+  ]
+ },
+ {
+  "id": "qa-s11-01",
+  "sec": "s11",
+  "sub": "11.1",
+  "topic": "Wellness",
+  "q": "Who coordinates the Resident Wellness Program?",
+  "a": "A designated **Resident Wellness Committee**. The program is built on preventive, promotive, supportive, and responsive interventions.",
+  "tags": [
+   "wellness",
+   "committee"
+  ]
+ },
+ {
+  "id": "qa-s11-02",
+  "sec": "s11",
+  "sub": "11.1",
+  "topic": "Wellness",
+  "q": "What dimensions of wellness does the program cover?",
+  "a": "**Physical • Emotional and Psychological • Social and Peer Support • Intellectual and Professional • Occupational (work-life integration) • Environmental and Spiritual.**",
+  "tags": [
+   "dimensions"
+  ]
+ },
+ {
+  "id": "qa-s11-03",
+  "sec": "s11",
+  "sub": "11.1",
+  "topic": "Wellness",
+  "q": "Does seeking help affect my evaluation?",
+  "a": "No. Help-seeking is encouraged and **explicitly recognized as separate from professional competence evaluation**. Whenever feasible, psychiatric treatment is referred to professionals **not directly responsible for your academic promotion**.",
+  "tags": [
+   "help-seeking",
+   "confidential"
+  ]
+ },
+ {
+  "id": "qa-s11-04",
+  "sec": "s11",
+  "sub": "11.1",
+  "topic": "Wellness",
+  "q": "What is the policy on harassment and how can concerns be raised?",
+  "a": "**Zero tolerance** for harassment, bullying, intimidation, and discrimination. Grievance mechanisms are non-retaliatory; concerns can be escalated through the **Chief Resident, Training Officer, or Residency Training Committee**.",
+  "tags": [
+   "grievance",
+   "zero tolerance"
+  ]
+ },
+ {
+  "id": "qa-s11-05",
+  "sec": "s11",
+  "sub": "11.1",
+  "topic": "Wellness",
+  "q": "How often are wellness surveys done and are they confidential?",
+  "a": "**At least annually**, anonymous wellness surveys and burnout/resilience assessments. Individual data is **strictly shielded from academic evaluations**.",
+  "tags": [
+   "survey",
+   "annual"
+  ]
+ },
+ {
+  "id": "qa-s11-06",
+  "sec": "s11",
+  "sub": "11.1",
+  "topic": "Wellness",
+  "q": "How is duty-hour compliance monitored?",
+  "a": "Through **duty schedules and leave utilization records**, under the Residency Training Committee and Chief Resident (Occupational Wellness), to prevent excessive fatigue.",
+  "tags": [
+   "duty hours",
+   "occupational"
+  ]
+ },
+ {
+  "id": "qa-s11-07",
+  "sec": "s11",
+  "sub": "11.1",
+  "topic": "Wellness",
+  "q": "What are the Means of Verification for the wellness program?",
+  "a": "Duty schedules, leave records, mentorship logs, wellness survey results, and activity attendance reports.",
+  "tags": [
+   "MOV"
+  ]
+ },
+ {
+  "id": "qa-s11-08",
+  "sec": "s11",
+  "sub": "11.2",
+  "topic": "Graduate outcomes",
+  "q": "What are the SBPP exam outcomes of graduates?",
+  "a": "**100% (5 of 5)** passed the Diplomate Written Exam; **80% (4 of 5)** on first attempt and **20% (1 of 5)** on second. **60% (3 of 5)** have taken the Oral Exam and await results.",
+  "tags": [
+   "SBPP",
+   "pass rate"
+  ]
+ },
+ {
+  "id": "qa-s11-09",
+  "sec": "s11",
+  "sub": "11.2",
+  "topic": "Graduate outcomes",
+  "q": "What other outcomes do graduates show?",
+  "a": "**20% (1 of 5)** earned DPCAM in Addiction Medicine • **60% (3 of 5)** have Master's degrees (MHA/MBA) • **60% (3 of 5)** hold leadership positions • **100%** serve in Mariveles, Bataan and Regions II and III • **100%** are faculty supervising the next generation • **100%** remain in active practice • **100%** have a clean professional record.",
+  "tags": [
+   "outcomes",
+   "graduates"
+  ]
+ }
+]

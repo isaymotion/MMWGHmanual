@@ -1,0 +1,707 @@
+[
+ {
+  "id": "qz-s13-01",
+  "sec": "s13",
+  "sub": "13.1",
+  "level": 1,
+  "q": "Which program organizes the yearly excellence awards?",
+  "options": [
+   "Strategic Leadership Committee Awards Program",
+   "Gawad Sikap-Kawani Program",
+   "Program on Awards and Incentives for Service Excellence (PRAISE)",
+   "Paradigm of Progress Awards Committee"
+  ],
+  "answer": 2,
+  "why": "PRAISE organizes the yearly excellence awards with the HRMU and the Strategic Leadership Committee."
+ },
+ {
+  "id": "qz-s13-02",
+  "sec": "s13",
+  "sub": "13.1",
+  "level": 2,
+  "q": "Where are outstanding contributions regularly commended besides the yearly awards?",
+  "options": [
+   "Monthly unit meetings and flag ceremonies",
+   "Quarterly grand rounds",
+   "Annual graduation rites only",
+   "Weekly didactics"
+  ],
+  "answer": 0,
+  "why": "Achievements are commended during monthly unit meetings and flag ceremonies."
+ },
+ {
+  "id": "qz-s13-03",
+  "sec": "s13",
+  "sub": "13.3",
+  "level": 1,
+  "q": "On what date did the Psychiatry Unit receive recognition for full accreditation of the program?",
+  "options": [
+   "December 4, 2024",
+   "November 26, 2025",
+   "January 18, 2024",
+   "October 10, 2024"
+  ],
+  "answer": 3,
+  "why": "The Certificate of Recognition was conferred October 10, 2024 during the Paradigm of Progress Awards."
+ },
+ {
+  "id": "qz-s13-04",
+  "sec": "s13",
+  "sub": "13.3",
+  "level": 2,
+  "q": "What was the title of the DOH Hospital Summit 2025 presentation?",
+  "options": [
+   "Silent Chains, Hidden Suffering",
+   "Beyond Residency: Wellness and Mentoring in MMWGH's Psychiatry and Public Mental Health Training",
+   "Paradigm of Progress: Accreditation Journey",
+   "Katatagan Plus: Building Resilience"
+  ],
+  "answer": 1,
+  "why": "The program was a Best Practice Presenter, presenting 'Beyond Residency: Wellness and Mentoring...'."
+ },
+ {
+  "id": "qz-s13-05",
+  "sec": "s13",
+  "sub": "13.3",
+  "level": 3,
+  "q": "Which award did the residency program receive in 2023 and 2024 respectively?",
+  "options": [
+   "Gawad Sikap-Kawani Bronze, then Silver",
+   "Drivers of Progress, then Gawad Sikap-Kawani Gold",
+   "Gawad Sikap-Kawani Silver, then Bronze",
+   "Gawad Sikap-Kawani Gold, then Silver"
+  ],
+  "answer": 2,
+  "why": "Silver in 2023 and Bronze in 2024; Drivers of Progress came in 2025."
+ },
+ {
+  "id": "qz-s13-06",
+  "sec": "s13",
+  "sub": "13.4",
+  "level": 2,
+  "q": "What standing did the residency team reach in the 38th InterHospital Case Competition?",
+  "options": [
+   "Champion",
+   "Finalist",
+   "Second runner-up",
+   "Best Presenter"
+  ],
+  "answer": 1,
+  "why": "The team reached finalist standing on January 18, 2024."
+ },
+ {
+  "id": "qz-s13-07",
+  "sec": "s13",
+  "sub": "13.5",
+  "level": 2,
+  "q": "Which body named MMWGH an Institutional Partner for Learning in 2024?",
+  "options": [
+   "Career Executive Service Board (CESB)",
+   "Department of Health",
+   "Philippine Psychiatric Association",
+   "Human Resource Management Unit"
+  ],
+  "answer": 0,
+  "why": "CESB presented a Plaque of Appreciation on December 4, 2024."
+ },
+ {
+  "id": "qz-s13-08",
+  "sec": "s13",
+  "sub": "13.6",
+  "level": 3,
+  "q": "What place did the team get in the Dance Choreography Contest?",
+  "options": [
+   "Second Place",
+   "Fourth Place",
+   "Third Place",
+   "First Place"
+  ],
+  "answer": 3,
+  "why": "It won First Place on March 24, 2025; Fourth Place was in the Christmas Decor competition."
+ },
+ {
+  "id": "qz-a03-01",
+  "sec": "a03",
+  "sub": "1",
+  "level": 1,
+  "q": "How many domains does the Resident's Competency Evaluation Form (RCEF) cover?",
+  "options": [
+   "Four",
+   "Six",
+   "Five",
+   "Eight"
+  ],
+  "answer": 1,
+  "why": "RCEF covers Patient Care, Medical Knowledge, PBLI, ICS, Professionalism and Systems Based Practice."
+ },
+ {
+  "id": "qz-a03-02",
+  "sec": "a03",
+  "sub": "1",
+  "level": 2,
+  "q": "On the RCEF, what numerical value and equivalent does 'Proficient/Meets Expectations' carry?",
+  "options": [
+   "2, equivalent 75",
+   "3, equivalent 85",
+   "2, equivalent 70",
+   "1, equivalent 75"
+  ],
+  "answer": 0,
+  "why": "P = 2 with a percentage equivalent of 75."
+ },
+ {
+  "id": "qz-a03-03",
+  "sec": "a03",
+  "sub": "1",
+  "level": 3,
+  "q": "What is the RCEF rating key letter for 'Needs Improvement' and its equivalent?",
+  "options": [
+   "N = 1, equivalent 70",
+   "E = 0, equivalent 65",
+   "N = 0, equivalent 65",
+   "N = 0, equivalent 50"
+  ],
+  "answer": 2,
+  "why": "N is Needs Improvement, valued 0 with an equivalent of 65."
+ },
+ {
+  "id": "qz-a03-04",
+  "sec": "a03",
+  "sub": "2",
+  "level": 1,
+  "q": "What share of the final grade in the Performance Evaluation Summary Form comes from the RCEF?",
+  "options": [
+   "10%",
+   "15%",
+   "25%",
+   "20%"
+  ],
+  "answer": 3,
+  "why": "RCEF is 20%, the largest single parameter."
+ },
+ {
+  "id": "qz-a03-05",
+  "sec": "a03",
+  "sub": "2",
+  "level": 2,
+  "q": "Which parameter is weighted only 5% in the Performance Evaluation Summary Form?",
+  "options": [
+   "Didactics",
+   "Research",
+   "Supervision",
+   "Grand Rounds"
+  ],
+  "answer": 1,
+  "why": "Research is 5%; Didactics, Grand Rounds and Supervision are 10% each."
+ },
+ {
+  "id": "qz-a03-06",
+  "sec": "a03",
+  "sub": "2",
+  "level": 2,
+  "q": "Who accomplishes the Performance Evaluation Summary Form?",
+  "options": [
+   "The Training Officer",
+   "The resident's supervisor",
+   "The Chief Resident",
+   "The Chairperson, Professional Education Training and Research Unit"
+  ],
+  "answer": 0,
+  "why": "It is accomplished by the training officer and certified by the Chairperson of the PETRU."
+ },
+ {
+  "id": "qz-a03-07",
+  "sec": "a03",
+  "sub": "3",
+  "level": 1,
+  "q": "How much does each of the four Oral Examination domains carry?",
+  "options": [
+   "20%",
+   "30%",
+   "25%",
+   "15%"
+  ],
+  "answer": 2,
+  "why": "Data Gathering, Approach to Diagnosis, Case Formulation and Case Management are each 25%."
+ },
+ {
+  "id": "qz-a03-08",
+  "sec": "a03",
+  "sub": "4",
+  "level": 2,
+  "q": "What is the highest rating on the Oral Examination Rating Sheet scale and its label?",
+  "options": [
+   "5 - Excellent",
+   "4 - Excellent",
+   "5 - Exemplary",
+   "10 - Outstanding"
+  ],
+  "answer": 0,
+  "why": "The scale is 1 Unacceptable to 5 Excellent."
+ },
+ {
+  "id": "qz-a03-09",
+  "sec": "a03",
+  "sub": "4",
+  "level": 3,
+  "q": "Which Objective Assessment item carries the largest weight (10%) in the oral exam?",
+  "options": [
+   "Physical Examination",
+   "Mental Status Examination",
+   "Neurological Examination",
+   "History Taking"
+  ],
+  "answer": 1,
+  "why": "1C1 MSE is 10%; physical and neurological exams are 2.5% each."
+ },
+ {
+  "id": "qz-a03-10",
+  "sec": "a03",
+  "sub": "4",
+  "level": 3,
+  "q": "Which two Case Management components each carry 7.5% in the oral exam?",
+  "options": [
+   "General Principles and Psychosocial Resources",
+   "Biological Management and General Principles",
+   "Psychotherapeutic Management and Psychosocial Resources",
+   "Biological Management and Psychotherapeutic Management"
+  ],
+  "answer": 3,
+  "why": "Biological and Psychotherapeutic Management are each 7.5%; General Principles and Psychosocial Resources are 5%."
+ },
+ {
+  "id": "qz-a03-11",
+  "sec": "a03",
+  "sub": "5",
+  "level": 1,
+  "q": "On the Grand Rounds Evaluation Form, which category has the greatest weight?",
+  "options": [
+   "Skills (30)",
+   "Attitude (20)",
+   "Knowledge (50)",
+   "Case supervision (30)"
+  ],
+  "answer": 2,
+  "why": "Knowledge 50, Skills 30, Attitude 20, total 100."
+ },
+ {
+  "id": "qz-a03-12",
+  "sec": "a03",
+  "sub": "5",
+  "level": 2,
+  "q": "A Grand Rounds overall decision is 'Unsatisfactory' when the marks are:",
+  "options": [
+   "Less than 60",
+   "Less than 50",
+   "Less than 75",
+   "Less than 40"
+  ],
+  "answer": 1,
+  "why": "The form states Unsatisfactory is less than 50 marks."
+ },
+ {
+  "id": "qz-a03-13",
+  "sec": "a03",
+  "sub": "5",
+  "level": 2,
+  "q": "Who rates 'Timely Submission of Protocol' on the Grand Rounds form?",
+  "options": [
+   "Training Officer",
+   "Supervisor",
+   "Co-Supervisor",
+   "Chairperson, PETRU"
+  ],
+  "answer": 0,
+  "why": "Item 3.4 is marked as the Training Officer's."
+ },
+ {
+  "id": "qz-a03-14",
+  "sec": "a03",
+  "sub": "6",
+  "level": 2,
+  "q": "What is the highest rating on the Case Presentation Evaluation Form?",
+  "options": [
+   "5 - Exemplary",
+   "4 - Advanced",
+   "4 - Exceeds Expectations",
+   "3 - Exceeds Expectations"
+  ],
+  "answer": 2,
+  "why": "The scale runs 4 Exceeds, 3 Meets, 2 Developing, 1 Needs Significant Improvement."
+ },
+ {
+  "id": "qz-a03-15",
+  "sec": "a03",
+  "sub": "7",
+  "level": 2,
+  "q": "What is the weight of Content in the Didactics Evaluation Form?",
+  "options": [
+   "30%",
+   "40%",
+   "20%",
+   "50%"
+  ],
+  "answer": 3,
+  "why": "Content 50%, Delivery 30%, Professionalism 20%."
+ },
+ {
+  "id": "qz-a03-16",
+  "sec": "a03",
+  "sub": "8",
+  "level": 3,
+  "q": "On the Journal Presentation Evaluation Form, what does a score of 2 mean?",
+  "options": [
+   "Meets minimum passing requirements",
+   "Meets all core standards",
+   "Fails to meet standards",
+   "Exceeds all expectations"
+  ],
+  "answer": 0,
+  "why": "2 = meets minimum passing requirements; 1 = fails to meet standards."
+ },
+ {
+  "id": "qz-a03-17",
+  "sec": "a03",
+  "sub": "9",
+  "level": 2,
+  "q": "What is the top rating on the Psychotherapy Evaluation Form and its label?",
+  "options": [
+   "4 - Proficient",
+   "5 - Advanced",
+   "5 - Exemplary",
+   "5 - Exceeds Expectations"
+  ],
+  "answer": 2,
+  "why": "The scale runs 5 Exemplary to 1 Unsatisfactory."
+ },
+ {
+  "id": "qz-a03-18",
+  "sec": "a03",
+  "sub": "10",
+  "level": 2,
+  "q": "Which domain has the largest weight in the Research Presentation Evaluation Form?",
+  "options": [
+   "Defense and Q&A (25%)",
+   "Research Methodology (30%)",
+   "Introduction and Significance (15%)",
+   "Presentation (15%)"
+  ],
+  "answer": 1,
+  "why": "Research Methodology is 30%, Defense and Q&A 25%."
+ },
+ {
+  "id": "qz-a03-19",
+  "sec": "a03",
+  "sub": "10",
+  "level": 3,
+  "q": "On the Research Presentation scale, what score is labelled Satisfactory/Passing and its equivalent?",
+  "options": [
+   "3 = 75%",
+   "3 = 65%",
+   "2 = 75%",
+   "4 = 75%"
+  ],
+  "answer": 0,
+  "why": "3 is Satisfactory/Passing at 75%."
+ },
+ {
+  "id": "qz-a03-20",
+  "sec": "a03",
+  "sub": "11-12",
+  "level": 1,
+  "q": "What is recorded in the Mentoring Monitoring Form?",
+  "options": [
+   "Scores on four evaluation domains",
+   "Areas to be discussed and supervisor's feedback",
+   "Ratings of the mentor by the resident",
+   "Date of mentoring, key learnings/reflections, and the mentor's signature"
+  ],
+  "answer": 3,
+  "why": "It is a session log of dates, reflections and mentor signatures."
+ },
+ {
+  "id": "qz-a03-21",
+  "sec": "a03",
+  "sub": "13",
+  "level": 2,
+  "q": "Which is a domain of the Supervision Evaluation Form?",
+  "options": [
+   "Transference and Countertransference",
+   "Time Management",
+   "Preparation for Supervision",
+   "Research Methodology"
+  ],
+  "answer": 2,
+  "why": "Domains: Preparation, Clinical Judgement, Professional Ethics, Receptivity to Feedback."
+ },
+ {
+  "id": "qz-a03-22",
+  "sec": "a03",
+  "sub": "14",
+  "level": 2,
+  "q": "In the 360-Degree Evaluation Form, which item is optional for the evaluator?",
+  "options": [
+   "Rating of Professionalism",
+   "Name and signature",
+   "Area of rotation",
+   "Comments on strengths"
+  ],
+  "answer": 1,
+  "why": "Name of Evaluator and Signature of Evaluator are marked Optional."
+ },
+ {
+  "id": "qz-a03-23",
+  "sec": "a03",
+  "sub": "15",
+  "level": 3,
+  "q": "What is the form number of the Summary Template for 360-Degree Evaluation?",
+  "options": [
+   "MMH-RES-04-02-00",
+   "MMH-RES-03-01-00",
+   "MMH-RES-04-01-00",
+   "MMWGH-360-01"
+  ],
+  "answer": 0,
+  "why": "The template is Form No. MMH-RES-04-02-00."
+ },
+ {
+  "id": "qz-a04-01",
+  "sec": "a04",
+  "sub": "A",
+  "level": 1,
+  "q": "How many proposed priority areas does the research agenda list?",
+  "options": [
+   "Three",
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "answer": 2,
+  "why": "The table lists five proposed priority areas."
+ },
+ {
+  "id": "qz-a04-02",
+  "sec": "a04",
+  "sub": "A",
+  "level": 1,
+  "q": "What is the research agenda meant to guide?",
+  "options": [
+   "Residents' and consultants' choice of studies addressing patient, family and community needs",
+   "Allocation of residents' duty hours",
+   "Selection of residency applicants",
+   "Hospital budget planning"
+  ],
+  "answer": 0,
+  "why": "The agenda guides researchers in choosing studies relevant to patients, families and communities."
+ },
+ {
+  "id": "qz-a04-03",
+  "sec": "a04",
+  "sub": "A",
+  "level": 2,
+  "q": "Which priority area covers treatment adherence, relapse and readmission?",
+  "options": [
+   "Community mental health and access to care",
+   "Treatment and patient outcomes",
+   "Psychosocial care and family support",
+   "Quality of care and residency training"
+  ],
+  "answer": 1,
+  "why": "Those topics appear under Treatment and patient outcomes."
+ },
+ {
+  "id": "qz-a04-04",
+  "sec": "a04",
+  "sub": "A",
+  "level": 2,
+  "q": "Under which priority area would a study on barriers to consultation and referral systems fall?",
+  "options": [
+   "Community mental health and access to care",
+   "Psychosocial care and family support",
+   "Psychiatric disorders and co-occurring conditions",
+   "Treatment and patient outcomes"
+  ],
+  "answer": 0,
+  "why": "Barriers to consultation, referral systems, stigma belong to Community mental health and access to care."
+ },
+ {
+  "id": "qz-a04-05",
+  "sec": "a04",
+  "sub": "A",
+  "level": 2,
+  "q": "Which factor is NOT listed in how final research priorities are selected?",
+  "options": [
+   "Residents' year-level preference",
+   "Patient and service needs",
+   "Faculty expertise",
+   "The hospital's approved research directions"
+  ],
+  "answer": 0,
+  "why": "Selection is based on patient and service needs, records and resources, faculty expertise, and approved research directions."
+ },
+ {
+  "id": "qz-a04-06",
+  "sec": "a04",
+  "sub": "B",
+  "level": 2,
+  "q": "What must each project in the research activities inventory identify?",
+  "options": [
+   "Funding source and budget",
+   "Publication date and journal",
+   "Its link to the agenda, researchers and advisers, and current status",
+   "Ward and rotation of the researcher"
+  ],
+  "answer": 2,
+  "why": "The inventory links each project to the agenda and identifies researchers, advisers and status."
+ },
+ {
+  "id": "qz-a04-07",
+  "sec": "a04",
+  "sub": "C",
+  "level": 1,
+  "q": "What period do the scholarly outputs cover?",
+  "options": [
+   "2020 - 2024",
+   "2024 - 2026",
+   "2023 - 2025",
+   "2025 - 2027"
+  ],
+  "answer": 1,
+  "why": "The note states period covered 2024-2026, updated as of September 2026."
+ },
+ {
+  "id": "qz-a04-08",
+  "sec": "a04",
+  "sub": "C",
+  "level": 2,
+  "q": "Where have several residents' manuscripts been submitted for publication?",
+  "options": [
+   "Philippine Journal of Psychiatry",
+   "East Asian Archives of Psychiatry",
+   "World Journal of Psychiatry",
+   "Asian Journal of Psychiatry"
+  ],
+  "answer": 0,
+  "why": "Three entries were submitted to the Philippine Journal of Psychiatry."
+ },
+ {
+  "id": "qz-a09-01",
+  "sec": "a09",
+  "sub": "",
+  "level": 1,
+  "q": "What was the leading admission diagnosis in 2024?",
+  "options": [
+   "Bipolar affective disorder (372, 40.70%)",
+   "Schizophrenia (372, 40.70%)",
+   "Schizophrenia (298, 32.60%)",
+   "Depressive episode (372, 40.70%)"
+  ],
+  "answer": 1,
+  "why": "Schizophrenia led 2024 with 372 admissions, 40.70%."
+ },
+ {
+  "id": "qz-a09-02",
+  "sec": "a09",
+  "sub": "",
+  "level": 2,
+  "q": "How many bipolar affective disorder admissions were there in 2025?",
+  "options": [
+   "249",
+   "298",
+   "215",
+   "335"
+  ],
+  "answer": 0,
+  "why": "2025 bipolar admissions were 249 (28.99%)."
+ },
+ {
+  "id": "qz-a09-03",
+  "sec": "a09",
+  "sub": "",
+  "level": 2,
+  "q": "What share of admissions from January to August 2026 was schizophrenia?",
+  "options": [
+   "39.00%",
+   "40.70%",
+   "21.17%",
+   "46.44%"
+  ],
+  "answer": 3,
+  "why": "Schizophrenia was 215 admissions, 46.44%."
+ },
+ {
+  "id": "qz-a09-04",
+  "sec": "a09",
+  "sub": "",
+  "level": 1,
+  "q": "What is the third-leading admission diagnosis in 2024?",
+  "options": [
+   "Depressive episode (33)",
+   "Schizoaffective disorders (24)",
+   "Mental and behavioural disorder due to use of other stimulants including caffeine (70)",
+   "Alcohol use disorder (17)"
+  ],
+  "answer": 2,
+  "why": "Stimulants including caffeine ranked third with 70, 7.66%."
+ },
+ {
+  "id": "qz-a09-05",
+  "sec": "a09",
+  "sub": "",
+  "level": 3,
+  "q": "How many Psychiatry outpatients were recorded in 2025 (department table)?",
+  "options": [
+   "14,209",
+   "19,236",
+   "18,901",
+   "26,019"
+  ],
+  "answer": 1,
+  "why": "The 2025 dashboard lists Psychiatry total 19,236."
+ },
+ {
+  "id": "qz-a09-06",
+  "sec": "a09",
+  "sub": "",
+  "level": 2,
+  "q": "Which department had the most outpatients in 2024?",
+  "options": [
+   "GMS (18,901)",
+   "Psychiatry (14,209)",
+   "Wellness (4,641)",
+   "Dental (1,843)"
+  ],
+  "answer": 0,
+  "why": "GMS led with 18,901 of the 41,833 total."
+ },
+ {
+  "id": "qz-a09-07",
+  "sec": "a09",
+  "sub": "",
+  "level": 3,
+  "q": "Which was the busiest month for Psychiatry outpatients in 2024?",
+  "options": [
+   "September (1,493)",
+   "October (1,479)",
+   "May (1,367)",
+   "July (1,420)"
+  ],
+  "answer": 0,
+  "why": "September 2024 had 1,493, the highest monthly total."
+ },
+ {
+  "id": "qz-a09-08",
+  "sec": "a09",
+  "sub": "",
+  "level": 2,
+  "q": "Which is the leading outpatient diagnosis in the 2025 dashboard?",
+  "options": [
+   "Bipolar affective disorder (8.95%)",
+   "Depressive episode (8.08%)",
+   "Schizophrenia (8.95%)",
+   "Schizophrenia (5.39%)"
+  ],
+  "answer": 2,
+  "why": "Schizophrenia is 8.95%, bipolar 8.08%, depressive episode 5.39%."
+ }
+]

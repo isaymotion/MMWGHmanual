@@ -1,0 +1,502 @@
+[
+ {
+  "id": "qa-s01-01",
+  "sec": "s01",
+  "sub": "",
+  "topic": "Manual review",
+  "q": "How often is this manual formally reviewed?",
+  "a": "**Annually**, by the Residency Training Unit. Interim revisions may be made as required by institutional policy changes, specialty board requirements, or accreditation standards.",
+  "tags": [
+   "revision",
+   "review"
+  ]
+ },
+ {
+  "id": "qa-s01-02",
+  "sec": "s01",
+  "sub": "",
+  "topic": "Manual review",
+  "q": "Who must review and approve a revision of the manual?",
+  "a": "All revisions require documented review and approval by the **Training Officer** and the **Designated Institutional Official** where applicable.",
+  "tags": [
+   "revision",
+   "approval"
+  ]
+ },
+ {
+  "id": "qa-s01-03",
+  "sec": "s01",
+  "sub": "",
+  "topic": "Versions",
+  "q": "What is the latest version of the manual and what changed?",
+  "a": "**Version 4** (2026-04-01, effective 2026-08-31): a comprehensive overhaul for institutional re-accreditation. It integrated CHED/SBPP PLOs and WPA objectives and added AI, Telepsychiatry, and formal Resident Wellness policies and updated Graduate Outcomes.",
+  "tags": [
+   "version",
+   "overhaul"
+  ]
+ },
+ {
+  "id": "qa-s01-04",
+  "sec": "s01",
+  "sub": "",
+  "topic": "Versions",
+  "q": "When was the first formal release of the manual?",
+  "a": "**Version 1**, dated and effective **2021-01-01**, the initial formal release for the newly established PPMH Residency Training Program.",
+  "tags": [
+   "version",
+   "first release"
+  ]
+ },
+ {
+  "id": "qa-s02-01",
+  "sec": "s02",
+  "sub": "2.2",
+  "topic": "Program history",
+  "q": "When was the PPMH Residency Training Program established, and with how many people?",
+  "a": "In **February 2020**, under Medical Center Chief II Dr. Maria Lourdes L. Evangelista and Training Officer Dr. Rodelen B. Paccial. It started with **six consultants** and an initial cohort of **8 residents**.",
+  "tags": [
+   "program",
+   "founding"
+  ]
+ },
+ {
+  "id": "qa-s02-02",
+  "sec": "s02",
+  "sub": "2.2",
+  "topic": "Program identity",
+  "q": "What does LEADERS stand for?",
+  "a": "**L**eaders, **E**ducators, **A**dvocates, **D**iagnosticians, **E**xperts, **R**esearchers, and **S**ocial Change Agents.",
+  "tags": [
+   "LEADERS",
+   "outcomes"
+  ]
+ },
+ {
+  "id": "qa-s02-03",
+  "sec": "s02",
+  "sub": "2.2",
+  "topic": "Program identity",
+  "q": "What makes the PPMHRTP different from standard general psychiatry residencies?",
+  "a": "The integration of **Public Mental Health**: systems-based practice, community mental health promotion, and the three levels of disease prevention. Residents are deployed to give mental wellness, disease prevention, and stress management programs in local schools and workplaces.",
+  "tags": [
+   "public mental health",
+   "community"
+  ]
+ },
+ {
+  "id": "qa-s02-04",
+  "sec": "s02",
+  "sub": "2.2",
+  "topic": "Program activities",
+  "q": "What is the mhGAP partnership of the program?",
+  "a": "The program spearheads the rollout of WHO's **Mental Health Gap Action Programme (mhGAP)** with DOH-CLCHD. At least **one Municipal Health Officer and one RHU Nurse** in every municipality of Central Luzon receive formal mhGAP training and continuous clinical supervision. It also sets up a bi-directional referral network with MMWGH.",
+  "tags": [
+   "mhGAP",
+   "DOH-CLCHD"
+  ]
+ },
+ {
+  "id": "qa-s02-05",
+  "sec": "s02",
+  "sub": "2.2",
+  "topic": "Program history",
+  "q": "Who became Training Officer in 2025?",
+  "a": "**Dr. Irene Carmelle S. Tan** assumed the roles of Training Officer and Head of the Professional Education Training and Research Unit (PETRU). A formalized pre-residency training protocol was implemented under her administration.",
+  "tags": [
+   "training officer",
+   "PETRU"
+  ]
+ },
+ {
+  "id": "qa-s02-06",
+  "sec": "s02",
+  "sub": "2.1",
+  "topic": "Hospital history",
+  "q": "When was the hospital renamed MMWGH and what did the law change?",
+  "a": "**Republic Act No. 11288**, enacted **April 12, 2019**, renamed the facility Mariveles Mental Wellness and General Hospital. It authorized psychiatric beds to expand from **500 to 700** and mandated a **100-bed Level 1 General Hospital**.",
+  "tags": [
+   "RA 11288",
+   "renaming"
+  ]
+ },
+ {
+  "id": "qa-s02-07",
+  "sec": "s02",
+  "sub": "2.1",
+  "topic": "Hospital history",
+  "q": "What ISO milestones has the hospital reached?",
+  "a": "In **2014** it became the first mental health institution in the Philippines with **ISO 9001:2008** certification. It transitioned to **ISO 9001:2015** in **August 2017**.",
+  "tags": [
+   "ISO",
+   "quality"
+  ]
+ },
+ {
+  "id": "qa-s02-08",
+  "sec": "s02",
+  "sub": "2.1",
+  "topic": "Hospital history",
+  "q": "How many inpatient admissions and outpatient consultations did MMWGH handle in 2025?",
+  "a": "**859 inpatient admissions** and **18,091 outpatient consultations** in 2025. In the first semester of 2026: 432 admissions and 11,476 outpatient visits.",
+  "tags": [
+   "census",
+   "2025"
+  ]
+ },
+ {
+  "id": "qa-s03-01",
+  "sec": "s03",
+  "sub": "3.1",
+  "topic": "Hospital vision",
+  "q": "What is the MMWGH vision?",
+  "a": "\"Mariveles Mental Wellness and General Hospital is the premier **client-oriented DOH hospital**, providing **safe, efficient, and quality services**.\"",
+  "tags": [
+   "vision",
+   "MMWGH"
+  ]
+ },
+ {
+  "id": "qa-s03-02",
+  "sec": "s03",
+  "sub": "3.1",
+  "topic": "Hospital mission",
+  "q": "What is the MMWGH mission?",
+  "a": "\"The institution is committed to delivering **compassionate, safe, and high-quality healthcare** in every encounter by **preserving dignity, strengthening hope, and promoting holistic well-being** for a healthier and more resilient community.\"",
+  "tags": [
+   "mission",
+   "MMWGH"
+  ]
+ },
+ {
+  "id": "qa-s03-03",
+  "sec": "s03",
+  "sub": "3.1",
+  "topic": "Core values",
+  "q": "What are the core values of MMWGH?",
+  "a": "**Fairness · Accountability · Continuous Improvement**",
+  "tags": [
+   "core values"
+  ]
+ },
+ {
+  "id": "qa-s03-04",
+  "sec": "s03",
+  "sub": "3.1",
+  "topic": "Hospital vision",
+  "q": "What is MMWGH's strategic positioning?",
+  "a": "\"A **paradigm of progress in mental health** with a **fully functional general hospital** for Central and Northern Luzon by **2028**.\"",
+  "tags": [
+   "strategic positioning",
+   "2028"
+  ]
+ },
+ {
+  "id": "qa-s03-05",
+  "sec": "s03",
+  "sub": "3.1",
+  "topic": "Hospital mission",
+  "q": "What does the MMWGH Quality Policy commit to?",
+  "a": "Providing **affordable quality mental and medical health care** with Fairness, Accountability, and Continuous Improvement; ensuring compliance with statutory and regulatory requirements; and continually improving its Quality Management System to exceed client satisfaction.",
+  "tags": [
+   "quality policy",
+   "QMS"
+  ]
+ },
+ {
+  "id": "qa-s03-06",
+  "sec": "s03",
+  "sub": "3.2",
+  "topic": "Program vision",
+  "q": "What is the PPMHRTP program vision?",
+  "a": "To be the **premier psychiatric residency training institution in Central and Northern Luzon**, recognized for producing clinical leaders who advance both institutional and community-based mental wellness. It aims to bridge specialized hospital care and decentralized public health initiatives, and to empower psychiatrists who are diagnosticians, clinicians, advocates, and researchers committed to scalable, sustainable healthcare reforms.",
+  "tags": [
+   "program vision",
+   "PPMHRTP"
+  ]
+ },
+ {
+  "id": "qa-s03-07",
+  "sec": "s03",
+  "sub": "3.2",
+  "topic": "Program mission",
+  "q": "What is the PPMHRTP program mission?",
+  "a": "To cultivate **highly competent, ethical, and socially accountable psychiatrists** equipped to deliver comprehensive mental health care across diverse clinical and community settings. It integrates evidence-based clinical practice with context-specific healthcare methodologies and fosters expertise in **transcultural psychiatry** and **community-based healthcare projects**.",
+  "tags": [
+   "program mission",
+   "PPMHRTP"
+  ]
+ },
+ {
+  "id": "qa-s03-08",
+  "sec": "s03",
+  "sub": "3.3",
+  "topic": "Strategic alignment",
+  "q": "How is the program aligned with the hospital's strategic vision, and what is the 2030 target?",
+  "a": "The PPMHRTP is aligned with the **MMWGH 2028** vision of a fully integrated mental health center and general hospital for Northern and Central Luzon. By **2030** it intends to establish a **replicable provincial mental health model** that integrates psychiatric support into educational and occupational settings, reducing stigma and optimizing community wellness.",
+  "tags": [
+   "alignment",
+   "2030"
+  ]
+ },
+ {
+  "id": "qa-s04-01",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Line of authority",
+  "q": "Who is the Training Officer of the program?",
+  "a": "**Irene Carmelle S. Tan, MD, FPPA**, Training Officer, Psychiatry and Public Mental Health Residency.",
+  "tags": [
+   "training officer",
+   "Tan"
+  ]
+ },
+ {
+  "id": "qa-s04-02",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Line of authority",
+  "q": "What is the line of authority from the Secretary of Health down to the Training Officer?",
+  "a": "Edwin M. Mercado (Secretary of Health) • Gloria J. Balboa (DOH Undersecretary) • Corazon I. Flores (Regional Director) • Dennis Dayao L. Ordoña (Medical Center Chief II) • Ruby Lynda T. Reyes (OIC-Chief Medical Professional Staff II) • Joeffrey L. Cruzada (Head, Advanced Comprehensive Center for Mental Health) • Irene Carmelle S. Tan (Training Officer).",
+  "tags": [
+   "org chart",
+   "chain"
+  ]
+ },
+ {
+  "id": "qa-s04-03",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Line of authority",
+  "q": "Who is the Medical Center Chief II?",
+  "a": "**Dennis Dayao L. Ordoña, MD**.",
+  "tags": [
+   "medical center chief"
+  ]
+ },
+ {
+  "id": "qa-s04-04",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Support and teams",
+  "q": "Who provides administrative support to the Training Officer?",
+  "a": "Two Administrative Assistants I: **Jackie A. Tamayao, RPm** and **Maria Vivienne Allen A. Pareño, RPm**.",
+  "tags": [
+   "admin support"
+  ]
+ },
+ {
+  "id": "qa-s04-05",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Support and teams",
+  "q": "Who heads the multidisciplinary team units?",
+  "a": "**Maria Theresa Sarah C. Rivera** (Head, Occupational Therapy Unit) • **Mel Vinci D. Cruz** (Head, Psychological Services Unit) • **Roselyn N. Mararac, RSW** (Head, Medical Social Work Unit) • **Arlene A. Angeles, RN** (Chief Nurse, Head, Nursing Service).",
+  "tags": [
+   "multidisciplinary",
+   "unit heads"
+  ]
+ },
+ {
+  "id": "qa-s04-06",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Consultants",
+  "q": "Who heads the Neurology Unit?",
+  "a": "**Patricia Anne Tayao-Mejia, MD, FPNA** (Medical Specialist III, Head, Neurology Unit). Other neurology faculty: Kathrina Campos, Roshan Krytal R. Ulpindo, and Clinton R. Rabadon.",
+  "tags": [
+   "neurology"
+  ]
+ },
+ {
+  "id": "qa-s04-07",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Residents (Jan 2027)",
+  "q": "Who is the Chief Resident and how are the residents distributed (January 2027 update)?",
+  "a": "Chief Resident: **Andrei Jose M. Bargas, MD**. **3rd year: 7** residents • **2nd year: 3** • **1st year: 5**. The printed chart is as of July 15, 2026; the resident part is updated to January 2027 (everyone moved up a year level, five first years joined).",
+  "tags": [
+   "chief resident",
+   "roster"
+  ]
+ },
+ {
+  "id": "qa-s04-08",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Residents (Jan 2027)",
+  "q": "Who are the 3rd year residents (January 2027)?",
+  "a": "Miguel Enrico P. Teves • Rey Vincent R. Triunfante • Avery A. De Leon • Romeo A. Abaya, Jr. • Victoria Mae B. Gigante • Selina Faye M. Fajutar • Genesis C. Lagrimas.",
+  "tags": [
+   "3rd year",
+   "roster"
+  ]
+ },
+ {
+  "id": "qa-s04-09",
+  "sec": "s04",
+  "sub": "",
+  "topic": "Residents (Jan 2027)",
+  "q": "Who are the 2nd and 1st year residents (January 2027)?",
+  "a": "**2nd year:** Erica Mae F. Jimenez • Alyssa A. Cajumban • Joseph Aldrin H. Reyes. **1st year:** Regina Catherine C. David • Roberto Antonio L. Manuel • Ma. Isabella P. Navarro • Jessika Blanka C. Ocampo • Patricia Llana P. Suson.",
+  "tags": [
+   "2nd year",
+   "1st year",
+   "roster"
+  ]
+ },
+ {
+  "id": "qa-s05-01",
+  "sec": "s05",
+  "sub": "5.1",
+  "topic": "Faculty role",
+  "q": "What is the role of faculty in resident development?",
+  "a": "Faculty are the cornerstone of high-quality, ethical, and culturally responsive psychiatric education, giving competent **supervision, mentorship, and role modeling**. They also advance evidence-based practice, community service, and public mental health research.",
+  "tags": [
+   "faculty role",
+   "mentorship"
+  ]
+ },
+ {
+  "id": "qa-s05-02",
+  "sec": "s05",
+  "sub": "5.2",
+  "topic": "Faculty development",
+  "q": "What does the Faculty Development Program train faculty in?",
+  "a": "Adult learning principles, interactive learning technologies, and structured models for teaching during brief clinical encounters; **real-time constructive feedback through direct observation** (to minimize evaluation inflation); remediation of learners in difficulty; consultant wellness and psychological safety; leadership, quality improvement projects, and supervising resident research from **IRB submission to manuscript preparation**.",
+  "tags": [
+   "faculty development",
+   "feedback"
+  ]
+ },
+ {
+  "id": "qa-s05-03",
+  "sec": "s05",
+  "sub": "5.2",
+  "topic": "Faculty development",
+  "q": "What are LDNA and IDP?",
+  "a": "**Learning and Development Needs Assessments (LDNA)** and **Individual Development Plans (IDP)**: diagnostic tools within the faculty development program that identify performance gaps across core, organizational, technical, and leadership competencies.",
+  "tags": [
+   "LDNA",
+   "IDP"
+  ]
+ },
+ {
+  "id": "qa-s05-04",
+  "sec": "s05",
+  "sub": "5.3",
+  "topic": "Supervision",
+  "q": "What do supervisors review under the Supervision Program?",
+  "a": "Supervisors rigorously review **all clinical decisions, psychopharmacological interventions, and psychotherapeutic formulations**, ensuring diagnostic accuracy using **DSM-5-TR and ICD-11** criteria.",
+  "tags": [
+   "supervision",
+   "DSM-5-TR",
+   "ICD-11"
+  ]
+ },
+ {
+  "id": "qa-s05-05",
+  "sec": "s05",
+  "sub": "5.3",
+  "topic": "Supervision",
+  "q": "What does supervision cover beyond bedside psychotherapy?",
+  "a": "Tele-psychiatry, management of acute behavioral disturbances, and complex ethical dilemmas such as **involuntary commitment** and **boundary maintenance**. Real-time observation and session reviews give feedback on therapeutic alliances, and residents must justify clinical decisions with current literature.",
+  "tags": [
+   "supervision",
+   "ethics"
+  ]
+ },
+ {
+  "id": "qa-s05-06",
+  "sec": "s05",
+  "sub": "5.4",
+  "topic": "Mentoring",
+  "q": "Is mentoring part of my clinical evaluation?",
+  "a": "No. The Mentoring Program supports longitudinal career development and **distinctly separates personal and professional guidance from formal clinical evaluation**.",
+  "tags": [
+   "mentoring",
+   "evaluation"
+  ]
+ },
+ {
+  "id": "qa-s05-07",
+  "sec": "s05",
+  "sub": "5.4",
+  "topic": "Mentoring",
+  "q": "What is the purpose of the Mentoring Program?",
+  "a": "Residents are paired with experienced faculty to enhance trainee retention, promote work-life integration, and improve team relationships. Residents take ownership of their professional trajectories. Mentors get resources to improve active listening and communication, and the program evaluates its own efficacy.",
+  "tags": [
+   "mentoring",
+   "pairing"
+  ]
+ },
+ {
+  "id": "qa-s05-08",
+  "sec": "s05",
+  "sub": "5.5",
+  "topic": "Training coordinators",
+  "q": "Who are the Training Coordinators for each year level?",
+  "a": "**First year:** Mel Vinci D. Cruz, MD • **Second year:** Kristina Ruth B. Lindain, MD, FPPA • **Third year:** Robert Gerard O. Kelemen, MD, FPPA.",
+  "tags": [
+   "year level",
+   "coordinator"
+  ]
+ },
+ {
+  "id": "qa-s05-09",
+  "sec": "s05",
+  "sub": "5.5",
+  "topic": "Faculty roster",
+  "q": "Who is the Chief Training Officer / PETRU Chairperson?",
+  "a": "**Irene Carmelle S. Tan, MD, FPPA** (Medical Specialist IV): Chief Training Officer/Chairperson, Professional Education, Training and Research Unit, and Training Officer of the PPMH Residency Training Program.",
+  "tags": [
+   "Tan",
+   "PETRU"
+  ]
+ },
+ {
+  "id": "qa-s05-10",
+  "sec": "s05",
+  "sub": "5.5",
+  "topic": "Faculty roster",
+  "q": "Which consultants are in charge of which wards and units?",
+  "a": "**Kelemen:** Male Ward and Geriatric and Neurodevelopmental Ward • **Concepcion:** Female Ward and Pay Ward (Male and Female) • **Cruzada:** Acute Crisis Intervention Unit (and Department Head, ACCMH) • **Lindain:** Unit Head, Outpatient Department • **Rivera:** Unit Head, Occupational Therapy Unit • **Cruz:** Unit Head, Psychological Services Unit.",
+  "tags": [
+   "wards",
+   "consultant-in-charge"
+  ]
+ },
+ {
+  "id": "qa-s05-11",
+  "sec": "s05",
+  "sub": "5.5",
+  "topic": "Faculty roster",
+  "q": "Who are the visiting consultants?",
+  "a": "**Jhun Robbie Y. Galicia, MD, FPPA** and **Constantine L. Yu Chua, MD, MFMH, FPPA, FPSCAP**.",
+  "tags": [
+   "visiting consultants"
+  ]
+ },
+ {
+  "id": "qa-s05-12",
+  "sec": "s05",
+  "sub": "5.5",
+  "topic": "Faculty roster",
+  "q": "What other roles do Dr. Lindain and Dr. Cruz hold besides year level coordination?",
+  "a": "**Lindain:** Chairperson, Hospital Medical Credentialing Committee. **Cruz:** Program Head, Patient Wellness Program.",
+  "tags": [
+   "Lindain",
+   "Cruz"
+  ]
+ },
+ {
+  "id": "qa-s05-13",
+  "sec": "s05",
+  "sub": "5.5",
+  "topic": "Faculty roster",
+  "q": "Who is Division Head, General Medical Service?",
+  "a": "**Ruby Lynda T. Reyes, MD, MHM, MBA** (Medical Specialist IV, OIC-Chief Medical Professional Staff II).",
+  "tags": [
+   "Reyes"
+  ]
+ }
+]

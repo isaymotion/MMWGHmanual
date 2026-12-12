@@ -1,6 +1,6 @@
 # HANDOFF — MMWGH Residency Manual app (isaymotion/MMWGHmanual)
 
-_Last updated: 2026-12-12, after Pass 8 (app v1.8.0). **All 8 passes are done — the whole manual is in the app.**_
+_Last updated: 2026-12-12, after Pass 13 (app v1.13.0). Manual content complete (passes 1–8). Study tools passes 9–13 done; **next: Pass 14 (fill-in forms), then Pass 15.**_
 
 ## 1. Project and audience
 - A GitHub Pages web app (PWA) of the official **MMWGH PPMH-RTP Manual 2026** (Psychiatry and Public Mental Health Residency Training Program, Mariveles Mental Wellness and General Hospital). Readers: residents, consultants and staff of the program, mostly on phones.
@@ -54,6 +54,26 @@ Private data file (`MMWGH Manual private data (locked).json`):
   - **moa-trc-1..3, moa-aufmc-1..3, moa-bghmc-1..5, att-lab-1, att-ecg-1** (WebP);
   - people fac-* (15 faculty: photo + bio + cv list) and res-* (15 residents: photo + facts).
 - The app stores it in IndexedDB `mmwghmanual-private` (not in backups). build_private/unpack_private handle .jpg, .png and .webp.
+
+## 3b. Study tools (owner approved all 7 ideas on 2026-12-12; #4 answers + #5 quiz to be comprehensive over several passes, and in the bottom bar)
+- **Tab bar (phones):** Home · Answers · Quiz · Saved · Menu (5 columns). What's new and About moved into the Menu drawer; the What's new badge sits on the Menu tab. NAV group Start also lists Quick answers / Quiz / Saved.
+- **Quick answers** `#/answers`, `#/answers/<secId>` (filter), `#/answers/<qa-id>` (opens + scrolls). In-page filter box, section chips, grouped by section → topic, each answer has "Read X in the manual" + bookmark. Answers are added to the main search (kind "Quick answer"). Answer text: `**bold**`; ` • ` with ≥3 parts renders as a list.
+- **Quiz** `#/quiz` (stats, sets, by-section mastery, recent results, reset), `#/quiz/<set>` where set = quick | basics (level 1) | new | missed | <secId>. Run state in memory (RUN); options shuffled; feedback with `why` + manual link; end screen with retry-missed. Storage: `quiz` {qid:{n,ok,last,t}}, `quizRuns` (last 30).
+- **Saved** `#/saved`: bookmarks (`marks` [{href,title,kind,t}]) for sections, subsections (button injected into each `h2.sec-h` by AFTER.s), quick answers; notes (`notes` {secId:{text,t}}) from the "My notes" box at the end of every section (`#/s/<id>/note` jumps to it). All in `mrm:v1:` → included in backups.
+- Each section page ends with "N quick answers" + "Quiz this section" buttons when content exists.
+- **Data files:** `data/answers-N.js` push onto `window.MANUAL_QA` [{id:'qa-s07-01', sec, sub, topic, q, a, tags}], `data/quiz-N.js` push onto `window.MANUAL_QUIZ` [{id:'qz-s07-01', sec, sub, level 1–3, q, options[4], answer, why}]. Add each new file to index.html (after a09.js, before js/app.js) and sw.js CORE.
+- **Tools:** `tools/mkcontent.py N "label"` (validates + writes data/answers-N.js, quiz-N.js + registers them), `tools/release.py x.y.z "title" items.json` (bumps app-meta + sw + changelog), `tools/qa9.py` (answers/quiz/saved), `tools/qa13.py` (tracker).
+- **Content recipe:** dump the sections' blocks to `/home/claude/content/batchN_src.json` (node, see Pass 9), give a Sonnet subagent `prompts/qa-quiz-writing.md` + batch name + targets; it writes `batchN_qa.json` / `batchN_quiz.json`. Review every item yourself (print q ⇒ answer), check 4 options/answer index/unique ids, convert to JS (python json.dumps per item), run `tools/qa9.py`. Raw batches are kept in dev-tools `content/`.
+
+| Pass | Study-tool work | State |
+|---|---|---|
+| 9 | Tab bar, bookmarks + notes, Answers + Quiz engines, content §1–5 (42 answers, 44 questions) | ✔ v1.9.0 |
+| 10 | Answers + Quiz: §6 Curriculum, §7 Academic Policies (93 / 88) | ✔ v1.10.0 |
+| 11 | Answers + Quiz: §8–11 (88 / 82) | ✔ v1.11.0 |
+| 12 | Answers + Quiz: §13 + App. III, IV, IX (48 / 47) and App. II syllabi (75 / 63). Totals **346 answers, 324 questions** (96 level-1). Orientation basics = 20 random level-1; by-section rounds capped at 25 | ✔ v1.12.0 |
+| 13 | "My residency" `#/track` (data/tracker.js: years → groups → items {id,t,src}; everyYear items get `y<N>-` prefix; ticks in `track`, year in `trackYear`) + research tracker `#/track/research` (`research` [{id,title,kind,area,adviser,stage,due,notes}]); Home tile with % | ✔ v1.13.0 |
+| 14 | #1 Fill-in evaluation forms (App. III & V) → print/save PDF with hospital name + form number | **next** |
+| 15 | #7 "What changed" view (roster/manual updates diff) + final whole-app check | |
 
 ## 4. Per-unit recipe (if any part is ever redone)
 1. **Extract the pages.**
@@ -141,6 +161,8 @@ Pass 8 final check results:
   - Appendix IV, Triunfante's agenda area "Psychiatric Epidemiology and Disease Profiling" is not one of the five listed priority areas.
   - Appendix IV, Abaya's project lists no adviser.
   - Appendix VI: the TRC and BGHMC agreements have blank start dates, so only the stamp dates are shown.
+  - Found while writing passes 10–12 (kept as printed): Addiction rotation 3 months (9.1/9.2) vs "two-month rotation" at TRC (9.5.1); Forensic 2nd year only (9.1) vs "2nd and 3rd Year" (9.2.7); Toxicology rotation mapped to YL3 (6.4.2) but course is YL2 and not in 6.5 rotation lists; Journal Club quarterly (8.3.4); mentoring "one session per quarter" (8.5.3) vs "Regularly" (Table 11.1); probation "after two rating periods" vs "past three ratings" (7.2.1); nothing stated for a cumulative grade below 70; table 6.3.2 cites "PLO 11" (only 10 PLOs); program name spelled PPMH-RTP / PPMHRTP / PPHMRTP / PTRP; Oral exam domain "4C" vs "4D" (App. III); Grand Rounds Attitude weight 20 vs items summing to 16; App. IX outpatient totals 14,209 vs 14,184 (2024) and 19,236 vs 19,240 (2025); 10.2.3 cites the AI policy as "Section 7.4" (it is 7.6).
+  - Found while writing Pass 9 questions (kept as printed; Q&A uses each section's own wording): Lindain "Head, Out Patient Psychiatry" (§4) vs "Unit Head, Outpatient Department" (§5); §2 says 2025 faculty were 7 full-time + 1 part-time + 2 visiting psychiatrists vs 8 + 2 in the §4/§5 rosters; Lazareto de Mariveles "1850s" (§2 text) vs "established in 1882" (Figure 1 caption); Cruz is First Year Coordinator in §5 but not shown as such in §4.
 
 ## 9. Files to re-attach in a new chat
 - `MMWGH_PPMH_RTP_Manual_2026_FINAL-FINAL.pdf`: only needed if content is redone.
