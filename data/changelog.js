@@ -4,6 +4,16 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.13.0',
+    date: '2026-12-12',
+    title: "My residency: year-level checklist and research tracker",
+    items: [
+      { type: 'feature', text: "My residency: choose your year level and tick off what that year requires. The list covers rotations, courses, the first-year probation ratings, RCEF, IPCR, the 360-degree evaluation, written and oral exams, Grand Rounds and didactics attendance. Third years also get the graduation requirements. Every item links to its source in the manual.", href: '#/track' },
+      { type: 'feature', text: "Research tracker: add your research study and case report, then follow each one through the stages the department uses (proposal, technical review, ethics, data gathering, presentation, submission). Each project keeps its adviser, next deadline and notes.", href: '#/track/research' },
+      { type: 'update', text: "Home now has a My residency tile showing your progress for the year. Like your notes, everything in it stays on this device and is included in backups." }
+    ]
+  },
+  {
     version: '1.12.0',
     date: '2026-12-12',
     title: "Quick answers and quiz for the whole manual: syllabi, evaluation forms and more",
