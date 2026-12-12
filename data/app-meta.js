@@ -3,7 +3,7 @@ window.APP_META = {
   name: 'MMWGH Residency Manual',
   short: 'Manual',
   tagline: 'PPMH-RTP Residency Manual 2026',
-  version: '1.1.0',
+  version: '1.2.0',
   repo: 'MMWGHmanual',
   attribution: 'App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com'
 };
