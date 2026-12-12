@@ -4,6 +4,18 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.4.0',
+    date: '2026-12-12',
+    title: 'Sections 12–13, Appendices VIII–IX, new icon',
+    items: [
+      { type: 'content', text: 'Section 12 Roster of Resident Physicians, by year level. Photos, ages, schools and internships appear once the private data file is imported.', href: '#/s/s12' },
+      { type: 'content', text: 'Section 13 Awards and Recognition of the program and department.', href: '#/s/s13' },
+      { type: 'content', text: 'Appendix VIII List of References (95 references) and Appendix IX Relevant Hospital Statistics (admission and outpatient census tables for 2024 to 2026).', href: '#/s/a09' },
+      { type: 'update', text: 'New app icon (the MMWGH seal) and a new home-screen name, “MMWGH Manual”. On iPhone and iPad, remove and re-add the app to see them; your settings are kept.' },
+      { type: 'feature', text: 'A new private data file adds the residents’ details. Import it again under Private data with the same passphrase.', href: '#/private' }
+    ]
+  },
+  {
     version: '1.3.0',
     date: '2026-12-12',
     title: 'Sections 9–11',
