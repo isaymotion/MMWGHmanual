@@ -1024,7 +1024,7 @@
     var s = qStats(), sets = [];
     sets.push({ key: 'quick', label: 'Quick 10', desc: '10 random questions from the whole manual', pick: function () { return shuffle(QUIZ).slice(0, 10); } });
     var basics = QUIZ.filter(function (x) { return (x.level || 1) === 1; });
-    if (basics.length) sets.push({ key: 'basics', label: 'Orientation basics', desc: basics.length + ' must-know questions for new residents and staff', pick: function () { return shuffle(basics); } });
+    if (basics.length) sets.push({ key: 'basics', label: 'Orientation basics', desc: '20 random questions from ' + basics.length + ' must-knows for new residents and staff', pick: function () { return shuffle(basics).slice(0, 20); } });
     var unseen = QUIZ.filter(function (x) { return !s[x.id]; });
     if (unseen.length && unseen.length < QUIZ.length) sets.push({ key: 'new', label: 'Not yet answered', desc: unseen.length + ' questions you haven’t tried', pick: function () { return shuffle(unseen).slice(0, 15); } });
     var miss = missedIds();
@@ -1033,7 +1033,7 @@
   }
   function secSet(sec) {
     var qs = QUIZ.filter(function (x) { return x.sec === sec.id; });
-    return { key: sec.id, label: secLabel(sec) + '. ' + sec.title, desc: qs.length + ' questions', pick: function () { return shuffle(qs); } };
+    return { key: sec.id, label: secLabel(sec) + '. ' + sec.title, desc: qs.length + ' questions', pick: function () { return shuffle(qs).slice(0, 25); } };
   }
   function findSet(key) {
     var a = quizSets().filter(function (x) { return x.key === key; })[0];
