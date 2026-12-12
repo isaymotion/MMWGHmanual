@@ -1263,8 +1263,8 @@
   function evTitle(e) { return e.title + (e.who ? ': ' + e.who : ''); }
   function calendarView(showPast) {
     var ev = calEvents(); if (!ev.length) return privLocked('The program calendar');
-    var t = todayISO(), mine = me(), up = ev.filter(function (e) { return (e.end || e.date) >= t; }), list = showPast ? ev : up;
-    var next = up[0], myNext = mine ? up.filter(function (e) { return e.who === mine; })[0] : null;
+    var t = todayISO(), mine = me(), up = ev.filter(function (e) { return (e.end || e.date) >= t || (e.tba && e.date.slice(0, 7) >= t.slice(0, 7)); }), list = showPast ? ev : up;
+    var dated = up.filter(function (e) { return !e.tba; }), next = dated[0], myNext = mine ? dated.filter(function (e) { return e.who === mine; })[0] : null;
     var months = [], byM = {};
     list.forEach(function (e) { var m = e.date.slice(0, 7); if (!byM[m]) { byM[m] = []; months.push(m); } byM[m].push(e); });
     return mePicker() +
@@ -1273,8 +1273,8 @@
       (months.length ? months.map(function (m) {
         return '<h2 class="cal-month">' + esc(fmtDay(m + '-01', { month: 'long', year: 'numeric' })) + '</h2><ul class="cal-list">' + byM[m].map(function (e) {
           var past = (e.end || e.date) < t, isMe = mine && e.who === mine;
-          return '<li class="cal-ev cal-ev--' + esc(e.kind || 'event') + (past ? ' is-past' : '') + (isMe ? ' is-me' : '') + '"><span class="cal-ev__d"><strong>' + esc(fmtDay(e.date, { day: 'numeric' })) + '</strong>' + esc(fmtDay(e.date, { weekday: 'short' })) + '</span><span class="cal-ev__t"><strong>' + esc(e.title) + '</strong>' + (e.who ? '<span>' + esc(e.who) + (isMe ? ' (you)' : '') + '</span>' : '') + (e.end ? '<span>until ' + esc(fmtDay(e.end)) + '</span>' : '') + '</span>' +
-            '<button type="button" class="mark-btn mark-btn--sm cal-ics" data-ics="' + esc(e.date + '|' + evTitle(e)) + '" aria-label="Add to my calendar: ' + esc(evTitle(e)) + '">' + icon('cal', 'mark-btn__ico') + '</button></li>';
+          return '<li class="cal-ev cal-ev--' + esc(e.kind || 'event') + (past ? ' is-past' : '') + (isMe ? ' is-me' : '') + '"><span class="cal-ev__d">' + (e.tba ? '<strong>?</strong>TBA' : '<strong>' + esc(fmtDay(e.date, { day: 'numeric' })) + '</strong>' + esc(fmtDay(e.date, { weekday: 'short' }))) + '</span><span class="cal-ev__t"><strong>' + esc(e.title) + '</strong>' + (e.who ? '<span>' + esc(e.who) + (isMe ? ' (you)' : '') + '</span>' : '') + (e.end ? '<span>until ' + esc(fmtDay(e.end)) + '</span>' : '') + '</span>' +
+            (e.tba ? '' : '<button type="button" class="mark-btn mark-btn--sm cal-ics" data-ics="' + esc(e.date + '|' + evTitle(e)) + '" aria-label="Add to my calendar: ' + esc(evTitle(e)) + '">' + icon('cal', 'mark-btn__ico') + '</button>') + '</li>';
         }).join('') + '</ul>';
       }).join('') : '<div class="empty"><h2>No upcoming events</h2></div>') +
       '<p class="cal-actions"><button type="button" class="btn" id="cal-all">Add all upcoming to my calendar</button> <a class="link-btn" href="#/track/calendar' + (showPast ? '' : '/past') + '">' + (showPast ? 'Hide past events' : 'Show past events') + '</a></p>' +
@@ -1325,7 +1325,7 @@
       });
     });
     var all = document.getElementById('cal-all');
-    if (all) all.addEventListener('click', function () { var t = todayISO(); downloadIcs(calEvents().filter(function (e) { return (e.end || e.date) >= t; }), 'MMWGH-program-calendar.ics'); });
+    if (all) all.addEventListener('click', function () { var t = todayISO(); downloadIcs(calEvents().filter(function (e) { return !e.tba && (e.end || e.date) >= t; }), 'MMWGH-program-calendar.ics'); });
     Array.prototype.forEach.call(main.querySelectorAll('input[name="trkYear"]'), function (r) {
       r.addEventListener('change', function () { store.set('trackYear', +r.value); route({ keepScroll: true }); });
     });
