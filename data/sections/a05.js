@@ -1,0 +1,38 @@
+/* Appendix V (LDNA and IDP Forms) of the MMWGH PPMH-RTP Manual 2026 (PDF pages 244–245, scanned; transcribed and proofread against the page images). Original pages: img/forms/pNNN.jpg */
+(function (M) {
+M.a05 = { page: 243, blocks: [
+  {"h": "1", "t": "Learning and Development Needs Assessment (LDNA)"},
+  {"pages": [244]},
+  {"p": "PERN (e.g. 2026-00001): ____"},
+  {"p": "Position: ____"},
+  {"table": {"head": ["Competency Title", "Actual Results (Standard Competency Level minus Actual Competency Level)", "Validated Results (Supervisor will encode the validated LDNA results upon discussion with the employee)"], "rows": [["Core Competency", "", ""], ["Exemplifying Integrity", "", ""], ["Professionalism", "", ""], ["Service Excellence", "", ""], ["Organizational Competency", "", ""], ["Effective Communication Skills", "", ""], ["Effective Interpersonal Relations", "", ""], ["Organizational Awareness and Commitment", "", ""], ["Promoting Innovation", "", ""], ["Leadership Competency", "", ""], ["Building Collaborative and Inclusive Working Relationship", "", ""], ["Leading Change", "", ""], ["Managing Performance and Coaching for Results", "", ""], ["Thinking Strategically and Creatively", "", ""], ["Technical Competency", "", ""], ["Accounting Proficiency", "", ""], ["Achieving High Standards", "", ""], ["Advocating Public Health", "", ""], ["Attention to Details", "", ""], ["Audit Planning", "", ""], ["Benefits, Compensation and Welfare Management", "", ""], ["Biomedical/Biobehavioral Research Expertise", "", ""], ["Building a Successful Team", "", ""], ["Building Relationship with Stakeholders", "", ""], ["Care Management", "", ""], ["Case Management", "", ""], ["Cash Management", "", ""], ["Change Management", "", ""], ["Competency", "", ""], ["Computer Skills", "", ""], ["Conceptual Thinking", "", ""], ["Continuous Development", "", ""], ["Contract Management", "", ""], ["Data Management", "", ""], ["Data Recording and Reporting", "", ""], ["Decision Quality", "", ""], ["Developing Personal and Organizational Capability", "", ""]]}, "cap": "LDNA: Competency Title"},
+  {"h": "2", "t": "Individual Development Plan (e-IDP)"},
+  {"pages": [245]},
+  {"p": "IDP Year: ____  IDP No.: ____  Revision No.: ____  Date Prepared: ____"},
+  {"h3": "Part A. Employee Information"},
+  {"p": "PERN: ____  Employee Name: ____  Position: ____"},
+  {"p": "Unit: ____  Service: ____  Date of Entry: ____"},
+  {"p": "Immediate Supervisor: ____  Next Higher Supervisor: ____  Email Address: ____"},
+  {"h3": "Part B. Plan Summary"},
+  {"table": {"head": ["Planned LDIs", "Targeted Competencies", "Total Planned Budget"], "rows": [["0", "0", "0.00"]]}, "cap": "e-IDP: Plan Summary"},
+  {"h3": "Part C. Individual Development Plan (Minimum of 1, maximum of 5)"},
+  {"table": {"head": ["No.", "ASCEND Code", "Target Competency and Level", "Targeted Behavioral Indicator", "Source of LDI and Support Needed", "Learning and Development Intervention (LDI)", "Target Date", "Support Needed", "Estimated Budget (Enter 0 if no budget is needed): Registration", "Accommodation", "Transportation", "Meals", "Incidental", "Total", "LDI Planning Code (system-generated upon approval of the next higher supervisor)"], "rows": [["1", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["2", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["3", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["4", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["5", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["Total Budgetary Requirements", "", "", "", "", "", "", "", "0.00", "0.00", "0.00", "0.00", "0.00", "0.00", ""]]}, "cap": "e-IDP: Part C Individual Development Plan"},
+  {"p": "Prepared by: Employee ____  Reviewed and Discussed with: Immediate Supervisor ____  Approved by: Next Higher Supervisor ____"},
+  {"p": "Buttons shown: Submit; Review & Discuss; Review, Discuss and Approve; Return for Revision; Approve."},
+  {"h3": "IDP Progress Dashboard"},
+  {"table": {"head": ["Item", "Value"], "rows": [["Status", "Draft"], ["Budget Utilization", ""], ["Utilization Rate", ""], ["Completion Rate", ""]]}, "cap": "e-IDP: IDP Progress Dashboard"},
+  {"p": "Buttons shown: Open IDP Orientation Sheets; Open Validated LDNA Results; Request IDP Revision."},
+  {"h3": "Part D. Implementation and Accomplishment Tracking"},
+  {"table": {"head": ["No.", "LDI Completion Code", "LDI Planning Code", "Completed LDI Title", "Date Completed", "Actual L&D Hours", "Budget Utilized", "Means of Verification", "Completion Status", "Remarks"], "rows": [["1", "", "", "", "", "", "", "", "", ""], ["2", "", "", "", "", "", "", "", "", ""], ["3", "", "", "", "", "", "", "", "", ""], ["4", "", "", "", "", "", "", "", "", ""], ["5", "", "", "", "", "", "", "", "", ""]]}, "cap": "e-IDP: Part D Implementation and Accomplishment Tracking"},
+  {"h3": "Part E. Supervisor's Development Validation (To be accomplished by immediate supervisor)"},
+  {"table": {"head": ["No.", "LDI Completion Code", "Targeted Behavioral Indicator", "Completed Learning and Development Intervention", "Aligned with Target Competency", "Addressed Behavioral Indicator", "Improvement Observed", "Supervisor's Remarks", "Validation Result"], "rows": [["1", "", "", "", "", "", "", "", ""], ["2", "", "", "", "", "", "", "", ""], ["3", "", "", "", "", "", "", "", ""], ["4", "", "", "", "", "", "", "", ""], ["5", "", "", "", "", "", "", "", ""]]}, "cap": "e-IDP: Part E Supervisor's Development Validation"},
+  {"p": "Supervisor's Certification:"},
+  {"p": "I have reviewed the completed Learning and Development Interventions corresponding to the encoded LDI Completion Code/s and certify that, to the best of my professional judgment, the completed intervention/s is/are:"},
+  {"ul": ["[ ] aligned with the targeted competency/ies and targeted behavioral indicator/s identified in this IDP", "[ ] not enough and that the employee needs additional development"]},
+  {"p": "Legend (Validation Result):"},
+  {"ul": ["Validated — All responses are Yes", "Partially Validated — At least one response is Partially", "Needs Additional Development — At least one response is No / Not Yet"]},
+  {"p": "Validated by: ____  Immediate Supervisor: ____  Immediate Supervisor Email: ____  Not yet validated"},
+  {"p": "Complete Validation"},
+  {"note": "Printed typos 'Supervisor' appear in the scan. Parts of this page are too small to read in the scan; see the original page."}
+]};
+})(window.MANUAL = window.MANUAL || {});

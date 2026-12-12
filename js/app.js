@@ -721,6 +721,11 @@
           '</div></article>';
       }).join('') + '</section>';
     }
+    if (b.pages) {
+      return '<details class="formpages card"><summary>Original form · ' + b.pages.length + (b.pages.length === 1 ? ' page' : ' pages') + '</summary>' +
+        '<p class="formpages__bar"><button type="button" class="btn btn--solid" data-print-form>Print this form</button></p>' +
+        b.pages.map(function (n) { return '<img src="img/forms/p' + (+n) + '.jpg" alt="Form page (manual PDF page ' + (+n) + ')" loading="lazy" decoding="async">'; }).join('') + '</details>';
+    }
     if (b.callout) return '<div class="callout">' + (b.title ? '<p class="callout__title">' + esc(b.title) + '</p>' : '') + rich(b.callout) + '</div>';
     return '';
   }
@@ -900,6 +905,17 @@
     else if (n === 'aboutTextSize') { store.set('textSize', v); applyTextSize(v); }
   });
   main.addEventListener('click', function (e) {
+    var pf = e.target.closest ? e.target.closest('[data-print-form]') : null;
+    if (pf) {
+      var box = pf.closest('.formpages'), imgs = box.querySelectorAll('img');
+      for (var k = 0; k < imgs.length; k++) imgs[k].loading = 'eager';
+      box.classList.add('is-printing'); document.body.classList.add('printing-form');
+      var done = function () { box.classList.remove('is-printing'); document.body.classList.remove('printing-form'); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      var wait = Array.prototype.map.call(imgs, function (im) { return im.complete ? Promise.resolve() : new Promise(function (r) { im.onload = im.onerror = r; }); });
+      Promise.all(wait).then(function () { window.print(); setTimeout(done, 1500); });
+      return;
+    }
     var f = e.target.closest ? e.target.closest('.search-page .filter[data-kind]') : null;
     if (f) { searchKind = f.getAttribute('data-kind'); route({ keepScroll: true }); }
   });

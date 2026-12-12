@@ -4,6 +4,17 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.7.0',
+    date: '2026-12-12',
+    title: 'Appendices III and V: evaluation and development forms',
+    items: [
+      { type: 'content', text: 'Appendix III Evaluation Forms: all 15 forms, from the Resident’s Competency Evaluation Form to the 360-Degree Evaluation, each with its rating criteria and the original pages.', href: '#/s/a03' },
+      { type: 'content', text: 'Appendix V: the Learning and Development Needs Assessment (LDNA) and Individual Development Plan (e-IDP) forms.', href: '#/s/a05' },
+      { type: 'feature', text: 'Tap “Original form”, then “Print this form” to print a blank copy of any form.' },
+      { type: 'correction', text: 'Appendix II: spelling slips corrected (electroencephalography, neurocognitive, integrate, journal, feedback, ILO list).', href: '#/s/a02' }
+    ]
+  },
+  {
     version: '1.6.0',
     date: '2026-12-12',
     title: 'Appendix II: all 23 course syllabi',
