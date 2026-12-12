@@ -1,0 +1,5 @@
+# Never commit private data, passphrases or source PDFs
+private/
+*private*data*.json
+*.pdf
+*pass*.txt
