@@ -1,0 +1,4 @@
+# Never commit the private data file
+*private*data*.json
+*private*.json
+_qa/
