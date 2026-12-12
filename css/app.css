@@ -332,3 +332,6 @@ thead th{background:var(--tint);font-weight:700;border-top:none;white-space:nowr
 .reading .table-wrap td{min-width:0}
 .reading .table-wrap td:first-child{min-width:8.5em}
 .reading .table-wrap td:nth-child(n+2):not(:last-child){min-width:5.5em}
+.person__facts{grid-template-columns:1fr;gap:0}
+.person__facts dt{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;margin-top:8px}
+.person__facts dd{line-height:1.4}
