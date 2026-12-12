@@ -4,6 +4,16 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.3.0',
+    date: '2026-12-12',
+    title: 'Sections 9–11',
+    items: [
+      { type: 'content', text: 'Section 9 Clinical Training and Case Exposure: schedule of activities, every rotation with its competencies, multidisciplinary and community programs, and affiliations.', href: '#/s/s09' },
+      { type: 'content', text: 'Section 10 Facilities and Resources: clinical facilities, educational resources and references, and the telepsychiatry policy.', href: '#/s/s10' },
+      { type: 'content', text: 'Section 11 Resident Wellness and Graduate Outcomes: the wellness program, SBPP results, and the roster of graduates by batch.', href: '#/s/s11' }
+    ]
+  },
+  {
     version: '1.2.0',
     date: '2026-12-12',
     title: 'Sections 7–8',
