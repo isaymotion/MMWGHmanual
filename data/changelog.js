@@ -4,6 +4,16 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.15.0',
+    date: '2026-12-12',
+    title: "Program calendar and supervisors and mentors (private data)",
+    items: [
+      { type: 'feature', text: "Calendar (My residency → Calendar): the 2027 Grand Rounds schedule plus graduation (April 22) and the oral examination (September 20–24). Pick your name to see your own Grand Rounds date and a countdown. Add one event or all of them to your phone’s calendar.", href: '#/track/calendar' },
+      { type: 'feature', text: "Supervisors and mentors (My residency → Mentors): each resident’s two supervisors and mentor, with your own shown first. Includes quick links to the supervision and mentoring logs.", href: '#/track/mentors' },
+      { type: 'update', text: "The schedule and the assignments name residents, so they are only in the locked private data file. Import the updated file (December 12, 2026) under Private data to see them.", href: '#/private' }
+    ]
+  },
+  {
     version: '1.14.0',
     date: '2026-12-12',
     title: "Fill-in forms, a tidier top bar, and My residency in the bottom bar",

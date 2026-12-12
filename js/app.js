@@ -96,6 +96,7 @@
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
     lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M12 13v4M10 15h4"/>',
     doc: '<path d="M6 3h9l4 4v14H6zM14 3v5h5"/>',
     clip: '<path d="M8 4h8v3H8zM6 5.5H5a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1M8 12h8M8 16h5"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
@@ -584,7 +585,7 @@
      File format: { "kind": "mmwgh-manual-private", "format": 1, "pack": "<id>", "title": "...", "issued": "YYYY-MM-DD",
                     "images": { "<key>": "data:image/jpeg;base64,..." }, "people": { "<id>": { ...fields } } }
      Several files can be imported; each replaces any earlier file with the same "pack" id. */
-  var PRIV = { packs: {}, images: {}, people: {}, ready: false };
+  var PRIV = { packs: {}, images: {}, people: {}, calendar: [], assign: null, ready: false };
   var PDB = 'mmwghmanual-private', PSTORE = 'packs';
   function pdbOpen(cb) {
     try {
@@ -595,9 +596,11 @@
     } catch (e) { cb(null); }
   }
   function privMerge() {
-    PRIV.images = {}; PRIV.people = {};
+    PRIV.images = {}; PRIV.people = {}; PRIV.calendar = []; PRIV.assign = null;
     Object.keys(PRIV.packs).sort().forEach(function (k) {
       var p = PRIV.packs[k];
+      if (p.calendar && Array.isArray(p.calendar.events)) PRIV.calendar = PRIV.calendar.concat(p.calendar.events.filter(function (e) { return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.title; }));
+      if (p.assign && Array.isArray(p.assign.rows)) PRIV.assign = p.assign;
       Object.keys(p.images || {}).forEach(function (i) { PRIV.images[i] = p.images[i]; });
       Object.keys(p.people || {}).forEach(function (i) { PRIV.people[i] = p.people[i]; });
     });
@@ -667,7 +670,7 @@
       say('Unlocking…');
       privDecrypt(p, pass).then(function (c) {
         if (!validContent(c)) { say('The file opened but its contents look damaged. Ask for a fresh copy.', true); return; }
-        var pack = { pack: p.pack, title: String(p.title || p.pack), issued: String(p.issued || ''), imported: new Date().toISOString(), images: c.images || {}, people: c.people || {} };
+        var pack = { pack: p.pack, title: String(p.title || p.pack), issued: String(p.issued || ''), imported: new Date().toISOString(), images: c.images || {}, people: c.people || {}, calendar: c.calendar || null, assign: c.assign || null };
         privPut(pack, function (ok) {
           if (!ok) { say('This browser would not save the file (private browsing or storage full?).', true); return; }
           privLoad(function () { route({ keepScroll: true }); say('Unlocked and imported “' + pack.title + '”. It stays on this device only.'); });
@@ -1166,7 +1169,8 @@
   var TRK = window.RESIDENCY_TRACKER || null;
   if (TRK) {
     ICONS.track = '<path d="M9 5h11M9 12h11M9 19h11"/><path d="M3.5 5l1.5 1.5L7.5 4M3.5 12l1.5 1.5L7.5 11M3.5 19l1.5 1.5L7.5 18"/>';
-    for (var ni = 0; ni < NAV.length; ni++) if (NAV[ni].href === '#/saved') { NAV.splice(ni + 1, 0, { label: 'My residency', href: '#/track', icon: 'track', group: 'Start', tile: false }); break; }
+    for (var ni = 0; ni < NAV.length; ni++) if (NAV[ni].href === '#/saved') { NAV.splice(ni + 1, 0, { label: 'My residency', href: '#/track', icon: 'track', group: 'Start', tile: false }, { label: 'Calendar', href: '#/track/calendar', icon: 'cal', group: 'Start', tile: false }); break; }
+    SEARCH_INDEX.push({ title: 'Calendar: Grand Rounds schedule', text: 'Grand Rounds schedule, graduation, oral examination dates. Supervisors and mentors list. Private data file.', href: '#/track/calendar', kind: 'App' });
     SEARCH_INDEX.push({ title: 'My residency', text: 'Checklist of rotations, courses, evaluations, exams, graduation requirements by year level. Research tracker: proposal, technical review, ethics, data gathering, case report.', href: '#/track', kind: 'App' });
   }
   function ticks() { var x = store.get('track', {}); return x && typeof x === 'object' ? x : {}; }
@@ -1189,9 +1193,14 @@
   TITLES.track = 'My residency';
   VIEWS.track = function (arg, arg2) {
     if (!TRK) return missingView();
-    var tabs = '<div class="seg trk-tabs" role="tablist"><a class="filter' + (arg !== 'research' ? ' is-on' : '') + '" href="#/track">Checklist</a><a class="filter' + (arg === 'research' ? ' is-on' : '') + '" href="#/track/research">Research</a></div>';
+    var tabs = '<div class="trk-tabs">' + [['', 'Checklist'], ['research', 'Research'], ['calendar', 'Calendar'], ['mentors', 'Mentors']].map(function (tb) {
+      var on = (arg || '') === tb[0] || (!tb[0] && !/^(research|calendar|mentors)$/.test(arg || ''));
+      return '<a class="filter' + (on ? ' is-on' : '') + '" href="#/track' + (tb[0] ? '/' + tb[0] : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + tb[1] + '</a>';
+    }).join('') + '</div>';
     var head = '<div class="wrap page track"><header class="page__head"><h1>My residency</h1><p>Your own checklist, built from the manual’s requirements. It stays on this device and is included in backups.</p></header>' + tabs;
     if (arg === 'research') return head + researchView(arg2) + '</div>';
+    if (arg === 'calendar') return head + calendarView(arg2 === 'past') + '</div>';
+    if (arg === 'mentors') return head + mentorsView() + '</div>';
     var y = +arg >= 1 && +arg <= 3 ? +arg : trackYear();
     var pick = '<fieldset class="trk-year"><legend>Year level</legend><div class="seg">' + TRK.years.map(function (yr) {
       return '<label><input type="radio" name="trkYear" value="' + yr.level + '"' + (yr.level === y ? ' checked' : '') + '><span>' + esc(yr.label) + '</span></label>';
@@ -1233,7 +1242,90 @@
       }).join('') : '<div class="empty"><h2>No projects yet</h2><p>Add your research study and your case report to keep track of where each one is.</p></div>') +
       '<p><a class="btn btn--solid" href="#/track/research/new">Add a project</a></p>';
   }
+  /* Private: program calendar (Grand Rounds etc.) and supervisor/mentor assignments, from the private data file only. */
+  function me() { return String(store.get('me', '') || ''); }
+  function residentNames() {
+    var n = [];
+    (PRIV.assign ? PRIV.assign.rows : []).forEach(function (r) { if (n.indexOf(r.res) < 0) n.push(r.res); });
+    PRIV.calendar.forEach(function (e) { if (e.who && n.indexOf(e.who) < 0) n.push(e.who); });
+    return n;
+  }
+  function mePicker() {
+    var names = residentNames(); if (!names.length) return '';
+    return '<label class="trk-me">I am <select id="trk-me"><option value="">— choose your name —</option>' + names.map(function (n) { return '<option' + (n === me() ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>';
+  }
+  function privLocked(what) {
+    return '<div class="card trk-lock">' + icon('lock', 'fig__lock') + '<div><h2>' + esc(what) + ' is in the private data file</h2><p>The schedule and assignments name residents, so they are not published in the app. Import the department’s locked private data file (with the passphrase) to see them on this device.</p><p><a class="btn btn--solid" href="#/private">Private data</a></p></div></div>';
+  }
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function fmtDay(iso, opts) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(locale(), opts || { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function calEvents() { return PRIV.calendar.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }); }
+  function evTitle(e) { return e.title + (e.who ? ': ' + e.who : ''); }
+  function calendarView(showPast) {
+    var ev = calEvents(); if (!ev.length) return privLocked('The program calendar');
+    var t = todayISO(), mine = me(), up = ev.filter(function (e) { return (e.end || e.date) >= t; }), list = showPast ? ev : up;
+    var next = up[0], myNext = mine ? up.filter(function (e) { return e.who === mine; })[0] : null;
+    var months = [], byM = {};
+    list.forEach(function (e) { var m = e.date.slice(0, 7); if (!byM[m]) { byM[m] = []; months.push(m); } byM[m].push(e); });
+    return mePicker() +
+      (myNext ? '<div class="card cal-mine"><p class="sec-kicker">Your next</p><h2>' + esc(myNext.title) + '</h2><p><strong>' + esc(fmtDay(myNext.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })) + '</strong> · ' + daysTo(myNext.date) + '</p><p><a class="btn" href="#/forms/a03-5">Grand Rounds evaluation form</a> <a class="btn" href="#/s/s08/8.3">About Grand Rounds</a></p></div>' :
+        next ? '<div class="card cal-next"><p class="sec-kicker">Next up</p><h2>' + esc(evTitle(next)) + '</h2><p><strong>' + esc(fmtDay(next.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })) + '</strong>' + (next.end ? ' – ' + esc(fmtDay(next.end, { month: 'long', day: 'numeric' })) : '') + ' · ' + daysTo(next.date) + '</p></div>' : '') +
+      (months.length ? months.map(function (m) {
+        return '<h2 class="cal-month">' + esc(fmtDay(m + '-01', { month: 'long', year: 'numeric' })) + '</h2><ul class="cal-list">' + byM[m].map(function (e) {
+          var past = (e.end || e.date) < t, isMe = mine && e.who === mine;
+          return '<li class="cal-ev cal-ev--' + esc(e.kind || 'event') + (past ? ' is-past' : '') + (isMe ? ' is-me' : '') + '"><span class="cal-ev__d"><strong>' + esc(fmtDay(e.date, { day: 'numeric' })) + '</strong>' + esc(fmtDay(e.date, { weekday: 'short' })) + '</span><span class="cal-ev__t"><strong>' + esc(e.title) + '</strong>' + (e.who ? '<span>' + esc(e.who) + (isMe ? ' (you)' : '') + '</span>' : '') + (e.end ? '<span>until ' + esc(fmtDay(e.end)) + '</span>' : '') + '</span>' +
+            '<button type="button" class="mark-btn mark-btn--sm cal-ics" data-ics="' + esc(e.date + '|' + evTitle(e)) + '" aria-label="Add to my calendar: ' + esc(evTitle(e)) + '">' + icon('cal', 'mark-btn__ico') + '</button></li>';
+        }).join('') + '</ul>';
+      }).join('') : '<div class="empty"><h2>No upcoming events</h2></div>') +
+      '<p class="cal-actions"><button type="button" class="btn" id="cal-all">Add all upcoming to my calendar</button> <a class="link-btn" href="#/track/calendar' + (showPast ? '' : '/past') + '">' + (showPast ? 'Hide past events' : 'Show past events') + '</a></p>' +
+      '<p class="muted cal-src">From the department’s schedule in the private data file (' + esc(String((PRIV.packs && Object.keys(PRIV.packs).map(function (k) { return PRIV.packs[k].issued; }).filter(Boolean)[0]) || '')) + '). Dates can change, so check announcements from the Training Office.</p>';
+  }
+  function daysTo(iso) {
+    var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), n = new Date(); n.setHours(0, 0, 0, 0);
+    var k = Math.round((d - n) / 864e5); return k === 0 ? 'today' : k === 1 ? 'tomorrow' : k > 0 ? 'in ' + k + ' days' : Math.abs(k) + ' days ago';
+  }
+  function mentorsView() {
+    var A = PRIV.assign; if (!A) return privLocked('The supervisor and mentor list');
+    var mine = me(), row = A.rows.filter(function (r) { return r.res === mine; })[0];
+    var yrs = [3, 2, 1];
+    return mePicker() +
+      (row ? '<div class="card cal-mine"><p class="sec-kicker">Your supervisors and mentor</p><dl class="mnt-dl"><dt>Supervisor 1</dt><dd>' + esc(row.sup1) + '</dd><dt>Supervisor 2</dt><dd>' + esc(row.sup2) + '</dd><dt>Mentor</dt><dd>' + esc(row.mentor) + '</dd></dl>' +
+        '<p><a class="btn" href="#/forms/a03-12">Supervision log</a> <a class="btn" href="#/forms/a03-11">Mentoring log</a></p><p class="muted">At least one formal supervision session a month for new cases (<a href="#/s/s08/8.6">8.6</a>) and one formal mentoring session a quarter (<a href="#/s/s08/8.5">8.5</a>).</p></div>' : '') +
+      yrs.map(function (y) {
+        var rs = A.rows.filter(function (r) { return +r.year === y; }); if (!rs.length) return '';
+        return '<h2>' + ['', 'First years', 'Second years', 'Third years'][y] + '</h2><div class="mnt-list">' + rs.map(function (r) {
+          return '<div class="card mnt' + (r.res === mine ? ' is-me' : '') + '"><h3>' + esc(r.res) + '</h3><p><span class="muted">Supervisors</span> ' + esc(r.sup1) + ' · ' + esc(r.sup2) + '<br><span class="muted">Mentor</span> ' + esc(r.mentor) + '</p></div>';
+        }).join('') + '</div>';
+      }).join('') + '<p class="muted cal-src">From the department’s supervision and mentoring list in the private data file.</p>';
+  }
+  function icsFor(list) {
+    function d(iso) { return iso.replace(/-/g, ''); }
+    function next(iso) { var p = iso.split('-'), x = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1)); return x.toISOString().slice(0, 10).replace(/-/g, ''); }
+    function clean(t) { return String(t).replace(/[\\,;]/g, function (c) { return '\\' + c; }); }
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//isaymotion//MMWGH Manual//EN\r\nCALSCALE:GREGORIAN\r\n' + list.map(function (e, i) {
+      return 'BEGIN:VEVENT\r\nUID:mmwgh-' + d(e.date) + '-' + i + '-' + clean(evTitle(e)).replace(/\W+/g, '').slice(0, 24) + '@isaymotion.github.io\r\nDTSTAMP:' + stamp + '\r\nDTSTART;VALUE=DATE:' + d(e.date) + '\r\nDTEND;VALUE=DATE:' + next(e.end || e.date) + '\r\nSUMMARY:' + clean(evTitle(e)) + '\r\nDESCRIPTION:MMWGH PPMH-RTP\r\nEND:VEVENT\r\n';
+    }).join('') + 'END:VCALENDAR\r\n';
+  }
+  function downloadIcs(list, name) {
+    try {
+      var blob = new Blob([icsFor(list)], { type: 'text/calendar' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      toast('Calendar file downloaded. Open it to add to your calendar.');
+    } catch (e) { toast('Couldn’t create the calendar file on this device.'); }
+  }
   AFTER.track = function (arg) {
+    var mp = document.getElementById('trk-me');
+    if (mp) mp.addEventListener('change', function () { store.set('me', mp.value); route({ keepScroll: true }); });
+    Array.prototype.forEach.call(main.querySelectorAll('[data-ics]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-ics'), e = calEvents().filter(function (x) { return x.date + '|' + evTitle(x) === k; })[0];
+        if (e) downloadIcs([e], (evTitle(e).replace(/[^\w ]+/g, '').trim().replace(/\s+/g, '-') || 'event') + '.ics');
+      });
+    });
+    var all = document.getElementById('cal-all');
+    if (all) all.addEventListener('click', function () { var t = todayISO(); downloadIcs(calEvents().filter(function (e) { return (e.end || e.date) >= t; }), 'MMWGH-program-calendar.ics'); });
     Array.prototype.forEach.call(main.querySelectorAll('input[name="trkYear"]'), function (r) {
       r.addEventListener('change', function () { store.set('trackYear', +r.value); route({ keepScroll: true }); });
     });
