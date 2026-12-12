@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.6.0',
+    date: '2026-12-12',
+    title: 'Appendix II: all 23 course syllabi',
+    items: [
+      { type: 'content', text: 'Appendix II PPMHRTP Curriculum and Syllabi: all 23 course syllabi, each with its course description, ILO alignment, learning outcomes and OBE mapping, course outline, strategies and references. Use the list at the top to jump to a course.', href: '#/s/a02' }
+    ]
+  },
+  {
     version: '1.5.0',
     date: '2026-12-12',
     title: 'Resident roster updated to January 2027',

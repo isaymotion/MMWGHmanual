@@ -15,7 +15,8 @@ Photos of people, ages, schooling and CVs of faculty and residents are **not** i
 3. Sections 7–8 ✔
 4. Sections 9–11 ✔
 5. Sections 12–13 + Appendices VIII–IX ✔
-6. Appendix II (syllabi) · 7. Appendices III & V (forms) · 8. Appendices I, IV, VI, VII + final check
+6. Appendix II (syllabi) ✔
+7. Appendices III & V (forms) · 8. Appendices I, IV, VI, VII + final check
 
 Manual content lives in `data/toc.js` (all sections) and `data/sections/*.js` (one file per pass); `img/` holds the public figures.
 

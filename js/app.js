@@ -784,7 +784,8 @@
       (next ? '<a class="btn pager__next" href="#/s/' + next.id + '"><span class="muted">Next</span><br>' + esc(secLabel(next)) + '</a>' : '<span></span>') + '</nav>';
     if (!data) return head + '<div class="empty"><h2>Coming in a later update</h2><p>This part of the manual is still being added to the app. See What’s new for progress.</p></div>' + pager + '</div>';
     store.set('lastRead', { id: id, t: Date.now() });
-    var jump = sec.subs && sec.subs.length ? '<details class="jump card"' + (sub ? '' : ' open') + '><summary>In this section</summary><ol>' + sec.subs.map(function (s) {
+    var subs = sec.subs && sec.subs.length ? sec.subs : data.blocks.filter(function (b) { return b.h; }).map(function (b) { return [b.h, b.t]; });
+    var jump = subs.length ? '<details class="jump card"' + (sub || subs.length > 12 ? '' : ' open') + '><summary>In this ' + (isAppendix(sec) ? 'appendix' : 'section') + ' (' + subs.length + ')</summary><ol>' + subs.map(function (s) {
       return '<li><a href="#/s/' + id + '/' + esc(s[0]) + '"><span class="sec-h__num">' + esc(s[0]) + '</span> ' + esc(s[1]) + '</a></li>';
     }).join('') + '</ol></details>' : '';
     return head + jump + '<article class="prose reading">' + data.blocks.map(renderBlock).join('') + '</article>' + pager + '</div>';
