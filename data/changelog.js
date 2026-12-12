@@ -4,6 +4,18 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.9.0',
+    date: '2026-12-12',
+    title: 'Quick answers, Quiz, and Saved bookmarks and notes',
+    items: [
+      { type: 'feature', text: 'New bottom bar: Home, Answers, Quiz, Saved and Menu. What’s new and About are now in the Menu.' },
+      { type: 'feature', text: 'Quick answers: short answers to common questions about the program, each linked to the exact part of the manual. You can filter them by section or by typing a word. The first 42 cover Sections 1–5. More sections are coming in the next updates.', href: '#/answers' },
+      { type: 'feature', text: 'Quiz: 44 questions on Sections 1–5, including the vision, mission and core values. There are Orientation basics, Quick 10, by-section and Review missed rounds, plus a score history.', href: '#/quiz' },
+      { type: 'feature', text: 'Bookmarks: tap the bookmark button beside any section, subsection or quick answer. Everything you save appears under Saved.', href: '#/saved' },
+      { type: 'feature', text: 'My notes: every section now ends with a private notes box. Notes stay on this device and are included in backups.' }
+    ]
+  },
+  {
     version: '1.8.0',
     date: '2026-12-12',
     title: 'The whole manual is in: Appendices I, IV, VI and VII',

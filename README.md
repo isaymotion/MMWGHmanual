@@ -19,6 +19,16 @@ Photos of people, ages, schooling, faculty CVs (Appendix I) and the signed agree
 7. Appendices III & V (forms) ✔
 8. Appendices I, IV, VI, VII + final check ✔ (v1.8.0 — all 13 sections and 9 appendices)
 
+## Study tools (passes 9–15)
+
+9. Tab bar (Home · Answers · Quiz · Saved · Menu), bookmarks & notes, Quick answers + Quiz engines, content for Sections 1–5 ✔ (v1.9.0)
+10. Quick answers + Quiz: Sections 6–7
+11. Quick answers + Quiz: Sections 8–11
+12. Quick answers + Quiz: Section 13 + Appendices II, III, IV, IX
+13. My residency tracker + research tracker
+14. Fill-in evaluation forms (Appendices III & V)
+15. What changed view + final check
+
 Manual content lives in `data/toc.js` (all sections) and `data/sections/*.js` (one file per pass); `img/` holds the public figures.
 
 ## Features

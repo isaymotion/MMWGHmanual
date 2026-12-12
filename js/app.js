@@ -98,7 +98,11 @@
     lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
     doc: '<path d="M6 3h9l4 4v14H6zM14 3v5h5"/>',
     clip: '<path d="M8 4h8v3H8zM6 5.5H5a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1M8 12h8M8 16h5"/>',
-    external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
+    external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    ask: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.3 2.2c-.6.3-.9.8-.9 1.4M12 16.2v.3"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/>',
+    mark: '<path d="M6 3.5h12v17l-6-4.2-6 4.2z"/>',
+    note: '<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4"/>'
   };
   function icon(name, cls) {
     return '<svg class="' + (cls || 'nav-ico') + '" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.star) + '</svg>';
@@ -110,6 +114,9 @@
   var NAV = [
     { label: 'Home', tkey: 'nav.home', href: '#/', icon: 'home', group: 'Start', tile: false },
     { label: 'Contents', href: '#/contents', icon: 'list', group: 'Start', tile: false },
+    { label: 'Quick answers', tkey: 'nav.answers', href: '#/answers', icon: 'ask', group: 'Start', tile: false },
+    { label: 'Quiz', tkey: 'nav.quiz', href: '#/quiz', icon: 'check', group: 'Start', tile: false },
+    { label: 'Saved', tkey: 'nav.saved', href: '#/saved', icon: 'mark', group: 'Start', tile: false },
     /* one entry per manual section and the appendices are added by manualNav() below */
     { label: 'Private data', href: '#/private', icon: 'lock', group: 'App', tile: false },
     { label: 'What’s new', tkey: 'nav.whatsNew', href: '#/whats-new', icon: 'news', group: 'App', tile: false, badge: 'news' },
@@ -794,7 +801,8 @@
     TITLES.s = secLabel(sec) + ' · ' + sec.title;
     var data = MAN[id], idx = ALL_SECS.indexOf(sec), prev = ALL_SECS[idx - 1], next = ALL_SECS[idx + 1];
     var head = '<div class="wrap page reader"><p class="crumb"><a href="#/contents">Contents</a>' + (isAppendix(sec) ? ' / <a href="#/appendices">Appendices</a>' : '') + ' / ' + esc(secLabel(sec)) + '</p>' +
-      '<header class="page__head"><p class="sec-kicker">' + esc(secLabel(sec)) + '</p><h1>' + esc(sec.title) + '</h1>' + (data && data.page ? '<p>Manual page ' + esc(data.page) + '</p>' : '') + '</header>';
+      '<header class="page__head sec-head"><p class="sec-kicker">' + esc(secLabel(sec)) + '</p><h1>' + esc(sec.title) + '</h1>' + (data && data.page ? '<p>Manual page ' + esc(data.page) + '</p>' : '') +
+      (data ? markBtn('#/s/' + id, secLabel(sec) + '. ' + sec.title, isAppendix(sec) ? 'Appendix' : 'Section', 'sec-head__mark') : '') + '</header>';
     var pager = '<nav class="pager" aria-label="Sections">' +
       (prev ? '<a class="btn pager__prev" href="#/s/' + prev.id + '"><span class="muted">Previous</span><br>' + esc(secLabel(prev)) + '</a>' : '<span></span>') +
       (next ? '<a class="btn pager__next" href="#/s/' + next.id + '"><span class="muted">Next</span><br>' + esc(secLabel(next)) + '</a>' : '<span></span>') + '</nav>';
@@ -804,9 +812,20 @@
     var jump = subs.length ? '<details class="jump card"' + (sub || subs.length > 12 ? '' : ' open') + '><summary>In this ' + (isAppendix(sec) ? 'appendix' : 'section') + ' (' + subs.length + ')</summary><ol>' + subs.map(function (s) {
       return '<li><a href="#/s/' + id + '/' + esc(s[0]) + '"><span class="sec-h__num">' + esc(s[0]) + '</span> ' + esc(s[1]) + '</a></li>';
     }).join('') + '</ol></details>' : '';
-    return head + jump + '<article class="prose reading">' + data.blocks.map(renderBlock).join('') + '</article>' + pager + '</div>';
+    var qaN = (window.MANUAL_QA || []).filter(function (x) { return x.sec === id; }).length, qzN = (window.MANUAL_QUIZ || []).filter(function (x) { return x.sec === id; }).length;
+    var tools = qaN || qzN ? '<div class="sec-tools">' + (qaN ? '<a class="btn" href="#/answers/' + id + '">' + icon('ask', 'btn__ico') + qaN + ' quick answers</a>' : '') + (qzN ? '<a class="btn" href="#/quiz/' + id + '">' + icon('check', 'btn__ico') + 'Quiz this ' + (isAppendix(sec) ? 'appendix' : 'section') + '</a>' : '') + '</div>' : '';
+    return head + jump + '<article class="prose reading">' + data.blocks.map(renderBlock).join('') + '</article>' + tools + noteCard(id) + pager + '</div>';
   };
   AFTER.s = function (id, sub) {
+    var sec = secById(id);
+    if (sec && MAN[id]) {
+      Array.prototype.forEach.call(main.querySelectorAll('.reading h2.sec-h'), function (h) {
+        var num = (h.querySelector('.sec-h__num') || {}).textContent || '', title = h.textContent.replace(num, '').trim();
+        h.insertAdjacentHTML('beforeend', markBtn('#/s/' + id + '/' + num, (isAppendix(sec) ? secLabel(sec) + ' · ' : '') + num + ' ' + title, isAppendix(sec) ? 'Appendix' : 'Section ' + sec.num, 'mark-btn--sm sec-h__mark'));
+      });
+      wireNote();
+    }
+    if (sub === 'note') { var ta = document.getElementById('sec-note'); if (ta) window.requestAnimationFrame(function () { window.scrollTo(0, ta.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3); ta.focus({ preventScroll: true }); }); return; }
     if (!sub) return;
     var el = document.getElementById(subSlug(sub));
     if (el) window.requestAnimationFrame(function () { window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - headerH() - 8); });
@@ -853,12 +872,289 @@
         '<p><a class="btn btn--solid" href="' + (lrSec ? '#/s/' + lrSec.id : '#/s/' + first.id) + '">' + esc(lrSec ? 'Continue: ' + secLabel(lrSec) : 'Start reading') + '</a> <a class="btn" href="#/contents">Contents</a></p>' +
       '</div></section>' +
       '<div class="wrap home">' +
+        '<div class="home-tools">' +
+          '<a class="card" href="#/answers">' + icon('ask', '') + '<strong>Quick answers</strong><span>' + QA.length + ' answers, each linked to the manual</span></a>' +
+          '<a class="card" href="#/quiz">' + icon('check', '') + '<strong>Quiz</strong><span>' + QUIZ.length + ' questions to check yourself</span></a>' +
+          '<a class="card" href="#/saved">' + icon('mark', '') + '<strong>Saved</strong><span>' + (marks().length || Object.keys(notes()).length ? marks().length + ' bookmarks · ' + Object.keys(notes()).length + ' notes' : 'Bookmarks and notes') + '</span></a>' +
+        '</div>' +
         '<h2 class="home__h">Sections</h2><div class="toc">' + TOC.sections.map(secRow).join('') + '<a class="row toc-row" href="#/appendices"><span class="row__num">14</span><span><h3>Appendices</h3><p>' + TOC.appendices.length + ' appendices</p></span></a></div>' +
         '<p class="muted home__progress">' + ready + ' of ' + ALL_SECS.length + ' parts added so far.</p>' +
         (privCounts().packs ? '' : '<a class="card news-strip" href="#/private">' + icon('lock', 'nav-ico') + '<strong>Private data</strong><span class="muted">Import the department’s file to see photos and personal details.</span></a>') +
         '<a class="card news-strip" href="#/whats-new"><span class="badge" data-badge="news" hidden></span><strong>' + esc(t('nav.whatsNew')) + '</strong>' +
           (latest ? '<span class="muted">' + esc(tf('home.latest', { title: latest.title, version: latest.version })) + '</span>' : '') + '</a>' +
       '</div>';
+  };
+
+  /* ===================================================================================
+     STUDY TOOLS (v1.9.0): Quick answers, Quiz, Saved (bookmarks + notes).
+     Data: window.MANUAL_QA  [{id, sec, sub, topic, q, a, tags}]   (data/answers-*.js)
+           window.MANUAL_QUIZ [{id, sec, sub, level, q, options[4], answer, why}] (data/quiz-*.js)
+     Storage (mrm:v1:, so included in backups): marks [{href,title,kind,t}], notes {secId:{text,t}},
+           quiz {qid:{n,ok,last,t}}, quizRuns [{t,set,label,score,total}]
+     =================================================================================== */
+  var QA = (window.MANUAL_QA || []).filter(function (x) { return x && x.id && secById(x.sec); });
+  var QUIZ = (window.MANUAL_QUIZ || []).filter(function (x) { return x && x.id && secById(x.sec) && x.options && x.options.length > 1; });
+  var QA_BY_ID = {}; QA.forEach(function (x) { QA_BY_ID[x.id] = x; });
+  function secShort(sec) { return isAppendix(sec) ? 'App. ' + sec.num : '§' + sec.num; }
+  function manualHref(x) { return '#/s/' + x.sec + (x.sub ? '/' + x.sub : ''); }
+  function manualLink(x) {
+    var sec = secById(x.sec);
+    return '<a class="qa__src" href="' + esc(manualHref(x)) + '">' + icon('book', 'qa__ico') + 'Read ' + esc(x.sub ? (isAppendix(sec) ? secLabel(sec) + ' · ' + x.sub : x.sub) : secLabel(sec)) + ' in the manual</a>';
+  }
+  function secsWith(list) { return ALL_SECS.filter(function (s) { return list.some(function (x) { return x.sec === s.id; }); }); }
+
+  /* ----- Bookmarks ----- */
+  function marks() { var m = store.get('marks', []); return Array.isArray(m) ? m : []; }
+  function isMarked(href) { return marks().some(function (m) { return m.href === href; }); }
+  function toggleMark(href, title, kind) {
+    var m = marks(), i = -1;
+    for (var k = 0; k < m.length; k++) if (m[k].href === href) i = k;
+    if (i >= 0) m.splice(i, 1); else m.unshift({ href: href, title: title, kind: kind, t: Date.now() });
+    store.set('marks', m); return i < 0;
+  }
+  function markBtn(href, title, kind, cls) {
+    var on = isMarked(href);
+    return '<button type="button" class="mark-btn ' + (cls || '') + (on ? ' is-on' : '') + '" data-mark="' + esc(href) + '" data-mark-title="' + esc(title) + '" data-mark-kind="' + esc(kind) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove bookmark: ' : 'Bookmark: ') + esc(title) + '">' + icon('mark', 'mark-btn__ico') + '</button>';
+  }
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-mark]') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var on = toggleMark(b.getAttribute('data-mark'), b.getAttribute('data-mark-title'), b.getAttribute('data-mark-kind'));
+    b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', (on ? 'Remove bookmark: ' : 'Bookmark: ') + b.getAttribute('data-mark-title'));
+    toast(on ? 'Bookmarked. Find it under Saved.' : 'Bookmark removed.');
+    if (currentKey() === 'saved' && !on) route({ keepScroll: true });
+  });
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add('is-on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 2200);
+  }
+
+  /* ----- Notes (one per section) ----- */
+  function notes() { var n = store.get('notes', {}); return n && typeof n === 'object' ? n : {}; }
+  function noteCard(id) {
+    var n = notes()[id];
+    return '<section class="card note-card" aria-labelledby="note-h"><h2 id="note-h" class="note-card__h">' + icon('note', 'nav-ico') + 'My notes</h2>' +
+      '<p class="muted note-card__hint">Private to this device. Included when you export a backup.</p>' +
+      '<textarea id="sec-note" data-note-sec="' + esc(id) + '" rows="4" placeholder="Questions to ask, reminders, what your consultant said…">' + esc(n ? n.text : '') + '</textarea>' +
+      '<p class="note-card__status muted" id="note-status" role="status" aria-live="polite">' + (n && n.t ? 'Saved ' + esc(new Date(n.t).toLocaleString(locale(), { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) : '') + '</p></section>';
+  }
+  function wireNote() {
+    var ta = document.getElementById('sec-note'); if (!ta) return;
+    var timer = null, id = ta.getAttribute('data-note-sec');
+    ta.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var all = notes(), v = ta.value.replace(/\s+$/, '');
+        if (v) all[id] = { text: v, t: Date.now() }; else delete all[id];
+        store.set('notes', all);
+        var st = document.getElementById('note-status'); if (st) st.textContent = v ? 'Saved' : 'Note cleared';
+      }, 500);
+    });
+  }
+
+  /* ----- Search: quick answers are searchable too ----- */
+  QA.forEach(function (x) { SEARCH_INDEX.push({ title: x.q, text: String(x.a).replace(/\*\*/g, '') + ' ' + (x.tags || []).join(' ') + ' ' + (x.topic || ''), href: '#/answers/' + x.id, kind: 'Quick answer' }); });
+  SEARCH_INDEX.push({ title: 'Quiz', text: 'Quiz yourself on the manual: orientation basics, by section, review missed questions.', href: '#/quiz', kind: 'App' });
+  SEARCH_INDEX.push({ title: 'Saved', text: 'Bookmarks and notes.', href: '#/saved', kind: 'App' });
+
+  /* ----- Quick answers ----- */
+  TITLES.answers = 'Quick answers';
+  var qaFilter = '';
+  function qaItem(x, open) {
+    return '<details class="qa card" id="' + esc(x.id) + '"' + (open ? ' open' : '') + ' data-qa-text="' + esc((x.q + ' ' + x.a + ' ' + (x.tags || []).join(' ') + ' ' + (x.topic || '')).toLowerCase().replace(/\*\*/g, '')) + '">' +
+      '<summary><span class="qa__q">' + rich(x.q) + '</span></summary>' +
+      '<div class="qa__a">' + qaAnswer(x.a) + '</div>' +
+      '<div class="qa__foot">' + manualLink(x) + markBtn('#/answers/' + x.id, x.q, 'Quick answer', 'mark-btn--sm') + '</div></details>';
+  }
+  function qaAnswer(a) {
+    var parts = String(a).split(' • ');
+    if (parts.length < 3) return '<p>' + rich(a) + '</p>';
+    var lead = /:$/.test(parts[0]) || parts[0].length > 90 ? '<p>' + rich(parts.shift()) + '</p>' : '';
+    return lead + '<ul>' + parts.map(function (p) { return '<li>' + rich(p) + '</li>'; }).join('') + '</ul>';
+  }
+  VIEWS.answers = function (arg) {
+    var one = arg && QA_BY_ID[arg], sel = one ? one.sec : (arg && secById(arg) ? arg : '');
+    var secs = secsWith(QA);
+    if (!QA.length) return '<div class="wrap page"><header class="page__head"><h1>Quick answers</h1></header><div class="empty"><h2>Coming soon</h2></div></div>';
+    var list = QA.filter(function (x) { return !sel || x.sec === sel; });
+    var body = secs.filter(function (s) { return !sel || s.id === sel; }).map(function (s) {
+      var items = list.filter(function (x) { return x.sec === s.id; }), topics = [];
+      items.forEach(function (x) { if (topics.indexOf(x.topic) < 0) topics.push(x.topic); });
+      return '<section class="qa-sec" data-qa-sec="' + s.id + '"><h2 class="qa-sec__h"><a href="#/s/' + s.id + '">' + esc(secLabel(s)) + '. ' + esc(s.title) + '</a></h2>' +
+        topics.map(function (tp) {
+          return '<div class="qa-topic"><h3 class="qa-topic__h">' + esc(tp || 'General') + '</h3>' + items.filter(function (x) { return x.topic === tp; }).map(function (x) { return qaItem(x, one && x.id === one.id); }).join('') + '</div>';
+        }).join('') + '</section>';
+    }).join('');
+    return '<div class="wrap page answers"><header class="page__head"><h1>Quick answers</h1><p>' + QA.length + ' answers to the questions residents and staff ask most, each linked to the exact part of the manual.</p></header>' +
+      '<label class="qa-find"><span class="sr-only">Filter answers</span>' + '<input type="search" id="qa-find" placeholder="Filter answers… e.g. leave, grade, duty" autocomplete="off" value="' + esc(qaFilter) + '"></label>' +
+      '<div class="filters qa-filters" role="group" aria-label="Sections"><a class="filter' + (sel ? '' : ' is-on') + '" href="#/answers"' + (sel ? '' : ' aria-current="true"') + '>All</a>' +
+        secs.map(function (s) { var on = s.id === sel; return '<a class="filter' + (on ? ' is-on' : '') + '" href="#/answers/' + s.id + '"' + (on ? ' aria-current="true"' : '') + ' title="' + esc(s.title) + '">' + esc(secShort(s)) + ' ' + esc(shortTitle(s.title)) + '</a>'; }).join('') + '</div>' +
+      '<div id="qa-list">' + body + '</div><p class="empty qa-none" id="qa-none" hidden>No answers match. Try the main search (top bar) to search the whole manual.</p>' +
+      '<p class="muted qa-disclaimer">Quick answers summarise the manual. The manual’s own text, linked under each answer, is the official version.</p></div>';
+  };
+  function shortTitle(t) { var w = String(t).replace(/[,:(].*$/, '').split(/\s+/); return w.slice(0, 2).join(' ').replace(/\s(and|of|&)$/i, ''); }
+  AFTER.answers = function (arg) {
+    var inp = document.getElementById('qa-find');
+    function apply() {
+      var q = inp.value.trim().toLowerCase(); qaFilter = inp.value; var any = false;
+      var terms = q.split(/\s+/).filter(Boolean);
+      Array.prototype.forEach.call(main.querySelectorAll('.qa'), function (d) {
+        var hit = terms.every(function (w) { return d.getAttribute('data-qa-text').indexOf(w) >= 0; });
+        d.hidden = !hit; if (hit) any = true;
+        if (terms.length && hit) d.open = d.open || false;
+      });
+      Array.prototype.forEach.call(main.querySelectorAll('.qa-topic, .qa-sec'), function (g) { g.hidden = !g.querySelector('.qa:not([hidden])'); });
+      document.getElementById('qa-none').hidden = any;
+    }
+    if (inp) { inp.addEventListener('input', apply); if (qaFilter) apply(); }
+    if (arg && QA_BY_ID[arg]) { var el = document.getElementById(arg); if (el) window.requestAnimationFrame(function () { window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - headerH() - 8); }); }
+  };
+
+  /* ----- Quiz ----- */
+  TITLES.quiz = 'Quiz';
+  function qStats() { var s = store.get('quiz', {}); return s && typeof s === 'object' ? s : {}; }
+  function qRuns() { var r = store.get('quizRuns', []); return Array.isArray(r) ? r : []; }
+  function missedIds() { var s = qStats(); return QUIZ.filter(function (x) { return s[x.id] && s[x.id].last === 0; }).map(function (x) { return x.id; }); }
+  function quizSets() {
+    var s = qStats(), sets = [];
+    sets.push({ key: 'quick', label: 'Quick 10', desc: '10 random questions from the whole manual', pick: function () { return shuffle(QUIZ).slice(0, 10); } });
+    var basics = QUIZ.filter(function (x) { return (x.level || 1) === 1; });
+    if (basics.length) sets.push({ key: 'basics', label: 'Orientation basics', desc: basics.length + ' must-know questions for new residents and staff', pick: function () { return shuffle(basics); } });
+    var unseen = QUIZ.filter(function (x) { return !s[x.id]; });
+    if (unseen.length && unseen.length < QUIZ.length) sets.push({ key: 'new', label: 'Not yet answered', desc: unseen.length + ' questions you haven’t tried', pick: function () { return shuffle(unseen).slice(0, 15); } });
+    var miss = missedIds();
+    if (miss.length) sets.push({ key: 'missed', label: 'Review missed', desc: miss.length + ' question' + (miss.length === 1 ? '' : 's') + ' you got wrong last time', pick: function () { return shuffle(QUIZ.filter(function (x) { return miss.indexOf(x.id) >= 0; })); } });
+    return sets;
+  }
+  function secSet(sec) {
+    var qs = QUIZ.filter(function (x) { return x.sec === sec.id; });
+    return { key: sec.id, label: secLabel(sec) + '. ' + sec.title, desc: qs.length + ' questions', pick: function () { return shuffle(qs); } };
+  }
+  function findSet(key) {
+    var a = quizSets().filter(function (x) { return x.key === key; })[0];
+    if (a) return a; var sec = secById(key); return sec ? secSet(sec) : null;
+  }
+  function mastery(list) {
+    var s = qStats(), ok = 0; list.forEach(function (x) { if (s[x.id] && s[x.id].last === 1) ok++; });
+    return list.length ? Math.round(100 * ok / list.length) : 0;
+  }
+  var RUN = null;   // {set, label, items:[{x, order:[...]}], i, picked:null|n, score, wrong:[]}
+  VIEWS.quiz = function (key) {
+    if (!QUIZ.length) return '<div class="wrap page"><header class="page__head"><h1>Quiz</h1></header><div class="empty"><h2>Coming soon</h2></div></div>';
+    if (key) {
+      var set = findSet(key);
+      if (!set) return missingView();
+      if (!RUN || RUN.set !== key || RUN.done) startRun(set);
+      return '<div class="wrap page quiz"><p class="crumb"><a href="#/quiz">Quiz</a> / ' + esc(set.label) + '</p><div id="quiz-run">' + runHtml() + '</div></div>';
+    }
+    RUN = null;
+    var s = qStats(), tried = QUIZ.filter(function (x) { return s[x.id]; }).length, m = mastery(QUIZ), runs = qRuns();
+    var secs = secsWith(QUIZ);
+    return '<div class="wrap page quiz"><header class="page__head"><h1>Quiz</h1><p>' + QUIZ.length + ' questions written from the manual. Check yourself before orientation, evaluations or the HR exam.</p></header>' +
+      '<div class="card quiz-stats"><div><strong>' + tried + '</strong><span>of ' + QUIZ.length + ' tried</span></div><div><strong>' + m + '%</strong><span>answered right (latest try)</span></div><div><strong>' + runs.length + '</strong><span>quizzes taken</span></div>' +
+        '<div class="meter__bar" aria-hidden="true"><span style="width:' + m + '%"></span></div></div>' +
+      '<h2>Start a quiz</h2><div class="quiz-sets">' + quizSets().map(function (st) {
+        return '<a class="row quiz-set" href="#/quiz/' + st.key + '"><span class="row__num">' + icon(st.key === 'missed' ? 'note' : 'check', 'nav-ico') + '</span><span><h3>' + esc(st.label) + '</h3><p>' + esc(st.desc) + '</p></span></a>';
+      }).join('') + '</div>' +
+      '<h2>By section</h2><div class="toc">' + secs.map(function (sec) {
+        var qs = QUIZ.filter(function (x) { return x.sec === sec.id; }), mm = mastery(qs);
+        return '<a class="row toc-row" href="#/quiz/' + sec.id + '"><span class="row__num">' + esc(sec.num) + '</span><span><h3>' + esc(sec.title) + '</h3><p>' + qs.length + ' questions' + (mm ? ' · ' + mm + '% right' : '') + '</p></span></a>';
+      }).join('') + '</div>' +
+      (runs.length ? '<h2>Recent results</h2><ul class="quiz-hist">' + runs.slice(0, 6).map(function (r) {
+        return '<li><span>' + esc(r.label) + '</span><strong>' + r.score + '/' + r.total + '</strong><span class="muted">' + esc(new Date(r.t).toLocaleDateString(locale(), { month: 'short', day: 'numeric' })) + '</span></li>';
+      }).join('') + '</ul><p><button type="button" class="link-btn" id="quiz-reset">Reset quiz progress</button></p>' : '') + '</div>';
+  };
+  function startRun(set) {
+    RUN = { set: set.key, label: set.label, items: set.pick().map(function (x) { return { x: x, order: shuffle(x.options.map(function (o, i) { return i; })) }; }), i: 0, picked: null, score: 0, wrong: [], done: false };
+  }
+  function runHtml() {
+    if (!RUN.items.length) return '<div class="empty"><h2>Nothing here yet</h2><p><a class="btn" href="#/quiz">Back to Quiz</a></p></div>';
+    if (RUN.done) {
+      var pct = Math.round(100 * RUN.score / RUN.items.length);
+      return '<div class="card quiz-end"><p class="sec-kicker">' + esc(RUN.label) + '</p><h1>' + RUN.score + ' / ' + RUN.items.length + '</h1><p>' + (pct >= 90 ? 'Excellent.' : pct >= 75 ? 'Well done.' : pct >= 50 ? 'Good start. Review the ones you missed.' : 'Worth a re-read. The links below take you to the right part of the manual.') + '</p>' +
+        '<div class="meter__bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+        '<p class="quiz-end__btns">' + (RUN.wrong.length ? '<button type="button" class="btn btn--solid" data-quiz="retry-wrong">Retry the ' + RUN.wrong.length + ' missed</button> ' : '') + '<button type="button" class="btn' + (RUN.wrong.length ? '' : ' btn--solid') + '" data-quiz="again">New round</button> <a class="btn" href="#/quiz">All quizzes</a></p></div>' +
+        (RUN.wrong.length ? '<h2>To review</h2>' + RUN.wrong.map(function (x) {
+          return '<div class="card quiz-rev"><p class="quiz-rev__q">' + rich(x.q) + '</p><p><strong>Answer:</strong> ' + rich(x.options[x.answer]) + '</p>' + (x.why ? '<p class="muted">' + rich(x.why) + '</p>' : '') + '<p>' + manualLink(x) + '</p></div>';
+        }).join('') : '');
+    }
+    var it = RUN.items[RUN.i], x = it.x, done = RUN.picked !== null, n = RUN.items.length;
+    var sec = secById(x.sec);
+    return '<div class="quiz-prog"><span>Question ' + (RUN.i + 1) + ' of ' + n + '</span><span>Score ' + RUN.score + '</span></div>' +
+      '<div class="meter__bar" aria-hidden="true"><span style="width:' + Math.round(100 * (RUN.i + (done ? 1 : 0)) / n) + '%"></span></div>' +
+      '<div class="card quiz-card"><p class="sec-kicker">' + esc(secLabel(sec)) + (x.sub ? ' · ' + esc(x.sub) : '') + '</p><h2 class="quiz-q" id="quiz-q" tabindex="-1">' + rich(x.q) + '</h2>' +
+      '<div class="quiz-opts" role="group" aria-labelledby="quiz-q">' + it.order.map(function (oi, k) {
+        var cls = '';
+        if (done) { if (oi === x.answer) cls = ' is-right'; else if (oi === RUN.picked) cls = ' is-wrong'; }
+        return '<button type="button" class="quiz-opt' + cls + '" data-opt="' + oi + '"' + (done ? ' disabled' : '') + '><span class="quiz-opt__k">' + 'ABCDEF'.charAt(k) + '</span><span>' + rich(x.options[oi]) + '</span></button>';
+      }).join('') + '</div>' +
+      (done ? '<div class="callout ' + (RUN.picked === x.answer ? 'callout--good' : 'callout--caution') + ' quiz-fb" role="status"><p class="callout__title">' + (RUN.picked === x.answer ? 'Correct' : 'Not quite') + '</p>' + (x.why ? rich(x.why) : '') + '<p class="quiz-fb__src">' + manualLink(x) + '</p></div>' +
+        '<p class="quiz-next"><button type="button" class="btn btn--solid" data-quiz="next">' + (RUN.i + 1 < n ? 'Next question' : 'See results') + '</button></p>' : '') + '</div>' +
+      '<p class="quiz-quit"><a class="link-btn" href="#/quiz">End quiz</a></p>';
+  }
+  function paintRun(focusQ) {
+    var box = document.getElementById('quiz-run'); if (!box) return;
+    box.innerHTML = runHtml();
+    var f = focusQ ? document.getElementById('quiz-q') || box.querySelector('h1') : box.querySelector('[data-quiz="next"]');
+    if (f) f.focus({ preventScroll: !focusQ });
+    if (focusQ) window.scrollTo(0, 0);
+  }
+  main.addEventListener('click', function (e) {
+    if (currentKey() !== 'quiz' || !RUN) return;
+    var o = e.target.closest ? e.target.closest('[data-opt]') : null;
+    if (o && RUN.picked === null && !RUN.done) {
+      var it = RUN.items[RUN.i], x = it.x, pick = +o.getAttribute('data-opt'), ok = pick === x.answer;
+      RUN.picked = pick; if (ok) RUN.score++; else RUN.wrong.push(x);
+      var s = qStats(), r = s[x.id] || { n: 0, ok: 0 }; r.n++; if (ok) r.ok++; r.last = ok ? 1 : 0; r.t = Date.now(); s[x.id] = r; store.set('quiz', s);
+      paintRun(false); return;
+    }
+    var a = e.target.closest ? e.target.closest('[data-quiz]') : null;
+    if (!a) return;
+    var act = a.getAttribute('data-quiz');
+    if (act === 'next') {
+      RUN.i++; RUN.picked = null;
+      if (RUN.i >= RUN.items.length) {
+        RUN.done = true;
+        var runs = qRuns(); runs.unshift({ t: Date.now(), set: RUN.set, label: RUN.label, score: RUN.score, total: RUN.items.length }); store.set('quizRuns', runs.slice(0, 30));
+      }
+      paintRun(true);
+    } else if (act === 'again') { startRun(findSet(RUN.set) || quizSets()[0]); paintRun(true); }
+    else if (act === 'retry-wrong') {
+      var w = RUN.wrong.slice();
+      RUN = { set: RUN.set, label: RUN.label + ' (missed)', items: w.map(function (x) { return { x: x, order: shuffle(x.options.map(function (o2, i) { return i; })) }; }), i: 0, picked: null, score: 0, wrong: [], done: false };
+      paintRun(true);
+    }
+  });
+  AFTER.quiz = function (key) {
+    var r = document.getElementById('quiz-reset');
+    if (r) r.addEventListener('click', function () {
+      if (!window.confirm('Reset all quiz progress on this device? (Bookmarks and notes are kept.)')) return;
+      store.del('quiz'); store.del('quizRuns'); route({ keepScroll: true });
+    });
+  };
+
+  /* ----- Saved: bookmarks + notes ----- */
+  TITLES.saved = 'Saved';
+  VIEWS.saved = function () {
+    var m = marks(), n = notes(), noteIds = ALL_SECS.filter(function (s) { return n[s.id]; });
+    var secMarks = m.filter(function (x) { return x.kind !== 'Quick answer'; }), qaMarks = m.filter(function (x) { return x.kind === 'Quick answer'; });
+    function row(x) {
+      return '<div class="row saved-row"><a class="saved-row__link" href="' + esc(x.href) + '"><span class="kind">' + esc(x.kind) + '</span><h3>' + esc(x.title) + '</h3></a>' + markBtn(x.href, x.title, x.kind, 'mark-btn--sm') + '</div>';
+    }
+    var empty = !m.length && !noteIds.length;
+    return '<div class="wrap page saved"><header class="page__head"><h1>Saved</h1><p>Your bookmarks and notes. They stay on this device and are included in backups.</p></header>' +
+      (empty ? '<div class="empty"><h2>Nothing saved yet</h2><p>Tap ' + icon('mark', 'mark-inline') + ' beside a section, a subsection or a quick answer to bookmark it. Each section also has a <strong>My notes</strong> box at the end.</p><p><a class="btn btn--solid" href="#/contents">Browse the manual</a> <a class="btn" href="#/answers">Quick answers</a></p></div>' : '') +
+      (secMarks.length ? '<h2>Bookmarks</h2><div class="saved-list">' + secMarks.map(row).join('') + '</div>' : '') +
+      (qaMarks.length ? '<h2>Saved answers</h2><div class="saved-list">' + qaMarks.map(row).join('') + '</div>' : '') +
+      (noteIds.length ? '<h2>My notes</h2>' + noteIds.map(function (s) {
+        var x = n[s.id];
+        return '<a class="card saved-note" href="#/s/' + s.id + '/note"><p class="sec-kicker">' + esc(secLabel(s)) + ' · ' + esc(s.title) + '</p><p class="saved-note__t">' + esc(x.text.length > 220 ? x.text.slice(0, 220) + '…' : x.text) + '</p><p class="muted">Edited ' + esc(new Date(x.t).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' })) + '</p></a>';
+      }).join('') : '') + '</div>';
   };
 
   /* Load private data, then re-render the current screen so private photos appear. */
