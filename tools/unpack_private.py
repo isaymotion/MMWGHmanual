@@ -14,3 +14,5 @@ EXT = {'jpeg': '.jpg', 'png': '.png', 'webp': '.webp'}
 for k, v in c['images'].items(): open(os.path.join(out, k + EXT[v[11:v.index(';')]]), 'wb').write(d(v.split(',', 1)[1]))
 json.dump(c['people'], open(os.path.join(out, 'people.json'), 'w'))
 print(len(c['images']), 'images', len(c['people']), 'people ->', out)
+for k in ('calendar', 'assign'):
+    if k in c: json.dump(c[k], open(os.path.join(out, k + '.json'), 'w'), ensure_ascii=False, indent=1)

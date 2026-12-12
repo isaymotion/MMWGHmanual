@@ -10,7 +10,11 @@ MIME = {'.jpg': 'jpeg', '.png': 'png', '.webp': 'webp'}
 imgs = {os.path.splitext(f)[0]: 'data:image/' + MIME[os.path.splitext(f)[1]] + ';base64,' + base64.b64encode(open(os.path.join(D, f), 'rb').read()).decode()
         for f in sorted(os.listdir(D)) if os.path.splitext(f)[1] in MIME}
 pp = os.path.join(D, 'people.json'); people = json.load(open(pp)) if os.path.exists(pp) else {}
-plain = json.dumps({"images": imgs, "people": people}, separators=(',', ':')).encode()
+extra = {}
+for k in ('calendar', 'assign'):   # v1.15.0: optional calendar.json (events) and assign.json (supervisors and mentors)
+    f = os.path.join(D, k + '.json')
+    if os.path.exists(f): extra[k] = json.load(open(f))
+plain = json.dumps(dict({"images": imgs, "people": people}, **extra), separators=(',', ':')).encode()
 ITER = 600000; salt = secrets.token_bytes(16); iv = secrets.token_bytes(12)
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(passphrase.encode())
 ct = AESGCM(key).encrypt(iv, plain, None)
