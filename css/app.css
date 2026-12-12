@@ -441,3 +441,28 @@ thead th{background:var(--tint);font-weight:700;border-top:none;white-space:nowr
 .home-tools span{font-size:.78rem;color:var(--ink-3);line-height:1.3}
 .home-tools svg{width:24px;height:24px;color:var(--accent)}
 @media print{.mark-btn,.note-card,.sec-tools,.toast{display:none!important}}
+/* My residency tracker */
+.trk-tabs{display:flex;gap:8px;margin:0 0 16px}
+.trk-tabs .filter{text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.trk-year{border:0;padding:0;margin:0 0 14px}
+.trk-year legend{font:700 .78rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.trk-intro{padding:18px}
+.trk-sum{padding:16px 18px;margin:0 0 6px}
+.trk-sum h2{margin:2px 0 4px}
+.trk-count{margin:10px 0 6px;font:400 .95rem/1 var(--sans)}
+.trk-count strong{font-size:1.4rem}
+.trk-group__h{margin:24px 0 8px;font:700 1.05rem/1.3 var(--sans)}
+.trk-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.trk-item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule)}
+.trk-item label{flex:1;display:flex;gap:12px;align-items:flex-start;padding:12px 0;min-height:44px;cursor:pointer;font:400 1rem/1.4 var(--sans)}
+.trk-item input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
+.trk-item.is-done label span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--ink-3)}
+.trk-src{flex:none;font:600 .78rem/1 var(--sans);color:var(--accent);padding:10px 4px;white-space:nowrap}
+.trk-proj{display:block;text-decoration:none;color:inherit;padding:14px 16px;margin:0 0 10px}
+.trk-proj h3{margin:6px 0 4px;font:700 1.02rem/1.35 var(--sans)}
+.trk-proj p{margin:0 0 8px}
+.trk-form{padding:16px 18px;display:grid;gap:12px}
+.trk-form h2{margin:0}
+.trk-form label{display:grid;gap:6px;font:600 .9rem/1.2 var(--sans)}
+.trk-form input,.trk-form select,.trk-form textarea{min-height:44px;border:1px solid var(--rule);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);padding:8px 12px;font:400 1rem/1.4 var(--sans);width:100%}
+.trk-form__btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 0}
