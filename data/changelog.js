@@ -4,6 +4,15 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.5.0',
+    date: '2026-12-12',
+    title: 'Resident roster updated to January 2027',
+    items: [
+      { type: 'update', text: 'Section 12: every resident moved up one year level, Dr. Andrei Jose M. Bargas is now Chief Resident, the 2026 graduates are listed under Graduates, and the five new first year residents for 2027 are added.', href: '#/s/s12' },
+      { type: 'update', text: 'Section 4: the residents in the organizational chart are updated to January 2027.', href: '#/s/s04' }
+    ]
+  },
+  {
     version: '1.4.1',
     date: '2026-12-12',
     title: 'Spelling fix',

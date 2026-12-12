@@ -121,33 +121,34 @@ M.s04 = { page: 16, blocks: [
     ['Roselyn N. Mararac, RSW', 'Social Welfare Officer IV · Head, Medical Social Work Unit'],
     ['Arlene A. Angeles, RN, MAN, CCTN', 'Chief Nurse · Head, Nursing Service']
   ] } },
+  { callout: 'The resident part of this chart is updated to January 2027 (the printed chart is as of July 15, 2026): every resident moved up one year level, Dr. Andrei Jose M. Bargas is Chief Resident, and five first year residents joined.', title: 'Residents updated January 2027' },
   { org: { title: 'Residents', people: [
-    ['Vincent S. Balilla, MD', 'Medical Officer IV · Chief Resident']
+    ['Andrei Jose M. Bargas, MD', 'Chief Resident']
   ] } },
   { org: { title: '3rd year residents', people: [
-    ['Andrei Jose M. Bargas, MD', '3rd Year Resident'],
-    ['Abigail A. Densing, MD', '3rd Year Resident'],
-    ['Johanna Lindsay P. Capili, MD', '3rd Year Resident'],
-    ['Irah Camellia C. Preclaro, MD', '3rd Year Resident']
+    ['Miguel Enrico P. Teves, MD', '3rd Year Resident'],
+    ['Rey Vincent R. Triunfante, MD', '3rd Year Resident'],
+    ['Avery A. De Leon, MD', '3rd Year Resident'],
+    ['Romeo A. Abaya, Jr., MD', '3rd Year Resident'],
+    ['Victoria Mae B. Gigante, MD', '3rd Year Resident'],
+    ['Selina Faye M. Fajutar, MD', '3rd Year Resident'],
+    ['Genesis C. Lagrimas, MD', '3rd Year Resident']
   ] } },
   { org: { title: '2nd year residents', people: [
-    ['Alvin A. Dantes, MD', '2nd Year Resident'],
-    ['Miguel Enrico P. Teves, MD', '2nd Year Resident'],
-    ['Rey Vincent R. Triunfante', '2nd Year Resident'],
-    ['Avery A. De Leon, MD', '2nd Year Resident'],
-    ['Romeo A. Abaya, Jr., MD', '2nd Year Resident'],
-    ['Victoria Mae B. Gigante, MD', '2nd Year Resident'],
-    ['Selina Faye M. Fajutar, MD', '2nd Year Resident'],
-    ['Genesis C. Lagrimas, MD', '2nd Year Resident']
+    ['Erica Mae F. Jimenez, MD', '2nd Year Resident'],
+    ['Alyssa A. Cajumban, MD', '2nd Year Resident'],
+    ['Joseph Aldrin H. Reyes, MD', '2nd Year Resident']
   ] } },
   { org: { title: '1st year residents', people: [
-    ['Erica Mae F. Jimenez, MD', '1st Year Resident'],
-    ['Alyssa A. Cajumban, MD', '1st Year Resident'],
-    ['Joseph Aldrin H. Reyes, MD', '1st Year Resident']
+    ['Regina Catherine C. David, MD', '1st Year Resident'],
+    ['Roberto Antonio L. Manuel, MD', '1st Year Resident'],
+    ['Ma. Isabella P. Navarro, MD', '1st Year Resident'],
+    ['Jessika Blanka C. Ocampo, MD', '1st Year Resident'],
+    ['Patricia Llana P. Suson, MD', '1st Year Resident']
   ] } },
   { pfig: 'org1', cap: 'Organizational chart (page 1 of 3), as printed in the manual, with photographs.' },
   { pfig: 'org2', cap: 'Organizational chart (page 2 of 3), as printed in the manual, with photographs.' },
-  { pfig: 'org3', cap: 'Organizational chart (page 3 of 3): residents, as printed in the manual, with photographs.' }
+  { pfig: 'org3', cap: 'Organizational chart (page 3 of 3): residents as of July 15, 2026, as printed in the manual, with photographs.' }
 ]};
 
 })(window.MANUAL = window.MANUAL || {});
