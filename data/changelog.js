@@ -4,6 +4,15 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.11.0',
+    date: '2026-12-12',
+    title: "Quick answers and quiz: Teaching, Clinical Training, Facilities and Wellness",
+    items: [
+      { type: 'content', text: "Quick answers: 88 more, covering Sections 8–11. Topics include Grand Rounds, didactics, case conferences, mentoring and supervision, duty hours and JROD/SROD roles, every rotation, community programs, facilities, telepsychiatry rules and the Resident Wellness Program.", href: '#/answers/s09' },
+      { type: 'content', text: "Quiz: 82 more questions on Sections 8–11.", href: '#/quiz/s09' }
+    ]
+  },
+  {
     version: '1.10.0',
     date: '2026-12-12',
     title: "Quick answers and quiz: Curriculum and Academic Policies",
