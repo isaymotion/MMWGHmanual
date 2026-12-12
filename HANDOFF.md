@@ -1,6 +1,6 @@
 # HANDOFF — MMWGH Residency Manual app (isaymotion/MMWGHmanual)
 
-_Last updated: 2026-12-12, after v1.15.0. Manual content complete (passes 1–8). Study tools passes 9–14 done + private calendar/mentors (v1.15.0); **next: Pass 16 "What changed" view + final check, and owner's answer on Kaplan Quiz Bee prep.**_
+_Last updated: 2026-12-12, after v1.15.2 (and KaplanStudy v90.5.0). Manual content complete (passes 1–8). Study tools passes 9–14 done + private calendar/mentors (v1.15.0); **next: Pass 16 "What changed" view + final check, and owner's answer on Kaplan Quiz Bee prep.**_
 
 ## 1. Project and audience
 - A GitHub Pages web app (PWA) of the official **MMWGH PPMH-RTP Manual 2026** (Psychiatry and Public Mental Health Residency Training Program, Mariveles Mental Wellness and General Hospital). Readers: residents, consultants and staff of the program, mostly on phones.
@@ -74,6 +74,7 @@ Private data file (`MMWGH Manual private data (locked).json`):
 | 13 | "My residency" `#/track` (data/tracker.js: years → groups → items {id,t,src}; everyYear items get `y<N>-` prefix; ticks in `track`, year in `trackYear`) + research tracker `#/track/research` (`research` [{id,title,kind,area,adviser,stage,due,notes}]); Home tile with % | ✔ v1.13.0 |
 | 14 | Fill-in forms `#/forms`, `#/forms/<a03-N|a05-N>`: generic engine over the transcribed form blocks (`____`→input, `[ ]`/`( )`→checkbox, rating columns O/A/P/E/N/NA, 4…1, 5…1 or descriptor columns → radios; weighted tables with Weight + "RATING (1-5)"/"Marks (B)" + "Rating*%"/"Actual Marks" compute W×R÷5 and total, ALL-CAPS / "1A:" / "Total" rows are group rows; option tables show an average). Drafts `forms` {key:{v,rows,t}}; print via body.printing-fill. "Fill in this form" buttons on a03/a05. Also: phone top bar one row (short title "MMWGH Manual", seal hidden ≤420px, px font sizes so Aa doesn't grow it), bottom bar = Home · Answers · Quiz · Saved · **My residency** (drawer via ☰, which carries the What's new badge) | ✔ v1.14.0 |
 | 15 | **Private** calendar + supervisors/mentors (owner request 2026-12-12): private file `data.calendar` {title, source, events:[{date, end?, kind gr|event|exam, title, who?}]} and `data.assign` {title, rows:[{res, year, sup1, sup2, mentor}]} (source files private/calendar.json, private/assign.json; build/unpack handle them). Views: My residency tabs Checklist · Research · Calendar (`#/track/calendar[/past]`) · Mentors (`#/track/mentors`); "I am" picker (`me`) highlights own GR + own supervisors; .ics download per event / all upcoming. Locked card when not imported. | ✔ v1.15.0 |
+| 15.1–15.2 | Calendar: TBA events (`tba:true`, date = 1st of month; no countdown/.ics); Cajumban GR → May 27; Teves/Triunfante May entries (day TBA). My residency: "Annual Kaplan Quiz Bee (June)" every-year item + card linking to KaplanStudy `#/bee`. **Never put resident names/schedule in the public changelog** (auto mode blocked a push for that). | ✔ v1.15.2 |
 | 16 | #7 "What changed" view (roster/manual updates diff) + final whole-app check | **next** |
 
 ## 4. Per-unit recipe (if any part is ever redone)
@@ -169,3 +170,8 @@ Pass 8 final check results:
 ## 9. Files to re-attach in a new chat
 - `MMWGH_PPMH_RTP_Manual_2026_FINAL-FINAL.pdf`: only needed if content is redone.
 - `MMWGH Manual private data (locked).json` (latest, v1.8.0, sent 2026-12-12) **and the passphrase**: needed for any private-data change.
+
+## 10. Related: Kaplan Quiz Bee prep (repo isaymotion/KaplanStudy, v90.5.0)
+- New module `js/bee.js` (KS.beeModule(api) — api passes esc, fmt, store, plural, shuffle, toast, setView, main, setCleanup, chapter, allChapters, renderMissing, cards, startExam, weakData, quizLink). Route `#/bee`: hub (countdown to June 1, 4-week split default = even contiguous split by card count, editable at `#/bee/weeks` → store beeWeeks), `#/bee/plan` (weeks from beePlan.start to end of May, last 2 = review; beeDone ticks), `#/bee/rapid/<w1-4|all|chId>/<mix|mc|id>` (timed; MC = cases deck, ID = diagnosis/pharm/foundations flashcards self-marked; beeStats, beeHistory), `#/bee/team/<scope>` (pass-the-phone, beeTeam), `#/bee/weak` (weakData().byCh + beeStats, drill via startExam), `#/bee/peer` (presenter rotation from beePeople, quizLink of 10 cases per plan week, beeSess).
+- Official week division of the book is NOT known yet — owner to supply; residents can set it themselves meanwhile.
+- QA script: dev-tools `tools/qa_bee_kaplanstudy.py`.
