@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.15.2',
+    date: '2026-12-12',
+    title: "Kaplan Quiz Bee in My residency",
+    items: [
+      { type: 'feature', text: "My residency now lists the Annual Kaplan Quiz Bee (June) for every year level, with a link to the new Quiz Bee prep in the Kaplan Study app: a study plan to June, rapid-fire and team rounds, weak spots and peer review sessions.", href: '#/track' }
+    ]
+  },
+  {
     version: '1.15.1',
     date: '2026-12-12',
     title: "Calendar corrections",
