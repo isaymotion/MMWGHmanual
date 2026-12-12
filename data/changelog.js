@@ -1,0 +1,28 @@
+/* What's new. Newest entry FIRST. version = semver string (also the key for the unseen badge),
+   date = ISO YYYY-MM-DD. Item type: feature | update | correction | content.
+   Optional per item: href (an in-app '#/...' link) shown as "Open". Add an entry for every release,
+   then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
+window.APP_CHANGELOG = [
+  {
+    version: '1.1.0',
+    date: '2026-12-12',
+    title: 'Sections 5–6 and a locked private data file',
+    items: [
+      { type: 'content', text: 'Section 5 Faculty: roles, faculty development, supervision, mentoring, and the roster of training faculty.', href: '#/s/s05' },
+      { type: 'content', text: 'Section 6 Curriculum: objectives, prescribed and intended learning outcomes, curriculum components and map, and the course outline for each year level.', href: '#/s/s06' },
+      { type: 'content', text: 'Section 4 now also lists the Chief Resident and the residents of each year level.', href: '#/s/s04' },
+      { type: 'feature', text: 'The private data file is now locked with a passphrase. Import the new file with the passphrase from the program; the older unlocked file no longer works.', href: '#/private' },
+      { type: 'feature', text: 'Faculty photos and profiles appear in the roster once the private data file is imported.' }
+    ]
+  },
+  {
+    version: '1.0.0',
+    date: '2026-12-12',
+    title: 'First release: Sections 1–4',
+    items: [
+      { type: 'feature', text: 'The manual as an app: contents, a reader for each section, search across the whole manual, light and dark theme, text size, and works offline once opened.' },
+      { type: 'content', text: 'Section 1 Revision History, Section 2 Brief History of the Hospital and Program, Section 3 Mission, Vision, and Core Values, and Section 4 Organizational Structure.', href: '#/s/s01' },
+      { type: 'feature', text: 'Private data: photos and personal details of faculty and residents are not published. Import the department’s private data file to see them on your own device only.', href: '#/private' }
+    ]
+  }
+];
