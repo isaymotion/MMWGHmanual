@@ -4,6 +4,15 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.2.0',
+    date: '2026-12-12',
+    title: 'Sections 7–8',
+    items: [
+      { type: 'content', text: 'Section 7 Academic Policies: application and pre-residency selection, evaluation and promotion, graduation and extension, evaluation tools, the AI policy, attendance and leaves, and the code of conduct.', href: '#/s/s07' },
+      { type: 'content', text: 'Section 8 Teaching, Learning, Supervision & Mentoring: the four pillars, core and other training activities, and the mentoring and supervision frameworks.', href: '#/s/s08' }
+    ]
+  },
+  {
     version: '1.1.0',
     date: '2026-12-12',
     title: 'Sections 5–6 and a locked private data file',
