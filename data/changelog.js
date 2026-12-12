@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.15.1',
+    date: '2026-12-12',
+    title: "Calendar corrections",
+    items: [
+      { type: 'fix', text: "Calendar corrections, and support for events whose day is still to be announced. Re-import the updated private data file to see them.", href: '#/track/calendar' }
+    ]
+  },
+  {
     version: '1.15.0',
     date: '2026-12-12',
     title: "Program calendar and supervisors and mentors (private data)",
