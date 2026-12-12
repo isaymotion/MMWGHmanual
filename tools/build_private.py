@@ -1,13 +1,14 @@
 """Build the LOCKED MMWGH Manual private data file.
 usage: build_private.py <out.json> <passphrase> [privatedir=private]
-Content: <privatedir>/*.jpg (images by file stem) + /home/claude/private/people.json."""
+Content: <privatedir>/*.jpg|*.png|*.webp (images by file stem) + /home/claude/private/people.json."""
 import base64, json, os, sys, datetime, secrets
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
 out, passphrase = sys.argv[1], sys.argv[2]; D = sys.argv[3] if len(sys.argv) > 3 else 'private'
-imgs = {f[:-4]: 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join(D, f), 'rb').read()).decode()
-        for f in sorted(os.listdir(D)) if f.endswith('.jpg')}
+MIME = {'.jpg': 'jpeg', '.png': 'png', '.webp': 'webp'}
+imgs = {os.path.splitext(f)[0]: 'data:image/' + MIME[os.path.splitext(f)[1]] + ';base64,' + base64.b64encode(open(os.path.join(D, f), 'rb').read()).decode()
+        for f in sorted(os.listdir(D)) if os.path.splitext(f)[1] in MIME}
 pp = os.path.join(D, 'people.json'); people = json.load(open(pp)) if os.path.exists(pp) else {}
 plain = json.dumps({"images": imgs, "people": people}, separators=(',', ':')).encode()
 ITER = 600000; salt = secrets.token_bytes(16); iv = secrets.token_bytes(12)
