@@ -98,6 +98,7 @@ window.RESIDENCY_TRACKER = {
     { id: 'oral', t: 'Oral Examination (October–November); score ≥ 75%', src: 's07/7.2' },
     { id: 'gr', t: 'Grand Rounds presentation passed (≥ 75%)', src: 's07/7.2' },
     { id: 'didactics', t: 'Didactics attendance at least 80% (weekly Thursday lectures)', src: 's08/8.3' },
+    { id: 'kaplanbee', t: 'Annual Kaplan Quiz Bee (June): individual and group rounds', src: 's08/8.4' },
     { id: 'cases', t: 'Didactic modules and subspecialty case presentations', src: 's07/7.2' },
     { id: 'supervision', t: 'Clinical supervision sessions', src: 's07/7.2' },
     { id: 'research', t: 'Research milestone for the year (approved protocol / manuscript submission)', src: 's07/7.2' },

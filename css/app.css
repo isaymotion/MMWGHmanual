@@ -575,3 +575,5 @@ thead th{background:var(--tint);font-weight:700;border-top:none;white-space:nowr
 .mnt-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 10px;font:400 1rem/1.4 var(--sans)}
 .mnt-dl dt{color:var(--ink-3);font-weight:600}
 .mnt-dl dd{margin:0;font-weight:700}
+.trk-bee{display:flex;flex-direction:column;gap:4px;padding:14px 16px;margin:20px 0 12px;text-decoration:none;color:inherit;border-left:4px solid var(--accent)}
+.trk-bee span{font-size:.9rem;color:var(--ink-3)}

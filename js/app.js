@@ -1215,6 +1215,7 @@
         var tk = ticks(), d = g.items.filter(function (i) { return tk[i.id]; }).length;
         return '<section class="trk-group"><h2 class="trk-group__h">' + esc(g.title) + ' <span class="muted">' + d + '/' + g.items.length + '</span></h2><ul class="trk-list">' + g.items.map(trkItem).join('') + '</ul></section>';
       }).join('') +
+      '<a class="card trk-bee" href="https://isaymotion.github.io/KaplanStudy/#/bee" target="_blank" rel="noopener"><strong>Kaplan Quiz Bee prep</strong><span>Study plan to June, rapid-fire and team rounds, weak spots and peer review sessions, in the Kaplan Study app.</span></a>' +
       '<div class="callout"><p class="callout__title">Promotion rule</p>To move up a year you must pass all clinical, academic and non-academic requirements of your year level: written, oral and Grand Rounds at 75% or higher, and an overall Cumulative Residency Performance Record of 75%. <a href="#/s/s07/7.2">Read 7.2</a></div>' +
       '<p><button type="button" class="link-btn" id="trk-reset">Clear the ticks for this year level</button></p>';
   };
