@@ -19,22 +19,27 @@ Photos of people, ages, schooling, faculty CVs (Appendix I) and the signed agree
 7. Appendices III & V (forms) ✔
 8. Appendices I, IV, VI, VII + final check ✔ (v1.8.0 — all 13 sections and 9 appendices)
 
-## Study tools (passes 9–15)
+## Study tools (passes 9–16)
 
-9. Tab bar (Home · Answers · Quiz · Saved · Menu), bookmarks & notes, Quick answers + Quiz engines, content for Sections 1–5 ✔ (v1.9.0)
-10. Quick answers + Quiz: Sections 6–7
-11. Quick answers + Quiz: Sections 8–11
-12. Quick answers + Quiz: Section 13 + Appendices II, III, IV, IX
-13. My residency tracker + research tracker
-14. Fill-in evaluation forms (Appendices III & V)
-15. What changed view + final check
+9. Tab bar, bookmarks & notes, Quick answers + Quiz engines, content for Sections 1–5 ✔ (v1.9.0)
+10. Quick answers + Quiz: Sections 6–7 ✔ (v1.10.0)
+11. Quick answers + Quiz: Sections 8–11 ✔ (v1.11.0)
+12. Quick answers + Quiz: Section 13 + Appendices II, III, IV, IX ✔ (v1.12.0 — 346 answers, 324 questions)
+13. My residency checklist + research tracker ✔ (v1.13.0)
+14. Fill-in evaluation forms (Appendices III & V), compact phone top bar ✔ (v1.14.0)
+15. Private calendar + supervisors and mentors, Kaplan Quiz Bee link ✔ (v1.15.0–1.15.2)
+16. "What changed from the printed manual" page (`#/changes`) + final whole-app check ✔ (v1.16.0)
 
-Manual content lives in `data/toc.js` (all sections) and `data/sections/*.js` (one file per pass); `img/` holds the public figures.
+**Status (December 2026):** complete. Every section and appendix, the study tools and the private-data features are in. Later updates will keep the roster, calendar and quiz content current.
+
+Manual content lives in `data/toc.js` (all sections) and `data/sections/*.js`; quick answers in `data/answers-1..5.js`, quiz questions in `data/quiz-1..5.js`, the My residency checklist in `data/tracker.js`, and the list of differences from the printed manual in `data/changes.js`. `img/` holds the public figures and `img/forms/` the original form pages.
 
 ## Features
 
 - Home screen with a hero, tiles for every screen, and a What's new strip.
-- Menu: docked sidebar on desktop (with a hide/show button), slide-in drawer on phones, plus a bottom tab bar (Home, Menu, What's new, About).
+- Menu: docked sidebar on desktop (with a hide/show button), slide-in drawer on phones (☰), plus a bottom tab bar on phones (Home, Answers, Quiz, Saved, My residency).
+- Quick answers, Quiz, Saved (bookmarks and notes), My residency (checklist, research tracker, private calendar and mentors) and fill-in forms.
+- What changed: where the app differs from the printed manual (roster update, spelling fixes, items kept as printed).
 - Search from the top bar (press `/`), with suggestions and a full results page at `#/search/<query>`.
 - Back and forward buttons in the top bar, `Alt+Left` / `Alt+Right`, and scroll position restored when you go back.
 - Light, dark or match-device theme, a text-size control (Aa), and an English / Tagalog language setting. All are remembered on the device and can be changed in **About > Settings**.
@@ -57,6 +62,9 @@ js/app.js               Router, menu, views (VIEWS), navigation (NAV), search, t
 data/app-meta.js        App name, version, attribution (window.APP_META), menu links (window.APP_LINKS)
                         and the commented MIGRATE_KEYS example
 data/changelog.js       What's new entries (window.APP_CHANGELOG)
+data/changes.js         Differences from the printed manual (window.MANUAL_CHANGES)
+data/toc.js, data/sections/, data/answers-*.js, data/quiz-*.js, data/tracker.js   Manual content and study tools
+img/, img/forms/        Public figures and original form pages
 data/hospital.js        Hospital, program, posts and year levels (window.HOSPITAL), shared across apps
 data/strings.js         Shell UI strings in English and Tagalog (window.STRINGS)
 icons/                  icon-192.png, icon-512.png, icon-maskable-512.png (required),

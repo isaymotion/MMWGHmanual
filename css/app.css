@@ -577,3 +577,8 @@ thead th{background:var(--tint);font-weight:700;border-top:none;white-space:nowr
 .mnt-dl dd{margin:0;font-weight:700}
 .trk-bee{display:flex;flex-direction:column;gap:4px;padding:14px 16px;margin:20px 0 12px;text-decoration:none;color:inherit;border-left:4px solid var(--accent)}
 .trk-bee span{font-size:.9rem;color:var(--ink-3)}
+
+/* What changed (#/changes) */
+.chg-row{padding:12px 16px;margin-bottom:8px}
+.chg-row h3{margin:0 0 4px;font-size:1rem}
+.chg-row p{margin:0}

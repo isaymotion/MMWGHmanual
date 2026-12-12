@@ -33,6 +33,6 @@ M.a05 = { page: 243, blocks: [
   {"ul": ["Validated — All responses are Yes", "Partially Validated — At least one response is Partially", "Needs Additional Development — At least one response is No / Not Yet"]},
   {"p": "Validated by: ____  Immediate Supervisor: ____  Immediate Supervisor Email: ____  Not yet validated"},
   {"p": "Complete Validation"},
-  {"note": "Printed typos 'Supervisor' appear in the scan. Parts of this page are too small to read in the scan; see the original page."}
+  {"note": "Parts of this page are too small to read in the scan; see the original page."}
 ]};
 })(window.MANUAL = window.MANUAL || {});
