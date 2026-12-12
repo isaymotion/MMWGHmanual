@@ -6,7 +6,7 @@ The official Psychiatry and Public Mental Health Residency Training Program manu
 
 ## Private data (photos and personal details)
 
-Photos of people, ages, schooling and CVs of faculty and residents are **not** in this repository. They go in a separate file, `MMWGH Manual private data.json`, which is locked with a passphrase (AES-GCM, PBKDF2-SHA256) and which the department shares privately with program members. Each person imports it in the app (**Private data** in the menu). It is stored only in that browser (IndexedDB `mmwghmanual-private`), is never uploaded, and is not included in app backups. Never upload that file to this repository.
+Photos of people, ages, schooling, faculty CVs (Appendix I) and the signed agreement pages (Appendices VI–VII) are **not** in this repository. They go in a separate file, `MMWGH Manual private data.json`, which is locked with a passphrase (AES-GCM, PBKDF2-SHA256) and which the department shares privately with program members. Each person imports it in the app (**Private data** in the menu). It is stored only in that browser (IndexedDB `mmwghmanual-private`), is never uploaded, and is not included in app backups. Never upload that file to this repository.
 
 ## Build status (8 passes)
 
@@ -17,7 +17,7 @@ Photos of people, ages, schooling and CVs of faculty and residents are **not** i
 5. Sections 12–13 + Appendices VIII–IX ✔
 6. Appendix II (syllabi) ✔
 7. Appendices III & V (forms) ✔
-8. Appendices I, IV, VI, VII + final check
+8. Appendices I, IV, VI, VII + final check ✔ (v1.8.0 — all 13 sections and 9 appendices)
 
 Manual content lives in `data/toc.js` (all sections) and `data/sections/*.js` (one file per pass); `img/` holds the public figures.
 

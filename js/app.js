@@ -681,6 +681,16 @@
       '<span><strong>' + esc(kind || 'Photo') + ' kept private</strong><br>Import the department’s private data file to see it on this device.</span></a>' +
       (cap ? '<figcaption>' + rich(cap) + '</figcaption>' : '') + '</figure>';
   }
+  /* Appendix I: a faculty member's CV pages (private images listed in PRIV.people[id].cv). */
+  function cvPanel(keys) { return privPages(keys, 'Curriculum vitae', 'Print this CV', 'person__cv'); }
+  /* Scanned pages kept in the private data file (CVs, signed agreements): a printable panel, or a lock line if not imported. */
+  function privPages(keys, label, printLabel, cls) {
+    var srcs = (keys || []).map(function (k) { return PRIV.images[k]; }).filter(Boolean);
+    if (!srcs.length) return '<a class="person__cvlock" href="#/private">' + icon('lock', 'fig__lock') + esc(label) + ' kept in the private data file</a>';
+    return '<details class="formpages ' + cls + '"><summary>' + esc(label) + ' · ' + srcs.length + (srcs.length === 1 ? ' page ' : ' pages ') + icon('lock', 'fig__lock') + '</summary>' +
+      '<p class="formpages__bar"><button type="button" class="btn btn--solid" data-print-form>' + esc(printLabel) + '</button></p>' +
+      srcs.map(function (s, i) { return '<img src="' + esc(s) + '" alt="' + esc(label) + ' page ' + (i + 1) + '" decoding="async">'; }).join('') + '</details>';
+  }
   function renderBlock(b) {
     if (b.h) return '<h2 class="sec-h" id="' + subSlug(b.h) + '"><span class="sec-h__num">' + esc(b.h) + '</span> ' + esc(b.t) + '</h2>';
     if (b.h3) return '<h3 class="sec-h3">' + esc(b.h3) + '</h3>';
@@ -718,7 +728,7 @@
           '<ul class="person__roles">' + x.roles.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
           (pr.bio ? '<details class="person__bio"><summary>Profile ' + icon('lock', 'fig__lock') + '</summary><p>' + esc(pr.bio) + '</p></details>' : '') +
           (pr.facts ? '<dl class="person__facts">' + pr.facts.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('') + '</dl>' : '') +
-          '</div></article>';
+          '</div>' + (pq.cv ? '<div class="person__wide">' + cvPanel(pr.cv) + '</div>' : '') + '</article>';
       }).join('') + '</section>';
     }
     if (b.pages) {
@@ -726,6 +736,7 @@
         '<p class="formpages__bar"><button type="button" class="btn btn--solid" data-print-form>Print this form</button></p>' +
         b.pages.map(function (n) { return '<img src="img/forms/p' + (+n) + '.jpg" alt="Form page (manual PDF page ' + (+n) + ')" loading="lazy" decoding="async">'; }).join('') + '</details>';
     }
+    if (b.ppages) return privPages(b.ppages, b.label || 'Signed original', b.print || 'Print the original', 'person__cv');
     if (b.callout) return '<div class="callout">' + (b.title ? '<p class="callout__title">' + esc(b.title) + '</p>' : '') + rich(b.callout) + '</div>';
     return '';
   }
@@ -909,8 +920,10 @@
     if (pf) {
       var box = pf.closest('.formpages'), imgs = box.querySelectorAll('img');
       for (var k = 0; k < imgs.length; k++) imgs[k].loading = 'eager';
+      // Mark the chain from <body> to the panel so print CSS can drop (display:none) everything else — no trailing blank pages.
+      var path = []; for (var an = box.parentElement; an && an !== document.body; an = an.parentElement) { an.classList.add('print-path'); path.push(an); }
       box.classList.add('is-printing'); document.body.classList.add('printing-form');
-      var done = function () { box.classList.remove('is-printing'); document.body.classList.remove('printing-form'); window.removeEventListener('afterprint', done); };
+      var done = function () { box.classList.remove('is-printing'); document.body.classList.remove('printing-form'); path.forEach(function (x) { x.classList.remove('print-path'); }); window.removeEventListener('afterprint', done); };
       window.addEventListener('afterprint', done);
       var wait = Array.prototype.map.call(imgs, function (im) { return im.complete ? Promise.resolve() : new Promise(function (r) { im.onload = im.onerror = r; }); });
       Promise.all(wait).then(function () { window.print(); setTimeout(done, 1500); });

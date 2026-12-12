@@ -4,6 +4,19 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.8.0',
+    date: '2026-12-12',
+    title: 'The whole manual is in: Appendices I, IV, VI and VII',
+    items: [
+      { type: 'content', text: 'Appendix IV Research Outputs: the research agenda, 13 research activities and 17 scholarly outputs (2024–2026).', href: '#/s/a04' },
+      { type: 'content', text: 'Appendix I Faculty Curriculum Vitae: the 15 faculty members, each with their CV once the private data file is imported.', href: '#/s/a01' },
+      { type: 'content', text: 'Appendix VI: summaries of the agreements with TRC Bataan, AUFMC and BGHMC.', href: '#/s/a06' },
+      { type: 'content', text: 'Appendix VII: the laboratory services and 12-lead ECG attestations, with the full list of in-house laboratory tests.', href: '#/s/a07' },
+      { type: 'feature', text: 'With the new private data file, faculty CVs and the signed agreements can be viewed and printed on this device. Re-import the updated file under Private data.', href: '#/private' },
+      { type: 'correction', text: 'Appendix IV: spelling slips corrected (“with”, “Region III”, “HIV”).' }
+    ]
+  },
+  {
     version: '1.7.0',
     date: '2026-12-12',
     title: 'Appendices III and V: evaluation and development forms',
