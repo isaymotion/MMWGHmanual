@@ -875,6 +875,7 @@
         '<div class="home-tools">' +
           '<a class="card" href="#/answers">' + icon('ask', '') + '<strong>Quick answers</strong><span>' + QA.length + ' answers, each linked to the manual</span></a>' +
           '<a class="card" href="#/quiz">' + icon('check', '') + '<strong>Quiz</strong><span>' + QUIZ.length + ' questions to check yourself</span></a>' +
+          (TRK ? '<a class="card" href="#/track">' + icon('track', '') + '<strong>My residency</strong><span>' + (trackYear() ? esc(TRK.years[trackYear() - 1].label) + ': ' + yearPct(trackYear()).pct + '% done' : 'Your year-level checklist and research tracker') + '</span></a>' : '') +
           '<a class="card" href="#/saved">' + icon('mark', '') + '<strong>Saved</strong><span>' + (marks().length || Object.keys(notes()).length ? marks().length + ' bookmarks · ' + Object.keys(notes()).length + ' notes' : 'Bookmarks and notes') + '</span></a>' +
         '</div>' +
         '<h2 class="home__h">Sections</h2><div class="toc">' + TOC.sections.map(secRow).join('') + '<a class="row toc-row" href="#/appendices"><span class="row__num">14</span><span><h3>Appendices</h3><p>' + TOC.appendices.length + ' appendices</p></span></a></div>' +
