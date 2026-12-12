@@ -1157,6 +1157,114 @@
       }).join('') : '') + '</div>';
   };
 
+  /* ----- My residency: year-level checklist + research tracker (data/tracker.js) ----- */
+  var TRK = window.RESIDENCY_TRACKER || null;
+  if (TRK) {
+    ICONS.track = '<path d="M9 5h11M9 12h11M9 19h11"/><path d="M3.5 5l1.5 1.5L7.5 4M3.5 12l1.5 1.5L7.5 11M3.5 19l1.5 1.5L7.5 18"/>';
+    for (var ni = 0; ni < NAV.length; ni++) if (NAV[ni].href === '#/saved') { NAV.splice(ni + 1, 0, { label: 'My residency', href: '#/track', icon: 'track', group: 'Start', tile: false }); break; }
+    SEARCH_INDEX.push({ title: 'My residency', text: 'Checklist of rotations, courses, evaluations, exams, graduation requirements by year level. Research tracker: proposal, technical review, ethics, data gathering, case report.', href: '#/track', kind: 'App' });
+  }
+  function ticks() { var x = store.get('track', {}); return x && typeof x === 'object' ? x : {}; }
+  function trackYear() { var y = +store.get('trackYear', 0); return y >= 1 && y <= 3 ? y : 0; }
+  function yearItems(y) {
+    var yr = TRK.years[y - 1], out = [];
+    yr.groups.forEach(function (g) { out = out.concat(g.items); });
+    return out.concat(TRK.everyYear.items.map(function (it) { return { id: 'y' + y + '-' + it.id, t: it.t, src: it.src }; }));
+  }
+  function yearPct(y) { var tk = ticks(), its = yearItems(y), d = its.filter(function (i) { return tk[i.id]; }).length; return { done: d, total: its.length, pct: its.length ? Math.round(100 * d / its.length) : 0 }; }
+  function srcLink(src) {
+    var p = String(src).split('/'), sec = secById(p[0]);
+    return sec ? '<a class="trk-src" href="#/s/' + p[0] + (p[1] ? '/' + p[1] : '') + '">' + esc(p[1] || secLabel(sec)) + '</a>' : '';
+  }
+  function trkItem(it) {
+    var on = !!ticks()[it.id];
+    return '<li class="trk-item' + (on ? ' is-done' : '') + '"><label><input type="checkbox" data-trk="' + esc(it.id) + '"' + (on ? ' checked' : '') + '><span>' + esc(it.t) + '</span></label>' + srcLink(it.src) + '</li>';
+  }
+  function researchList() { var r = store.get('research', []); return Array.isArray(r) ? r : []; }
+  TITLES.track = 'My residency';
+  VIEWS.track = function (arg, arg2) {
+    if (!TRK) return missingView();
+    var tabs = '<div class="seg trk-tabs" role="tablist"><a class="filter' + (arg !== 'research' ? ' is-on' : '') + '" href="#/track">Checklist</a><a class="filter' + (arg === 'research' ? ' is-on' : '') + '" href="#/track/research">Research</a></div>';
+    var head = '<div class="wrap page track"><header class="page__head"><h1>My residency</h1><p>Your own checklist, built from the manual’s requirements. It stays on this device and is included in backups.</p></header>' + tabs;
+    if (arg === 'research') return head + researchView(arg2) + '</div>';
+    var y = +arg >= 1 && +arg <= 3 ? +arg : trackYear();
+    var pick = '<fieldset class="trk-year"><legend>Year level</legend><div class="seg">' + TRK.years.map(function (yr) {
+      return '<label><input type="radio" name="trkYear" value="' + yr.level + '"' + (yr.level === y ? ' checked' : '') + '><span>' + esc(yr.label) + '</span></label>';
+    }).join('') + '</div></fieldset>';
+    if (!y) return head + '<div class="card trk-intro"><p>Choose your year level to see what you need to complete this year: rotations, courses, evaluations, exams and (for third years) graduation requirements.</p>' + pick + '</div></div>';
+    var yr = TRK.years[y - 1], pc = yearPct(y);
+    var every = { title: TRK.everyYear.title, items: TRK.everyYear.items.map(function (it) { return { id: 'y' + y + '-' + it.id, t: it.t, src: it.src }; }) };
+    return head + pick +
+      '<div class="card trk-sum"><p class="sec-kicker">' + esc(yr.label) + '</p><h2>' + esc(yr.outcome) + '</h2><p class="muted">' + esc(yr.expertise) + ' · ' + esc(yr.pmh) + ' ' + srcLink('s06/6.5') + '</p>' +
+        '<p class="trk-count"><strong>' + pc.done + '</strong> of ' + pc.total + ' done</p><div class="meter__bar" aria-hidden="true"><span style="width:' + pc.pct + '%"></span></div></div>' +
+      yr.groups.concat([every]).map(function (g) {
+        var tk = ticks(), d = g.items.filter(function (i) { return tk[i.id]; }).length;
+        return '<section class="trk-group"><h2 class="trk-group__h">' + esc(g.title) + ' <span class="muted">' + d + '/' + g.items.length + '</span></h2><ul class="trk-list">' + g.items.map(trkItem).join('') + '</ul></section>';
+      }).join('') +
+      '<div class="callout"><p class="callout__title">Promotion rule</p>To move up a year you must pass all clinical, academic and non-academic requirements of your year level: written, oral and Grand Rounds at 75% or higher, and an overall Cumulative Residency Performance Record of 75%. <a href="#/s/s07/7.2">Read 7.2</a></div>' +
+      '<p><button type="button" class="link-btn" id="trk-reset">Clear the ticks for this year level</button></p>';
+  };
+  function researchView(editId) {
+    var list = researchList(), st = TRK.researchStages;
+    var form = function (r) {
+      r = r || {};
+      return '<form class="card trk-form" id="rs-form" data-id="' + esc(r.id || '') + '"><h2>' + (r.id ? 'Edit project' : 'Add a project') + '</h2>' +
+        '<label>Title<input name="title" required maxlength="300" value="' + esc(r.title || '') + '"></label>' +
+        '<label>Kind<select name="kind">' + TRK.researchKinds.map(function (k) { return '<option' + (r.kind === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Research agenda area <a class="trk-src" href="#/s/a04/A">App. IV · A</a><select name="area"><option value="">—</option>' + TRK.researchAreas.map(function (k) { return '<option' + (r.area === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Adviser(s)<input name="adviser" maxlength="200" value="' + esc(r.adviser || '') + '"></label>' +
+        '<label>Stage<select name="stage">' + st.map(function (k, i) { return '<option value="' + i + '"' + (+r.stage === i ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Next deadline<input type="date" name="due" value="' + esc(r.due || '') + '"></label>' +
+        '<label>Notes<textarea name="notes" rows="3" maxlength="2000">' + esc(r.notes || '') + '</textarea></label>' +
+        '<p class="trk-form__btns"><button class="btn btn--solid" type="submit">Save</button> <a class="btn" href="#/track/research">Cancel</a>' + (r.id ? ' <button type="button" class="link-btn" data-rs-del="' + esc(r.id) + '">Delete</button>' : '') + '</p></form>';
+    };
+    if (editId === 'new') return form(null);
+    var ed = list.filter(function (r) { return r.id === editId; })[0];
+    if (ed) return form(ed);
+    return '<p class="muted">Track your research study and case report through the stages used in the department’s research inventory (<a href="#/s/a04/B">Appendix IV</a>). Graduation needs a presented final research output and at least one case report (<a href="#/s/s07/7.3">7.3</a>).</p>' +
+      (list.length ? list.map(function (r) {
+        var pct = Math.round(100 * (+r.stage + 1) / st.length);
+        return '<a class="card trk-proj" href="#/track/research/' + esc(r.id) + '"><span class="kind">' + esc(r.kind || '') + '</span><h3>' + esc(r.title) + '</h3><p><strong>' + esc(st[+r.stage] || '') + '</strong>' + (r.due ? ' · next deadline ' + esc(fmtDate(r.due)) : '') + (r.adviser ? '<br><span class="muted">Adviser: ' + esc(r.adviser) + '</span>' : '') + '</p><div class="meter__bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div></a>';
+      }).join('') : '<div class="empty"><h2>No projects yet</h2><p>Add your research study and your case report to keep track of where each one is.</p></div>') +
+      '<p><a class="btn btn--solid" href="#/track/research/new">Add a project</a></p>';
+  }
+  AFTER.track = function (arg) {
+    Array.prototype.forEach.call(main.querySelectorAll('input[name="trkYear"]'), function (r) {
+      r.addEventListener('change', function () { store.set('trackYear', +r.value); route({ keepScroll: true }); });
+    });
+    Array.prototype.forEach.call(main.querySelectorAll('[data-trk]'), function (c) {
+      c.addEventListener('change', function () {
+        var tk = ticks(), id = c.getAttribute('data-trk');
+        if (c.checked) tk[id] = Date.now(); else delete tk[id];
+        store.set('track', tk); route({ keepScroll: true });
+        var again = main.querySelector('[data-trk="' + id + '"]'); if (again) again.focus({ preventScroll: true });
+      });
+    });
+    var rs = document.getElementById('trk-reset');
+    if (rs) rs.addEventListener('click', function () {
+      var y = trackYear(); if (!y || !window.confirm('Clear all ticks for the ' + TRK.years[y - 1].label.toLowerCase() + '?')) return;
+      var tk = ticks(); yearItems(y).forEach(function (i) { delete tk[i.id]; }); store.set('track', tk); route({ keepScroll: true });
+    });
+    var f = document.getElementById('rs-form');
+    if (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var list = researchList(), id = f.getAttribute('data-id') || ('r' + Date.now().toString(36)), fd = {};
+        ['title', 'kind', 'area', 'adviser', 'stage', 'due', 'notes'].forEach(function (k) { fd[k] = f.elements[k].value.trim(); });
+        if (!fd.title) return;
+        fd.id = id; fd.stage = +fd.stage; fd.t = Date.now();
+        var i = -1; list.forEach(function (r, k) { if (r.id === id) i = k; });
+        if (i >= 0) list[i] = fd; else list.push(fd);
+        store.set('research', list); location.hash = '#/track/research';
+      });
+      var del = f.querySelector('[data-rs-del]');
+      if (del) del.addEventListener('click', function () {
+        if (!window.confirm('Delete this project from your tracker?')) return;
+        store.set('research', researchList().filter(function (r) { return r.id !== del.getAttribute('data-rs-del'); })); location.hash = '#/track/research';
+      });
+    }
+  };
+
   /* Load private data, then re-render the current screen so private photos appear. */
   privLoad(function () { if (privCounts().packs) route({ keepScroll: true }); });
 

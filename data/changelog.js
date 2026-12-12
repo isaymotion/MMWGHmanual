@@ -4,6 +4,15 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.10.0',
+    date: '2026-12-12',
+    title: "Quick answers and quiz: Curriculum and Academic Policies",
+    items: [
+      { type: 'content', text: "Quick answers: 93 more, covering Section 6 (Curriculum) and Section 7 (Academic Policies). Topics include probation, promotion grades, removal exams, graduation, extension, the AI policy, attendance and tardiness, leave, and the Code of Conduct.", href: '#/answers/s07' },
+      { type: 'content', text: "Quiz: 88 more questions on Sections 6 and 7.", href: '#/quiz/s07' }
+    ]
+  },
+  {
     version: '1.9.0',
     date: '2026-12-12',
     title: 'Quick answers, Quiz, and Saved bookmarks and notes',
