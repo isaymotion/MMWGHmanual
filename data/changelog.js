@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.4.1',
+    date: '2026-12-12',
+    title: 'Spelling fix',
+    items: [
+      { type: 'correction', text: 'Appendix IX: “Septemper” corrected to “September” in the outpatient tables.', href: '#/s/a09' }
+    ]
+  },
+  {
     version: '1.4.0',
     date: '2026-12-12',
     title: 'Sections 12–13, Appendices VIII–IX, new icon',
