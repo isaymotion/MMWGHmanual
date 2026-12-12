@@ -1,6 +1,6 @@
 # HANDOFF — MMWGH Residency Manual app (isaymotion/MMWGHmanual)
 
-_Last updated 2026-12-12 · app **v1.15.2** · related: KaplanStudy **v90.5.0**. Manual content is complete; study-tool passes 9–15 are done; **next: Pass 16**._
+_Last updated 2026-12-12 · app **v1.16.0** · related: KaplanStudy **v90.5.0**. All 16 passes are done; the app is complete. Further work is maintenance only (see §7)._
 
 ## 1. Project and audience
 - A GitHub Pages PWA of the official **MMWGH PPMH-RTP Manual 2026**.
@@ -42,6 +42,7 @@ _Last updated 2026-12-12 · app **v1.15.2** · related: KaplanStudy **v90.5.0**.
 index.html css/app.css js/app.js sw.js manifest.webmanifest icons/ img/ img/forms/pNNN.jpg
 data/app-meta.js changelog.js hospital.js strings.js toc.js tracker.js
 data/sections/<id>.js  window.MANUAL.<id> = {page, blocks:[…]}  (s01-s04.js holds s01–s04; s05…s13; a01…a09 — all 22 present)
+data/changes.js        window.MANUAL_CHANGES = {asOf, intro, updated:[{where,href?,text}], fixed:[…], asPrinted:[…]}  → #/changes page
 data/answers-1..5.js   (window.MANUAL_QA).push({id:'qa-s07-01',sec:'s07',sub:'7.2',topic:'Promotion',q,a,tags})   346 in total
 data/quiz-1..5.js      (window.MANUAL_QUIZ).push({id:'qz-s07-01',sec,sub,level:1-3,q,options[4],answer:0-3,why})  324 in total
 ```
@@ -138,7 +139,7 @@ Google Fonts are blocked in the sandbox, so the font console and proxy messages 
 | 13 | My residency checklist + research tracker | 1.13.0 |
 | 14 | 17 fill-in forms, compact phone top bar, My residency tab | 1.14.0 |
 | 15 | Private calendar (2027 Grand Rounds, graduation 4/22, oral exam 9/20–24) + supervisors/mentors; TBA events; Kaplan Quiz Bee item and link | 1.15.0–1.15.2 |
-| 16 | **"What changed" view + final whole-app check** | next → 1.16.0 |
+| 16 | "What changed" page `#/changes` (linked from What's new, About, menu, search); form pages + favicons added to `sw.js` CORE; Quiz "Review missed" empty state; README status; all 42 routes checked light/dark | 1.16.0 |
 
 **KaplanStudy** (repo isaymotion/KaplanStudy; attach it with add_repo)
 - v90.5.0 added `js/bee.js`: `KS.beeModule(api)`, route `#/bee`.
@@ -147,27 +148,17 @@ Google Fonts are blocked in the sandbox, so the font console and proxy messages 
 - QA script: `tools/qa_bee_kaplanstudy.py` (edit the root path first).
 
 ## 7. Next steps
-1. **Pass 16: "What changed" page** (`#/changes`).
-   - List where the app differs from the printed manual:
-     - the January 2027 roster update (§4 and §12);
-     - the spelling fixes;
-     - items kept as printed with owner questions pending.
-   - Link it from What's new and About. Public facts only.
-2. **Pass 16: final whole-app check.**
-   - Every route in light and dark mode.
-   - Offline CORE list complete.
-   - All qa scripts pass.
-   - Search spot checks.
-   - README status updated.
-   - Then release **v1.16.0**.
-3. **When the owner supplies them:**
-   - The official Quiz Bee chapter → week split: set it as the default in `bee.js` `weeks()`.
-   - The 1st Quarter SMR date and the May days for Teves and Triunfante: add them to `private/calendar.json`, rebuild, send.
-4. **Open owner decisions:**
+1. **When the owner supplies them:**
+   - The official Quiz Bee chapter → week split: set it as the default in KaplanStudy `bee.js` `weeks()`.
+   - The 1st Quarter SMR date and the May days for two residents' Grand Rounds: add them to `private/calendar.json`, rebuild, send.
+2. **Open owner decisions:**
    - Make the MOA and attestation pages public? They are private for now.
    - Keep the graduate roster in §11 public?
+   - The handoff's "PLO 11" item: no "PLO 11" text was found in the app data (Appendix II uses ILO11/ILO12), so it is left off `#/changes`. Ask the owner where it is printed.
+3. **Maintenance recipe:** any new correction or update → add a line to `data/changes.js` (public facts only, no resident names) and a changelog item, then release.
 
 ## 8. Pitfalls learned
+- **Route check:** `python3 tools/qa16_routes.py mmwghmanual <outdir> '<#/r1,#/r2,…>'` screenshots each route at 390×844 in light and dark and prints `errors [...]` ("missing" routes, page and console errors). Appendix ids are in `MANUAL_TOC.appendices`, not `sections`. `#/quiz/missed` now has an empty state, so only unknown keys show "not found".
 - **Blocked or missing tools:**
   - `gh api` to enable Pages is blocked; leave it to the owner.
   - `rsync` is not installed.
