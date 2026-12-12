@@ -1,6 +1,6 @@
 # HANDOFF — MMWGH Residency Manual app (isaymotion/MMWGHmanual)
 
-_Last updated: 2026-12-12, after Pass 13 (app v1.13.0). Manual content complete (passes 1–8). Study tools passes 9–13 done; **next: Pass 14 (fill-in forms), then Pass 15.**_
+_Last updated: 2026-12-12, after v1.15.0. Manual content complete (passes 1–8). Study tools passes 9–14 done + private calendar/mentors (v1.15.0); **next: Pass 16 "What changed" view + final check, and owner's answer on Kaplan Quiz Bee prep.**_
 
 ## 1. Project and audience
 - A GitHub Pages web app (PWA) of the official **MMWGH PPMH-RTP Manual 2026** (Psychiatry and Public Mental Health Residency Training Program, Mariveles Mental Wellness and General Hospital). Readers: residents, consultants and staff of the program, mostly on phones.
@@ -72,8 +72,9 @@ Private data file (`MMWGH Manual private data (locked).json`):
 | 11 | Answers + Quiz: §8–11 (88 / 82) | ✔ v1.11.0 |
 | 12 | Answers + Quiz: §13 + App. III, IV, IX (48 / 47) and App. II syllabi (75 / 63). Totals **346 answers, 324 questions** (96 level-1). Orientation basics = 20 random level-1; by-section rounds capped at 25 | ✔ v1.12.0 |
 | 13 | "My residency" `#/track` (data/tracker.js: years → groups → items {id,t,src}; everyYear items get `y<N>-` prefix; ticks in `track`, year in `trackYear`) + research tracker `#/track/research` (`research` [{id,title,kind,area,adviser,stage,due,notes}]); Home tile with % | ✔ v1.13.0 |
-| 14 | #1 Fill-in evaluation forms (App. III & V) → print/save PDF with hospital name + form number | **next** |
-| 15 | #7 "What changed" view (roster/manual updates diff) + final whole-app check | |
+| 14 | Fill-in forms `#/forms`, `#/forms/<a03-N|a05-N>`: generic engine over the transcribed form blocks (`____`→input, `[ ]`/`( )`→checkbox, rating columns O/A/P/E/N/NA, 4…1, 5…1 or descriptor columns → radios; weighted tables with Weight + "RATING (1-5)"/"Marks (B)" + "Rating*%"/"Actual Marks" compute W×R÷5 and total, ALL-CAPS / "1A:" / "Total" rows are group rows; option tables show an average). Drafts `forms` {key:{v,rows,t}}; print via body.printing-fill. "Fill in this form" buttons on a03/a05. Also: phone top bar one row (short title "MMWGH Manual", seal hidden ≤420px, px font sizes so Aa doesn't grow it), bottom bar = Home · Answers · Quiz · Saved · **My residency** (drawer via ☰, which carries the What's new badge) | ✔ v1.14.0 |
+| 15 | **Private** calendar + supervisors/mentors (owner request 2026-12-12): private file `data.calendar` {title, source, events:[{date, end?, kind gr|event|exam, title, who?}]} and `data.assign` {title, rows:[{res, year, sup1, sup2, mentor}]} (source files private/calendar.json, private/assign.json; build/unpack handle them). Views: My residency tabs Checklist · Research · Calendar (`#/track/calendar[/past]`) · Mentors (`#/track/mentors`); "I am" picker (`me`) highlights own GR + own supervisors; .ics download per event / all upcoming. Locked card when not imported. | ✔ v1.15.0 |
+| 16 | #7 "What changed" view (roster/manual updates diff) + final whole-app check | **next** |
 
 ## 4. Per-unit recipe (if any part is ever redone)
 1. **Extract the pages.**
@@ -161,6 +162,7 @@ Pass 8 final check results:
   - Appendix IV, Triunfante's agenda area "Psychiatric Epidemiology and Disease Profiling" is not one of the five listed priority areas.
   - Appendix IV, Abaya's project lists no adviser.
   - Appendix VI: the TRC and BGHMC agreements have blank start dates, so only the stamp dates are shown.
+  - From the 2027 GR/supervision photos (Dec 12): Cajumban's GR "May 26, 2027" is a Wednesday (all others Thursdays); GR sheet says "Jessica" Ocampo, list says "Jessika" (roster spelling used); "1st Quarter SMR" had no visible date and the "Dr. Teves May-… / Dr. Triunfante May-…" cells were cut off — not added, asked owner. Dr. Balilla appears as supervisor/mentor (2026 graduate).
   - Found while writing passes 10–12 (kept as printed): Addiction rotation 3 months (9.1/9.2) vs "two-month rotation" at TRC (9.5.1); Forensic 2nd year only (9.1) vs "2nd and 3rd Year" (9.2.7); Toxicology rotation mapped to YL3 (6.4.2) but course is YL2 and not in 6.5 rotation lists; Journal Club quarterly (8.3.4); mentoring "one session per quarter" (8.5.3) vs "Regularly" (Table 11.1); probation "after two rating periods" vs "past three ratings" (7.2.1); nothing stated for a cumulative grade below 70; table 6.3.2 cites "PLO 11" (only 10 PLOs); program name spelled PPMH-RTP / PPMHRTP / PPHMRTP / PTRP; Oral exam domain "4C" vs "4D" (App. III); Grand Rounds Attitude weight 20 vs items summing to 16; App. IX outpatient totals 14,209 vs 14,184 (2024) and 19,236 vs 19,240 (2025); 10.2.3 cites the AI policy as "Section 7.4" (it is 7.6).
   - Found while writing Pass 9 questions (kept as printed; Q&A uses each section's own wording): Lindain "Head, Out Patient Psychiatry" (§4) vs "Unit Head, Outpatient Department" (§5); §2 says 2025 faculty were 7 full-time + 1 part-time + 2 visiting psychiatrists vs 8 + 2 in the §4/§5 rosters; Lazareto de Mariveles "1850s" (§2 text) vs "established in 1882" (Figure 1 caption); Cruz is First Year Coordinator in §5 but not shown as such in §4.
 
