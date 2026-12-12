@@ -47,6 +47,7 @@
   <div class="topbar__inner">
     <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" data-i18n-attr="aria-label:menu.open" aria-controls="sidenav" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="badge menu-btn__badge" data-badge="news" hidden></span>
     </button>
     <button class="icon-btn collapse-btn" id="collapse-btn" type="button" aria-label="Hide the sidebar" aria-controls="sidenav">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 5v14" stroke="currentColor" stroke-width="2"/></svg>
@@ -61,7 +62,7 @@
     </div>
     <a class="brand" href="#/" aria-label="MMWGH Residency Manual, home">
       <img src="icons/icon-192.png" alt="" width="34" height="34">
-      <span class="brand__name">MMWGH Residency Manual <span class="brand__sub">PPMH-RTP Residency Manual 2026</span></span>
+      <span class="brand__name"><span class="brand__long">MMWGH Residency Manual</span><span class="brand__short">MMWGH<span class="brand__m"> Manual</span></span> <span class="brand__sub">PPMH-RTP Residency Manual 2026</span></span>
     </a>
     <div class="search" role="search">
       <label class="sr-only" for="q" data-i18n="search.label">Search the whole app</label>
@@ -117,13 +118,13 @@
   </div>
 </div>
 
-<!-- Mobile bottom tab bar (shown <=1099px): Home, Answers, Quiz, Saved, Menu (opens the drawer; What's new and About live there) -->
+<!-- Mobile bottom tab bar (shown <=1099px): Home, Answers, Quiz, Saved, My residency (the drawer opens from the top-bar menu button, which carries the What's new badge) -->
 <nav class="tabbar" aria-label="Quick navigation" data-i18n-attr="aria-label:nav.quick">
   <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span data-i18n="nav.home">Home</span></a>
   <a href="#/answers" data-tab="answers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.3 2.2c-.6.3-.9.8-.9 1.4M12 16.2v.3"/></svg><span data-i18n="nav.answers">Answers</span></a>
   <a href="#/quiz" data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><span data-i18n="nav.quiz">Quiz</span></a>
   <a href="#/saved" data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg><span data-i18n="nav.saved">Saved</span></a>
-  <button type="button" id="tab-menu" data-tab="menu" aria-controls="sidenav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="menu.title">Menu</span><span class="badge" data-badge="news" hidden></span></button>
+  <a href="#/track" data-tab="track"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M3.5 5l1.5 1.5L7.5 4M3.5 12l1.5 1.5L7.5 11M3.5 19l1.5 1.5L7.5 18"/></svg><span data-i18n="nav.track">My residency</span></a>
 </nav>
 
 <script src="data/app-meta.js"></script>
