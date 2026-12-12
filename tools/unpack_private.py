@@ -10,6 +10,7 @@ p = json.load(open(src)); e = p['enc']; d = base64.b64decode
 key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=d(e['salt']), iterations=e['iter']).derive(pw.encode())
 c = json.loads(AESGCM(key).decrypt(d(e['iv']), d(p['data']), None))
 os.makedirs(out, exist_ok=True)
-for k, v in c['images'].items(): open(os.path.join(out, k + '.jpg'), 'wb').write(d(v.split(',', 1)[1]))
+EXT = {'jpeg': '.jpg', 'png': '.png', 'webp': '.webp'}
+for k, v in c['images'].items(): open(os.path.join(out, k + EXT[v[11:v.index(';')]]), 'wb').write(d(v.split(',', 1)[1]))
 json.dump(c['people'], open(os.path.join(out, 'people.json'), 'w'))
 print(len(c['images']), 'images', len(c['people']), 'people ->', out)

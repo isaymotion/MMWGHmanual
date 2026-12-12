@@ -1,0 +1,230 @@
+{
+"fac-tan": {
+"cv": [
+"cv-tan-1",
+"cv-tan-2",
+"cv-tan-3",
+"cv-tan-4",
+"cv-tan-5",
+"cv-tan-6",
+"cv-tan-7",
+"cv-tan-8"
+],
+"pdf": [
+109,
+116
+],
+"printed": [
+108,
+115
+]
+},
+"fac-reyes": {
+"cv": [
+"cv-reyes-1",
+"cv-reyes-2"
+],
+"pdf": [
+117,
+118
+],
+"printed": [
+116,
+117
+]
+},
+"fac-cruzada": {
+"cv": [
+"cv-cruzada-1",
+"cv-cruzada-2"
+],
+"pdf": [
+119,
+120
+],
+"printed": [
+118,
+119
+]
+},
+"fac-kelemen": {
+"cv": [
+"cv-kelemen-1",
+"cv-kelemen-2"
+],
+"pdf": [
+121,
+122
+],
+"printed": [
+120,
+121
+]
+},
+"fac-lindain": {
+"cv": [
+"cv-lindain-1",
+"cv-lindain-2",
+"cv-lindain-3",
+"cv-lindain-4"
+],
+"pdf": [
+123,
+126
+],
+"printed": [
+122,
+125
+]
+},
+"fac-rivera": {
+"cv": [
+"cv-rivera-1",
+"cv-rivera-2",
+"cv-rivera-3",
+"cv-rivera-4",
+"cv-rivera-5"
+],
+"pdf": [
+127,
+131
+],
+"printed": [
+126,
+130
+]
+},
+"fac-sagabaen": {
+"cv": [
+"cv-sagabaen-1",
+"cv-sagabaen-2",
+"cv-sagabaen-3"
+],
+"pdf": [
+132,
+134
+],
+"printed": [
+131,
+133
+]
+},
+"fac-cruz": {
+"cv": [
+"cv-cruz-1",
+"cv-cruz-2",
+"cv-cruz-3"
+],
+"pdf": [
+135,
+137
+],
+"printed": [
+134,
+136
+]
+},
+"fac-concepcion": {
+"cv": [
+"cv-concepcion-1",
+"cv-concepcion-2",
+"cv-concepcion-3"
+],
+"pdf": [
+138,
+140
+],
+"printed": [
+137,
+139
+]
+},
+"fac-galicia": {
+"cv": [
+"cv-galicia-1",
+"cv-galicia-2",
+"cv-galicia-3",
+"cv-galicia-4"
+],
+"pdf": [
+141,
+144
+],
+"printed": [
+140,
+143
+]
+},
+"fac-yuchua": {
+"cv": [
+"cv-yuchua-1",
+"cv-yuchua-2"
+],
+"pdf": [
+145,
+146
+],
+"printed": [
+144,
+145
+]
+},
+"fac-tayaomejia": {
+"cv": [
+"cv-tayaomejia-1",
+"cv-tayaomejia-2",
+"cv-tayaomejia-3"
+],
+"pdf": [
+147,
+149
+],
+"printed": [
+146,
+148
+]
+},
+"fac-campos": {
+"cv": [
+"cv-campos-1",
+"cv-campos-2"
+],
+"pdf": [
+150,
+151
+],
+"printed": [
+149,
+150
+]
+},
+"fac-rabadon": {
+"cv": [
+"cv-rabadon-1",
+"cv-rabadon-2"
+],
+"pdf": [
+152,
+153
+],
+"printed": [
+151,
+152
+]
+},
+"fac-ulpindo": {
+"cv": [
+"cv-ulpindo-1",
+"cv-ulpindo-2",
+"cv-ulpindo-3"
+],
+"pdf": [
+154,
+156
+],
+"printed": [
+153,
+155
+]
+}
+}
