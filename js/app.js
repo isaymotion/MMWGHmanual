@@ -823,6 +823,10 @@
         var num = (h.querySelector('.sec-h__num') || {}).textContent || '', title = h.textContent.replace(num, '').trim();
         h.insertAdjacentHTML('beforeend', markBtn('#/s/' + id + '/' + num, (isAppendix(sec) ? secLabel(sec) + ' · ' : '') + num + ' ' + title, isAppendix(sec) ? 'Appendix' : 'Section ' + sec.num, 'mark-btn--sm sec-h__mark'));
       });
+      if (FORM_SECS.indexOf(id) >= 0) Array.prototype.forEach.call(main.querySelectorAll('.reading h2.sec-h'), function (h) {
+        var num = ((h.querySelector('.sec-h__num') || {}).textContent || '').trim();
+        if (num) h.insertAdjacentHTML('afterend', '<p class="fill-link-p no-print"><a class="btn fill-link" href="#/forms/' + id + '-' + esc(num) + '">' + icon('pen', 'btn__ico') + 'Fill in this form</a></p>');
+      });
       wireNote();
     }
     if (sub === 'note') { var ta = document.getElementById('sec-note'); if (ta) window.requestAnimationFrame(function () { window.scrollTo(0, ta.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3); ta.focus({ preventScroll: true }); }); return; }
@@ -1265,6 +1269,184 @@
       });
     }
   };
+
+  /* ----- Fill-in forms (Appendices III and V): built from the transcribed form blocks.
+     ____ → text box, [ ] / ( ) → tick box, rating columns (O/A/P/E/N/NA, 4/3/2/1/N/A, 5…1, descriptor columns) → one choice per row,
+     empty cells → inputs. Weighted 1–5 tables compute Weight × Rating ÷ 5 and a total; rating tables show an average.
+     Drafts: store 'forms' {key:{v:{fieldId:value}, rows:{tableId:n}, t}}. Printing uses the browser's print / Save as PDF. ===== */
+  var FORM_SECS = ['a03', 'a05'];
+  function formList() {
+    var out = [];
+    FORM_SECS.forEach(function (sid) {
+      var d = MAN[sid]; if (!d) return;
+      var cur = null;
+      d.blocks.forEach(function (b, i) {
+        if (b.h) { cur = { key: sid + '-' + b.h, sec: sid, num: b.h, title: b.t, blocks: [], start: i, pages: null }; out.push(cur); return; }
+        if (!cur) return;
+        if (b.pages) { cur.pages = b.pages; return; }
+        cur.blocks.push(b);
+      });
+    });
+    return out;
+  }
+  function formByKey(k) { return formList().filter(function (f) { return f.key === k; })[0]; }
+  function formNo(f) {
+    var m = null; f.blocks.forEach(function (b) { var s = b.p || b.note || ''; var x = /MMH-[A-Z]{2,4}-[\d-]+/.exec(s); if (x && !m) m = x[0]; });
+    return m;
+  }
+  function drafts() { var d = store.get('forms', {}); return d && typeof d === 'object' ? d : {}; }
+  var OPT_RE = /^(O|A|P|E|N|NA|N\/A|[1-5])$|^[1-5]\s*-\s*[A-Z]/;
+  function optCols(head) { var o = []; (head || []).forEach(function (h, i) { if (OPT_RE.test(String(h).trim())) o.push(i); }); return o; }
+  function optVal(h) { var s = String(h).trim(); var m = /^([0-5])/.exec(s); if (m) return +m[1]; return { O: 4, A: 3, P: 2, E: 1, N: 0 }[s]; }
+  function optLabel(h) { return String(h).trim().replace(/^([1-5])\s*-\s*/, '$1 · '); }
+  var NUM_HEAD = /score|rating|marks|total|subtotal|equivalent|raw|%/i;
+  function fillPara(text, fid) {
+    var n = 0, s = String(text);
+    if (/Click or tap here to enter text\.?/.test(s)) {
+      var lab = s.replace(/Click or tap here to enter text\.?/, '').trim();
+      return '<label class="fill-block"><span>' + rich(lab) + '</span><textarea data-f="' + fid + '-t" rows="3"></textarea></label>';
+    }
+    var html = esc(s).replace(/\[ \]|\( \)/g, function () { return '<input type="checkbox" class="fill-check" data-f="' + fid + '-c' + (n++) + '" aria-label="Tick">'; });
+    var parts = html.split(/_{2,}/);
+    if (parts.length === 1) return '<p>' + html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</p>';
+    var out = '';
+    parts.forEach(function (p, i) {
+      out += '<span class="fill-txt">' + p + '</span>';
+      if (i < parts.length - 1) {
+        var lab = (p.replace(/<[^>]+>/g, '').split(/\s{2,}/).pop() || '').replace(/[:\s]+$/, '').trim() || 'Answer';
+        var wide = /comment|recommend|remark|strength|improve/i.test(lab);
+        out += wide ? '<textarea class="fill-in fill-in--wide" data-f="' + fid + '-b' + i + '" rows="2" aria-label="' + lab + '"></textarea>' : '<input class="fill-in" data-f="' + fid + '-b' + i + '" aria-label="' + lab + '"' + (/date/i.test(lab) ? ' type="date"' : '') + '>';
+      }
+    });
+    return '<p class="fill-line">' + out + '</p>';
+  }
+  function fillTable(b, tid, extra) {
+    var tb = b.table, head = tb.head || [], oc = optCols(head);
+    var descriptorOpts = oc.length && tb.rows.some(function (r) { return oc.some(function (c) { return String(r[c] || '').length > 12; }); });
+    var wCol = -1, rCol = -1, xCol = -1;
+    head.forEach(function (h, i) { h = String(h); if (/weight|^percent/i.test(h) && wCol < 0) wCol = i; if (/rating \(1-5\)|marks \(b\)|1 - 5/i.test(h)) rCol = i; if (/rating\*%|actual marks/i.test(h)) xCol = i; });
+    var weighted = wCol >= 0 && rCol >= 0 && xCol >= 0;
+    var rows = tb.rows.slice(), isLog = !oc.length && rows.length && rows.every(function (r) { return r.every(function (c) { return !String(c).trim(); }); });
+    for (var k = 0; k < (extra || 0); k++) rows.push(head.map(function () { return ''; }));
+    var body = rows.map(function (r, ri) {
+      var first = String(r[0] || '');
+      if (oc.length && !descriptorOpts && /^[IVX]+\.\s/.test(first) && oc.every(function (c) { return !String(r[c] || '').trim(); })) return '<tr class="fill-sub"><th colspan="' + head.length + '" scope="rowgroup">' + rich(first) + '</th></tr>';
+      if (weighted) {
+        var lab = r.filter(function (c, ci) { return ci !== wCol && String(c).trim() && !/^[\d.]+$/.test(String(c).trim()); })[0] || '';
+        var letters = String(lab).replace(/[^A-Za-z]/g, '');
+        if (!lab || /^\d[A-Z]:/.test(lab) || /^total$/i.test(lab) || (letters.length > 3 && letters === letters.toUpperCase()))
+          return '<tr class="fill-sub">' + r.map(function (c, ci) { return ci === rCol || ci === xCol ? '<td></td>' : '<th scope="rowgroup">' + rich(String(c || '')) + '</th>'; }).join('') + '</tr>';
+      }
+      var cells = r.map(function (c, ci) {
+        var id = tid + '-' + ri + '-' + ci, txt = String(c || '');
+        if (oc.indexOf(ci) >= 0) {
+          var nm = tid + '-' + ri + '-opt';
+          return '<td class="fill-opt' + (descriptorOpts ? ' fill-opt--desc' : '') + '"><label><input type="radio" name="' + nm + '" value="' + esc(head[ci]) + '" data-f="' + nm + '"' + (optVal(head[ci]) != null ? ' data-v="' + optVal(head[ci]) + '"' : '') + '>' + (descriptorOpts ? '<span>' + (txt ? rich(txt) : esc(optLabel(head[ci]))) + '</span>' : '<span class="fill-opt__k">' + esc(head[ci]) + '</span>') + '</label></td>';
+        }
+        if (txt.trim() && !(txt === '0' && isLog)) return '<td>' + rich(txt) + '</td>';
+        if (weighted && ci === xCol) return '<td><output class="fill-calc" data-calc="' + tid + '-' + ri + '"></output></td>';
+        var num = NUM_HEAD.test(String(head[ci] || '')) && !/comment/i.test(String(head[ci] || ''));
+        var attrs = weighted && ci === rCol ? ' type="number" min="1" max="5" step="1" inputmode="numeric" data-rate="' + tid + '-' + ri + '" data-w="' + (parseFloat(String(r[wCol]).replace('%', '')) || 0) + '"' : (num ? ' inputmode="decimal" data-num="' + tid + '"' : '');
+        return '<td><input class="fill-cell' + (num ? ' fill-cell--num' : '') + '" data-f="' + id + '"' + attrs + ' aria-label="' + esc((head[ci] || '') + (first ? ': ' + first.replace(/\*\*/g, '').slice(0, 60) : '')) + '"></td>';
+      }).join('');
+      return '<tr data-row="' + tid + '-' + ri + '">' + cells + '</tr>';
+    }).join('');
+    var foot = '';
+    if (weighted) foot = '<p class="fill-total">Total (calculated): <output data-total="' + tid + '">—</output> <span class="muted">Weight × Rating ÷ 5. Please check before signing.</span></p>';
+    else if (oc.length && !descriptorOpts && oc.some(function (c) { return optVal(head[c]) != null; })) foot = '<p class="fill-total">Average (calculated): <output data-avg="' + tid + '">—</output> <span class="muted">' + (head.indexOf('O') >= 0 ? 'O = 4 … N = 0; NA not counted.' : 'N/A not counted.') + '</span></p>';
+    var stack = oc.length && !descriptorOpts;
+    return '<div class="table-wrap fill-table' + (stack ? ' fill-table--opts' : '') + (weighted ? ' fill-table--w' : '') + '"><table>' + (b.cap ? '<caption class="sr-only">' + esc(b.cap) + '</caption>' : '') + '<thead><tr>' + head.map(function (h, i) { return '<th scope="col"' + (oc.indexOf(i) >= 0 ? ' class="fill-opt-h"' : '') + '>' + rich(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>' + foot +
+      (isLog ? '<p class="no-print"><button type="button" class="btn" data-addrow="' + tid + '">Add a row</button></p>' : '');
+  }
+  TITLES.forms = 'Fill-in forms';
+  VIEWS.forms = function (key) {
+    var list = formList(), dr = drafts();
+    if (!key) {
+      return '<div class="wrap page forms"><header class="page__head"><h1>Fill-in forms</h1><p>Fill in the program’s evaluation and development forms on your phone, then print them or save them as a PDF. Drafts are kept on this device and included in backups.</p></header>' +
+        FORM_SECS.map(function (sid) {
+          var sec = secById(sid);
+          return '<h2>' + esc(secLabel(sec)) + '. ' + esc(sec.title) + '</h2><div class="toc">' + list.filter(function (f) { return f.sec === sid; }).map(function (f) {
+            var d = dr[f.key];
+            return '<a class="row toc-row" href="#/forms/' + f.key + '"><span class="row__num">' + esc(f.num) + '</span><span><h3>' + esc(f.title) + '</h3><p>' + (d && d.t ? 'Draft saved ' + esc(new Date(d.t).toLocaleDateString(locale(), { month: 'short', day: 'numeric' })) : 'Blank') + '</p></span></a>';
+          }).join('') + '</div>';
+        }).join('') + '</div>';
+    }
+    var f = formByKey(key); if (!f) return missingView();
+    TITLES.forms = f.title;
+    var sec = secById(f.sec), no = formNo(f), d = dr[key] || {}, rowsExtra = d.rows || {};
+    var H = window.HOSPITAL || {};
+    var body = f.blocks.map(function (b, i) {
+      var fid = key + '-' + i;
+      if (b.table) return fillTable(b, fid, rowsExtra[fid] || 0);
+      var hn = String((window.HOSPITAL || {}).name || '').toLowerCase(), pt = b.p ? b.p.trim() : '';
+      if (b.p && (/^(Psychiatry and Public Mental Health Residency Training Program|Form No\. MMH-[A-Z0-9-]+)$/.test(pt) || (hn && pt.toLowerCase().replace(/ & /, ' and ') === hn))) return '';
+      if (b.p) return fillPara(b.p, fid);
+      if (b.h3) return '<h3 class="sec-h3">' + rich(b.h3) + '</h3>';
+      if (b.ul) return '<ul>' + b.ul.map(function (x, k) { return '<li>' + (/^\[ \]/.test(x) ? '<label class="fill-checkline"><input type="checkbox" data-f="' + fid + '-l' + k + '"> ' + rich(x.replace(/^\[ \]\s*/, '')) + '</label>' : rich(x)) + '</li>'; }).join('') + '</ul>';
+      if (b.ol) return '<ol>' + b.ol.map(function (x, k) { return '<li>' + rich(x) + '<textarea class="fill-in fill-in--wide" data-f="' + fid + '-o' + k + '" rows="3" aria-label="' + esc(String(x).split(':')[0]) + '"></textarea></li>'; }).join('') + '</ol>';
+      if (b.note) return /^Printed|Buttons shown|too small to read/i.test(b.note) ? '' : '<p class="sec-note">' + rich(b.note) + '</p>';
+      if (b.callout) return '<div class="callout">' + rich(b.callout) + '</div>';
+      return '';
+    }).join('');
+    return '<div class="wrap page fill" data-form="' + esc(key) + '"><p class="crumb no-print"><a href="#/forms">Fill-in forms</a> / ' + esc(secLabel(sec)) + '</p>' +
+      '<div class="fill-bar no-print"><button type="button" class="btn btn--solid" id="fill-print">Print / Save as PDF</button><a class="btn" href="#/s/' + f.sec + '/' + f.num + '">Original form</a><button type="button" class="link-btn" id="fill-clear">Clear form</button><span class="muted fill-status" id="fill-status" role="status" aria-live="polite">' + (d.t ? 'Draft saved on this device' : 'Saved as you type, on this device only') + '</span></div>' +
+      '<article class="card fill-sheet"><header class="fill-head"><p class="fill-hosp">' + esc(H.name || '') + '</p><p class="fill-prog">Psychiatry and Public Mental Health Residency Training Program</p><h1>' + esc(f.title) + '</h1>' + (no ? '<p class="fill-no">Form No. ' + esc(no) + '</p>' : '') + '</header>' + body + '</article>' +
+      '<p class="muted no-print fill-foot">Transcribed from ' + esc(secLabel(sec)) + ' of the manual. If anything differs, the original form (the button above) is the official version.</p></div>';
+  };
+  function fillCalc(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-rate]'), function (inp) {
+      var out = root.querySelector('[data-calc="' + inp.getAttribute('data-rate') + '"]'), v = parseFloat(inp.value), w = parseFloat(inp.getAttribute('data-w'));
+      if (out) out.textContent = v >= 1 && v <= 5 && w ? (Math.round(w * v / 5 * 100) / 100).toString() : '';
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-total]'), function (o) {
+      var t = 0, any = false; Array.prototype.forEach.call(root.querySelectorAll('[data-calc^="' + o.getAttribute('data-total') + '-"]'), function (c) { if (c.textContent) { t += parseFloat(c.textContent); any = true; } });
+      o.textContent = any ? (Math.round(t * 100) / 100).toString() : '—';
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-avg]'), function (o) {
+      var tid = o.getAttribute('data-avg'), s = 0, n = 0;
+      Array.prototype.forEach.call(root.querySelectorAll('input[type="radio"][name^="' + tid + '-"]:checked'), function (r) { var v = r.getAttribute('data-v'); if (v != null) { s += +v; n++; } });
+      o.textContent = n ? (Math.round(s / n * 100) / 100) + ' (' + n + ' rated)' : '—';
+    });
+  }
+  AFTER.forms = function (key) {
+    var root = main.querySelector('.fill'); if (!root) return;
+    var all = drafts(), d = all[key] || { v: {}, rows: {} }, v = d.v || {};
+    Array.prototype.forEach.call(root.querySelectorAll('[data-f]'), function (el) {
+      var id = el.getAttribute('data-f');
+      if (el.type === 'radio') el.checked = v[id] === el.value;
+      else if (el.type === 'checkbox') el.checked = !!v[id];
+      else if (v[id] != null) el.value = v[id];
+    });
+    fillCalc(root);
+    var timer = null;
+    function save() {
+      var vals = {};
+      Array.prototype.forEach.call(root.querySelectorAll('[data-f]'), function (el) {
+        var id = el.getAttribute('data-f');
+        if (el.type === 'radio') { if (el.checked) vals[id] = el.value; }
+        else if (el.type === 'checkbox') { if (el.checked) vals[id] = 1; }
+        else if (el.value) vals[id] = el.value;
+      });
+      var a2 = drafts(); a2[key] = { v: vals, rows: (a2[key] && a2[key].rows) || {}, t: Date.now() }; store.set('forms', a2);
+      var st = document.getElementById('fill-status'); if (st) st.textContent = 'Draft saved on this device';
+    }
+    root.addEventListener('input', function () { fillCalc(root); clearTimeout(timer); timer = setTimeout(save, 400); });
+    root.addEventListener('change', function () { fillCalc(root); clearTimeout(timer); timer = setTimeout(save, 100); });
+    root.addEventListener('click', function (e) {
+      var ad = e.target.closest ? e.target.closest('[data-addrow]') : null;
+      if (ad) { save(); var a3 = drafts(), rec = a3[key] || { v: {}, rows: {} }; rec.rows = rec.rows || {}; rec.rows[ad.getAttribute('data-addrow')] = (rec.rows[ad.getAttribute('data-addrow')] || 0) + 1; rec.t = Date.now(); a3[key] = rec; store.set('forms', a3); route({ keepScroll: true }); }
+    });
+    document.getElementById('fill-print').addEventListener('click', function () { save(); document.body.classList.add('printing-fill'); var done = function () { document.body.classList.remove('printing-fill'); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); window.print(); setTimeout(done, 1500); });
+    document.getElementById('fill-clear').addEventListener('click', function () {
+      if (!window.confirm('Clear everything typed in this form on this device?')) return;
+      var a4 = drafts(); delete a4[key]; store.set('forms', a4); route({ keepScroll: true });
+    });
+  };
+  if (formList().length) {
+    ICONS.pen = '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>';
+    for (var nj = 0; nj < NAV.length; nj++) if (NAV[nj].href === '#/saved') { NAV.splice(nj + 1, 0, { label: 'Fill-in forms', href: '#/forms', icon: 'pen', group: 'Start', tile: false }); break; }
+    SEARCH_INDEX.push({ title: 'Fill-in forms', text: 'Fill in and print evaluation forms: RCEF, oral examination, Grand Rounds, case presentation, didactics, journal, psychotherapy, research, mentoring, supervision, 360-degree, LDNA, IDP. Save as PDF.', href: '#/forms', kind: 'App' });
+  }
 
   /* Load private data, then re-render the current screen so private photos appear. */
   privLoad(function () { if (privCounts().packs) route({ keepScroll: true }); });

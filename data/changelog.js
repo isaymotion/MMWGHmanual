@@ -4,6 +4,18 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.14.0',
+    date: '2026-12-12',
+    title: "Fill-in forms, a tidier top bar, and My residency in the bottom bar",
+    items: [
+      { type: 'feature', text: "Fill-in forms: all 17 forms from Appendices III and V can now be filled in on your phone. That includes the RCEF, oral exam, Grand Rounds, case presentation, didactics, journal, psychotherapy, research, mentoring and supervision logs, the 360-degree evaluation, LDNA and e-IDP. Your answers save as you type. Print or save as PDF with the hospital name on top.", href: '#/forms' },
+      { type: 'feature', text: "Weighted forms add themselves up: the oral exam and Grand Rounds show Weight × Rating ÷ 5 and a total, and the RCEF shows each domain's average. Check the figures before signing." },
+      { type: 'feature', text: "Every form in Appendices III and V now has a 'Fill in this form' button.", href: '#/s/a03' },
+      { type: 'update', text: "Bottom bar: My residency replaces Menu. Open the menu with the ☰ button at the top left, which now shows the What’s new badge." },
+      { type: 'fix', text: "The top bar on phones is now one row of buttons with the search box below, at every text size. The title shortens to “MMWGH Manual” on small screens." }
+    ]
+  },
+  {
     version: '1.13.0',
     date: '2026-12-12',
     title: "My residency: year-level checklist and research tracker",
