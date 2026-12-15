@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.17.0',
+    date: '2026-12-12',
+    title: "Colour themes",
+    items: [
+      { type: 'feature', text: "Colour themes: tap Aa to pick one of 12 colours for the app — App colour, Pocket LCD, 8-bit Red, Indigo, Pastel, Sepia, High contrast, OLED black, Ube, Mango, Jeepney and Manila Bay sunset. Each works with light and dark mode (Pocket LCD is light only, OLED black is dark only). Your choice is saved on this device and in backups. Also in About › Settings." }
+    ]
+  },
+  {
     version: '1.16.0',
     date: '2026-12-12',
     title: "What changed from the printed manual, and a final check",
