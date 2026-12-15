@@ -1,6 +1,6 @@
 # HANDOFF — MMWGH Residency Manual app (isaymotion/MMWGHmanual)
 
-_Last updated 2026-12-12 · app **v1.17.0** · related: KaplanStudy **v90.5.0**. All 16 passes are done, plus colour themes (v1.17.0); the app is complete. Further work is maintenance only (see §7)._
+_Last updated 2026-12-15 · app **v1.17.0** · related: KaplanStudy **v90.6.0**, DutySched **v1.3.0**. Passes 1–16 and colour themes are done; **next: Pass 17 — Residency Portfolio** (§7)._
 
 ## 1. Project and audience
 - A GitHub Pages PWA of the official **MMWGH PPMH-RTP Manual 2026**.
@@ -125,7 +125,7 @@ python3 tools/qa8.py  mmwghmanual "<locked.json>" "<pass>"   # 22 parts, CV/MOA 
 python3 tools/qa15.py mmwghmanual "<locked.json>" "<pass>"   # calendar 19 events (2 TBA), ics 17, mentors 15
 python3 tools/unpack_private.py "<locked.json>" "<pass>" /home/claude/private
 python3 tools/build_private.py "/home/claude/out/MMWGH Manual private data (locked).json" "<pass>" /home/claude/private
-python3 tools/release.py 1.16.0 "Title" items.json            # items: [{type,text,href?}]
+python3 tools/release.py 1.18.0 "Title" items.json            # items: [{type,text,href?}]
 cd mmwghmanual && git add -A && git commit -m "vX.Y.Z: …" && git -c push.negotiate=true push origin main
 ```
 Google Fonts are blocked in the sandbox, so the font console and proxy messages in tests are expected.
@@ -164,6 +164,7 @@ One place for everything a resident shows at an evaluation. A new **Portfolio** 
    - Export one appraisal as a printable page for the presentation.
 4. **Summary** (`/summary`): case counts by post and year, hours totals, appraised articles. Print-ready (A4), with name, year level and date range, to bring to evaluations.
 5. **Duty integration (auto-tag the post).** A case's post defaults to the resident's duty post on that date.
+   - Attach `isaymotion/DutySched` with add_repo (push) for this step; it uses the same shell (storage prefix `duty:v1:`, release via `tools/skins/release_minor.py`-style bump).
    - DutySched v1.3.0 stores only `roster`, `unavail` and `hol`; it has **no saved assignment schedule yet**. First add to DutySched:
      - a saved month schedule `{month:'2027-01', rows:[{date, res, post, overnight}]}`;
      - a **"Send my duties"** export file: `{app:'dutysched', kind:'duties', format:1, res, rows}`.
