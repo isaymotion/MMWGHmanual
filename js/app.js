@@ -1196,7 +1196,7 @@
     ICONS.track = '<path d="M9 5h11M9 12h11M9 19h11"/><path d="M3.5 5l1.5 1.5L7.5 4M3.5 12l1.5 1.5L7.5 11M3.5 19l1.5 1.5L7.5 18"/>';
     for (var ni = 0; ni < NAV.length; ni++) if (NAV[ni].href === '#/saved') { NAV.splice(ni + 1, 0, { label: 'My residency', href: '#/track', icon: 'track', group: 'Start', tile: false }, { label: 'Calendar', href: '#/track/calendar', icon: 'cal', group: 'Start', tile: false }); break; }
     SEARCH_INDEX.push({ title: 'Calendar: Grand Rounds schedule', text: 'Grand Rounds schedule, graduation, oral examination dates. Supervisors and mentors list. Private data file.', href: '#/track/calendar', kind: 'App' });
-    SEARCH_INDEX.push({ title: 'My residency', text: 'Checklist of rotations, courses, evaluations, exams, graduation requirements by year level. Research tracker: proposal, technical review, ethics, data gathering, case report.', href: '#/track', kind: 'App' });
+    SEARCH_INDEX.push({ title: 'My residency', text: 'Checklist of rotations, courses, evaluations, exams, graduation requirements by year level. Research tracker: proposal, technical review, ethics, data gathering, case report. Portfolio: case log, supervision, journal club, presentations, mentoring.', href: '#/track', kind: 'App' });
   }
   function ticks() { var x = store.get('track', {}); return x && typeof x === 'object' ? x : {}; }
   function trackYear() { var y = +store.get('trackYear', 0); return y >= 1 && y <= 3 ? y : 0; }
@@ -1216,13 +1216,14 @@
   }
   function researchList() { var r = store.get('research', []); return Array.isArray(r) ? r : []; }
   TITLES.track = 'My residency';
-  VIEWS.track = function (arg, arg2) {
+  VIEWS.track = function (arg, arg2, arg3) {
     if (!TRK) return missingView();
-    var tabs = '<div class="trk-tabs">' + [['', 'Checklist'], ['research', 'Research'], ['calendar', 'Calendar'], ['mentors', 'Mentors']].map(function (tb) {
-      var on = (arg || '') === tb[0] || (!tb[0] && !/^(research|calendar|mentors)$/.test(arg || ''));
+    var tabs = '<div class="trk-tabs">' + [['', 'Checklist'], ['portfolio', 'Portfolio'], ['research', 'Research'], ['calendar', 'Calendar'], ['mentors', 'Mentors']].map(function (tb) {
+      var on = (arg || '') === tb[0] || (!tb[0] && !/^(portfolio|research|calendar|mentors)$/.test(arg || ''));
       return '<a class="filter' + (on ? ' is-on' : '') + '" href="#/track' + (tb[0] ? '/' + tb[0] : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + tb[1] + '</a>';
     }).join('') + '</div>';
     var head = '<div class="wrap page track"><header class="page__head"><h1>My residency</h1><p>Your own checklist, built from the manual’s requirements. It stays on this device and is included in backups.</p></header>' + tabs;
+    if (arg === 'portfolio' && PF) return head + portfolioView(arg2, arg3) + '</div>';
     if (arg === 'research') return head + researchView(arg2) + '</div>';
     if (arg === 'calendar') return head + calendarView(arg2 === 'past') + '</div>';
     if (arg === 'mentors') return head + mentorsView() + '</div>';
@@ -1342,6 +1343,7 @@
     } catch (e) { toast('Couldn’t create the calendar file on this device.'); }
   }
   AFTER.track = function (arg) {
+    if (arg === 'portfolio' && PF) pfAfter();
     var mp = document.getElementById('trk-me');
     if (mp) mp.addEventListener('change', function () { store.set('me', mp.value); route({ keepScroll: true }); });
     Array.prototype.forEach.call(main.querySelectorAll('[data-ics]'), function (b) {
@@ -1387,6 +1389,363 @@
       });
     }
   };
+
+  /* ----- Residency Portfolio (My residency › Portfolio; data/portfolio.js) -----
+     Lists under store keys pf.cases, pf.sup, pf.jc, pf.talks, pf.mentor (arrays of entries with id + fields).
+     Case codes only, never names (looksLikeName check). Export = counts and completion only. */
+  var PF = window.PORTFOLIO || null;
+  if (PF && TRK) {
+    SEARCH_INDEX.push({ title: 'Residency Portfolio', text: 'Case log by post and diagnosis, supervision log (new and continuing case, monthly), journal club appraisal, NNT NNH calculator, presentations, Grand Rounds score, mentoring sessions, export summary for evaluation.', href: '#/track/portfolio', kind: 'App' });
+    SEARCH_INDEX.push({ title: 'Case log', text: 'Log de-identified cases by post, diagnosis, new or continuing, psychotherapy.', href: '#/track/portfolio/cases', kind: 'App' });
+    SEARCH_INDEX.push({ title: 'Supervision log', text: 'Clinical Supervision Notes format: date, time, supervisor, objectives, key learnings (knowledge, skills, attitude), action points. Copy notes.', href: '#/track/portfolio/supervision', kind: 'App' });
+    SEARCH_INDEX.push({ title: 'Journal club appraisal', text: 'Structured appraisal: study design, sample size, biases, statistical validity, local applicability. NNT and NNH calculator.', href: '#/track/portfolio/journal', kind: 'App' });
+  }
+  function looksLikeName(s) { return /^[A-Za-zÑñ.'-]{2,}( [A-Za-zÑñ.'-]{2,})+$/.test(String(s).trim()); }
+  function pfList(k) { var x = store.get('pf.' + k, []); return Array.isArray(x) ? x : []; }
+  function pfSave(k, list) { store.set('pf.' + k, list); }
+  function pfYear() { var y = +store.get('pf.year', 0); return y > 2000 ? y : new Date().getFullYear(); }
+  function inYear(e, y) { return String(e.date || '').slice(0, 4) === String(y); }
+  function qOf(iso) { return Math.floor((+String(iso).slice(5, 7) - 1) / 3); }
+  function byDateDesc(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.t || 0) - (a.t || 0); }
+  function postName(c) { var p = PF.posts.filter(function (x) { return x.code === c; })[0]; return p ? p.name : c || ''; }
+  function talkKind(k) { return PF.talks.filter(function (x) { return x.k === k; })[0] || { t: k, form: '', src: '' }; }
+  function myAssign() { var A = PRIV.assign; if (!A || !me()) return null; return A.rows.filter(function (r) { return r.res === me(); })[0] || null; }
+  function supervisorNames() {
+    var n = [], row = myAssign();
+    if (row) [row.sup1, row.sup2].forEach(function (x) { if (x && n.indexOf(x) < 0) n.push(x); });
+    pfList('sup').forEach(function (s) { if (s.who && n.indexOf(s.who) < 0) n.push(s.who); });
+    return n;
+  }
+  function mentorNames() {
+    var n = [], row = myAssign();
+    if (row && row.mentor) n.push(row.mentor);
+    pfList('mentor').forEach(function (s) { if (s.who && n.indexOf(s.who) < 0) n.push(s.who); });
+    return n;
+  }
+  /* Form schemas: [key, label, type, options/extra]. Types: code, date, time, text, num, sel, check, area, list(datalist). */
+  var PF_FORMS = {
+    cases: { title: 'case', list: 'cases', fields: function () { return [
+      ['code', 'Case code (no names or initials)', 'code', { req: true, ph: 'e.g. MW-B12' }],
+      ['date', 'Date first seen', 'date', { req: true }],
+      ['post', 'Post or rotation', 'sel', { opts: PF.posts.map(function (p) { return [p.code, p.name]; }) }],
+      ['dx', 'Primary diagnosis group', 'sel', { opts: PF.dx.map(function (d) { return [d, d]; }) }],
+      ['type', 'Case', 'seg', { opts: [['new', 'New case'], ['cont', 'Continuing case']] }],
+      ['year', 'Your year level when seen', 'seg', { opts: [['1', 'First year'], ['2', 'Second year'], ['3', 'Third year']] }],
+      ['pt', 'Psychotherapy case', 'check'],
+      ['supd', 'Presented to a consultant supervisor', 'check']
+    ]; } },
+    sup: { title: 'supervision session', list: 'sup', fields: function () { return [
+      ['date', 'Date', 'date', { req: true }],
+      ['start', 'Time started', 'time'],
+      ['end', 'Time ended', 'time'],
+      ['who', 'Supervisor', 'list', { opts: supervisorNames(), req: true }],
+      ['kind', 'Supervision for a', 'seg', { opts: PF.supKinds.map(function (k, i) { return [i ? 'cont' : 'new', k]; }) }],
+      ['fmt', 'Format', 'seg', { opts: PF.supFormats.map(function (k) { return [k.toLowerCase(), k]; }) }],
+      ['pres', 'I presented the case', 'check'],
+      ['code', 'Case code (optional, no names)', 'code', { ph: 'e.g. OPU-07' }],
+      ['obj', 'Objectives of the supervision session', 'area'],
+      ['know', 'Key learnings: Knowledge', 'area'],
+      ['skill', 'Key learnings: Skills', 'area'],
+      ['att', 'Key learnings: Attitude', 'area'],
+      ['act', 'Action points for improving patient care', 'area']
+    ]; } },
+    jc: { title: 'journal club appraisal', list: 'jc', fields: function () { return [
+      ['title', 'Article title', 'text', { req: true }],
+      ['cite', 'Journal, year', 'text', { ph: 'e.g. Lancet Psychiatry, 2026' }],
+      ['date', 'Date presented', 'date', { req: true }],
+      ['design', 'Type of study', 'sel', { opts: PF.designs.map(function (d) { return [d, d]; }) }],
+      ['n', 'Number of participants (n)', 'num']
+    ].concat(PF.appraisal.map(function (a) { return ['a_' + a.k, a.t, 'area', { hint: a.hint }]; })).concat([
+      ['nnt', '', 'nnt'],
+      ['verdict', 'Bottom line', 'seg', { opts: PF.verdicts.map(function (v) { return [v, v]; }) }]
+    ]); } },
+    talks: { title: 'presentation', list: 'talks', fields: function () { return [
+      ['kind', 'Kind', 'sel', { opts: PF.talks.map(function (k) { return [k.k, k.t]; }) }],
+      ['date', 'Date', 'date', { req: true }],
+      ['title', 'Topic or title (no patient names)', 'text', { req: true }],
+      ['who', 'Consultant or moderator', 'text'],
+      ['score', 'Score, if given (%)', 'num', { min: 0, max: 100 }]
+    ]; } },
+    mentor: { title: 'mentoring session', list: 'mentor', fields: function () { return [
+      ['date', 'Date of mentoring', 'date', { req: true }],
+      ['who', 'Mentor', 'list', { opts: mentorNames(), req: true }],
+      ['kind', 'Session', 'seg', { opts: PF.mentorKinds.map(function (k) { return [k, k]; }) }],
+      ['learn', 'Key learnings / reflections', 'area']
+    ]; } }
+  };
+  function pfField(f, r) {
+    var k = f[0], lab = f[1], ty = f[2], o = f[3] || {}, v = r[k] == null ? '' : r[k], id = 'pf-' + k, req = o.req ? ' required' : '';
+    if (ty === 'check') return '<label class="pf-check"><input type="checkbox" name="' + k + '"' + (v ? ' checked' : '') + '><span>' + esc(lab) + '</span></label>';
+    if (ty === 'seg') return '<fieldset class="pf-seg"><legend>' + esc(lab) + '</legend><div class="seg">' + o.opts.map(function (op, i) {
+      var on = v === '' ? i === 0 : String(v) === String(op[0]);
+      return '<label><input type="radio" name="' + k + '" value="' + esc(op[0]) + '"' + (on ? ' checked' : '') + '><span>' + esc(op[1]) + '</span></label>';
+    }).join('') + '</div></fieldset>';
+    if (ty === 'sel') return '<label>' + esc(lab) + '<select name="' + k + '">' + o.opts.map(function (op) { return '<option value="' + esc(op[0]) + '"' + (String(v) === String(op[0]) ? ' selected' : '') + '>' + esc(op[1]) + '</option>'; }).join('') + '</select></label>';
+    if (ty === 'area') return '<label>' + esc(lab) + (o.hint ? '<small class="pf-hint">' + esc(o.hint) + '</small>' : '') + '<textarea name="' + k + '" rows="3" maxlength="3000">' + esc(v) + '</textarea></label>';
+    if (ty === 'list') return '<label>' + esc(lab) + '<input name="' + k + '" list="' + id + '-dl" maxlength="120" value="' + esc(v) + '"' + req + '><datalist id="' + id + '-dl">' + (o.opts || []).map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist></label>';
+    if (ty === 'nnt') return nntBox(r);
+    var type = ty === 'num' ? 'number' : ty === 'code' ? 'text' : ty;
+    if (ty === 'date' && !v && o.req) v = todayISO();
+    return '<label>' + esc(lab) + '<input type="' + type + '" name="' + k + '"' + (ty === 'code' ? ' autocomplete="off" autocapitalize="characters" maxlength="24" data-code="1"' : ty === 'text' ? ' maxlength="300"' : '') +
+      (ty === 'num' ? ' inputmode="decimal" step="any"' + (o.min != null ? ' min="' + o.min + '"' : '') + (o.max != null ? ' max="' + o.max + '"' : '') : '') +
+      (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + ' value="' + esc(v) + '"' + req + '></label>';
+  }
+  /* NNT / NNH from control and experimental event rates (in %). */
+  function nntCalc(cer, eer, good) {
+    cer = parseFloat(cer); eer = parseFloat(eer);
+    if (isNaN(cer) || isNaN(eer) || cer < 0 || eer < 0 || cer > 100 || eer > 100) return null;
+    var c = cer / 100, e = eer / 100, benefit = good ? e - c : c - e;    // absolute benefit (positive = the treatment helps)
+    var out = { arr: benefit, rr: c ? e / c : null };
+    if (!good && c) out.rrr = (c - e) / c;
+    if (good && c) out.rbi = (e - c) / c;
+    if (benefit > 0) out.nnt = Math.ceil(1 / benefit - 1e-9); else if (benefit < 0) out.nnh = Math.ceil(1 / -benefit - 1e-9);
+    return out;
+  }
+  function nntText(r) {
+    var x = nntCalc(r.cer, r.eer, r.good === 'good');
+    if (!x) return 'Enter both event rates (0–100%).';
+    var pct = function (v) { return (Math.round(v * 1000) / 10) + '%'; };
+    var good = r.good === 'good', up = x.arr >= 0, s;
+    if (good) s = (up ? 'Absolute benefit increase ' : 'Absolute benefit decrease ') + pct(Math.abs(x.arr)) + '. ' + (x.rbi != null ? (up ? 'Relative benefit increase ' : 'Relative benefit decrease ') + pct(Math.abs(x.rbi)) + '. ' : '');
+    else s = (up ? 'Absolute risk reduction ' : 'Absolute risk increase ') + pct(Math.abs(x.arr)) + '. ' + (x.rrr != null ? (up ? 'Relative risk reduction ' : 'Relative risk increase ') + pct(Math.abs(x.rrr)) + '. ' : '');
+    if (x.nnt) s += 'NNT = ' + x.nnt + ': treat ' + x.nnt + ' patients for one more to benefit.';
+    else if (x.nnh) s += 'NNH = ' + x.nnh + ': treating ' + x.nnh + ' patients causes one more to be worse off.';
+    else s += 'No difference between groups.';
+    return s;
+  }
+  function nntBox(r) {
+    return '<fieldset class="pf-nnt"><legend>NNT / NNH calculator</legend><p class="muted">From the trial’s main outcome. Event rate = % of patients with the outcome in each group.</p>' +
+      '<div class="seg"><label><input type="radio" name="good" value="bad"' + (r.good !== 'good' ? ' checked' : '') + '><span>Bad outcome (relapse, side effect)</span></label><label><input type="radio" name="good" value="good"' + (r.good === 'good' ? ' checked' : '') + '><span>Good outcome (response, remission)</span></label></div>' +
+      '<div class="pf-nnt__in"><label>Control group (%)<input type="number" name="cer" inputmode="decimal" step="any" min="0" max="100" value="' + esc(r.cer == null ? '' : r.cer) + '"></label>' +
+      '<label>Treatment group (%)<input type="number" name="eer" inputmode="decimal" step="any" min="0" max="100" value="' + esc(r.eer == null ? '' : r.eer) + '"></label></div>' +
+      '<p class="pf-nnt__out" id="pf-nnt-out" aria-live="polite">' + esc(nntText(r)) + '</p></fieldset>';
+  }
+  function pfForm(kind, r) {
+    var F = PF_FORMS[kind], isNew = !r || !r.id; r = r || {};
+    if (kind === 'cases' && isNew) r = { year: String(trackYear() || 1) };
+    return '<form class="card trk-form pf-form" id="pf-form" data-kind="' + kind + '" data-id="' + esc(r.id || '') + '"><h2>' + (isNew ? 'Add a ' : 'Edit ') + esc(F.title) + '</h2>' +
+      (kind === 'cases' || kind === 'sup' ? '<p class="pf-warn">Use a code only, never a name or initials. Everything stays on this device.</p>' : '') +
+      F.fields().map(function (f) { return pfField(f, r); }).join('') +
+      '<p class="pf-err" id="pf-err" role="alert"></p>' +
+      '<p class="trk-form__btns"><button class="btn btn--solid" type="submit">Save</button> <a class="btn" href="' + pfBack(kind) + '">Cancel</a>' +
+      (kind === 'sup' && !isNew ? ' <button type="button" class="btn" id="pf-copy">Copy notes</button>' : '') +
+      (!isNew ? ' <button type="button" class="link-btn" id="pf-del">Delete</button>' : '') + '</p></form>';
+  }
+  function pfBack(kind) { return '#/track/portfolio/' + ({ cases: 'cases', sup: 'supervision', jc: 'journal', talks: 'talks', mentor: 'talks' })[kind]; }
+  function supNotes(s) {
+    return 'Clinical Supervision Notes\nDate: ' + fmtDate(s.date) + '\nTime started: ' + (s.start || '') + '\nTime ended: ' + (s.end || '') +
+      '\nSupervisor: ' + (s.who || '') + '\nSession: ' + (s.kind === 'cont' ? 'Continuing case' : 'New case') + ' supervision, ' + (s.fmt || 'individual') + (s.code ? ' (' + s.code + ')' : '') +
+      '\n\nObjectives of the supervision session:\n' + (s.obj || '') + '\n\nSummary of key learnings\nKnowledge: ' + (s.know || '') + '\nSkills: ' + (s.skill || '') + '\nAttitude: ' + (s.att || '') +
+      '\n\nAction points for improving patient care:\n' + (s.act || '') + '\n\nName and signature of supervisor: ____________________\n';
+  }
+  function copyText(txt) {
+    function done() { toast('Copied. Paste it into your supervision notes.'); }
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(done, fallback); return; } } catch (e) {}
+    fallback();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Couldn’t copy on this device.'); }
+      ta.remove();
+    }
+  }
+  /* Year statistics, shared by the summary and the export. */
+  function pfStats(y) {
+    var now = new Date(), cy = now.getFullYear(), lastM = y < cy ? 11 : y > cy ? -1 : now.getMonth(), lastQ = lastM < 0 ? -1 : Math.floor(lastM / 3);
+    var cases = pfList('cases').filter(function (e) { return inYear(e, y); }), sup = pfList('sup').filter(function (e) { return inYear(e, y); });
+    var jc = pfList('jc').filter(function (e) { return inYear(e, y); }), talks = pfList('talks').filter(function (e) { return inYear(e, y); }), men = pfList('mentor').filter(function (e) { return inYear(e, y); });
+    var months = [], i, byPost = {}, byDx = {}, byTalk = {};
+    for (i = 0; i < 12; i++) months.push({ n: 0, c: 0 });
+    sup.forEach(function (s) { var m = +s.date.slice(5, 7) - 1; if (s.kind === 'cont') months[m].c++; else months[m].n++; });
+    var mq = [0, 0, 0, 0], jq = [0, 0, 0, 0];
+    men.forEach(function (e) { mq[qOf(e.date)]++; });
+    jc.forEach(function (e) { jq[qOf(e.date)]++; });
+    cases.forEach(function (c) { byPost[c.post] = (byPost[c.post] || 0) + 1; byDx[c.dx] = (byDx[c.dx] || 0) + 1; });
+    talks.forEach(function (t) { byTalk[t.kind] = (byTalk[t.kind] || 0) + 1; });
+    /* Months before the first thing logged (e.g. before residency started) are not counted as missed. */
+    var first = null;
+    ['cases', 'sup', 'jc', 'talks', 'mentor'].forEach(function (k) { pfList(k).forEach(function (e) { if (e.date && (!first || e.date < first)) first = e.date; }); });
+    var fy = first ? +first.slice(0, 4) : null, firstM = !first || fy > y ? lastM + 1 : fy < y ? 0 : +first.slice(5, 7) - 1, firstQ = Math.floor(firstM / 3);
+    var met = 0, mN = 0, mC = 0;
+    months.forEach(function (m, k) { if (k <= lastM && k >= firstM) { if (m.n) mN++; if (m.c) mC++; if (m.n && m.c) met++; } });
+    var gr = talks.filter(function (t) { return t.kind === 'gr' && t.score !== '' && t.score != null && !isNaN(+t.score); }).map(function (t) { return +t.score; });
+    return {
+      y: y, lastM: lastM, lastQ: lastQ, firstM: firstM, firstQ: firstQ, elapsed: Math.max(0, lastM - firstM + 1), elapsedQ: Math.max(0, lastQ - firstQ + 1), cases: cases, sup: sup, jc: jc, talks: talks, men: men, months: months, mq: mq, jq: jq,
+      byPost: byPost, byDx: byDx, byTalk: byTalk, met: met, mN: mN, mC: mC,
+      newC: cases.filter(function (c) { return c.type !== 'cont'; }).length, pt: cases.filter(function (c) { return c.pt; }).length,
+      grBest: gr.length ? Math.max.apply(null, gr) : null
+    };
+  }
+  function pfYears() {
+    var ys = [new Date().getFullYear()];
+    ['cases', 'sup', 'jc', 'talks', 'mentor'].forEach(function (k) { pfList(k).forEach(function (e) { var y = +String(e.date || '').slice(0, 4); if (y > 2000 && ys.indexOf(y) < 0) ys.push(y); }); });
+    if (ys.indexOf(pfYear()) < 0) ys.push(pfYear());
+    return ys.sort();
+  }
+  var MON = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+  function monthName(k) { return new Date(2026, k, 1).toLocaleDateString(locale(), { month: 'long' }); }
+  function pfSummary() {
+    var S = pfStats(pfYear()), y = S.y;
+    var yearSel = '<label class="pf-yearsel">Year <select id="pf-year">' + pfYears().map(function (v) { return '<option' + (v === y ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select></label>';
+    var bars = function (obj, label) {
+      var keys = Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; }), max = keys.length ? obj[keys[0]] : 1;
+      return keys.length ? '<ul class="pf-bars">' + keys.map(function (k) { return '<li><span class="pf-bars__l">' + esc(label(k)) + '</span><span class="pf-bars__n">' + obj[k] + '</span><span class="pf-bars__b" aria-hidden="true"><span style="width:' + Math.round(100 * obj[k] / max) + '%"></span></span></li>'; }).join('') + '</ul>' : '';
+    };
+    var monthCells = S.months.map(function (m, k) {
+      var future = k > S.lastM || k < S.firstM, ok = m.n && m.c, cls = future ? 'is-future' : ok ? 'is-ok' : (m.n || m.c) ? 'is-part' : 'is-miss';
+      var lab = monthName(k) + ': ' + (k < S.firstM && k <= S.lastM ? 'before you started logging' : future ? 'not yet' : (m.n ? m.n + ' new-case' : 'no new-case') + ', ' + (m.c ? m.c + ' continuing-case' : 'no continuing-case') + ' supervision');
+      return '<li class="pf-mon ' + cls + '" title="' + esc(lab) + '"><span class="pf-mon__m">' + MON[k] + '</span><span class="pf-mon__d"><b class="' + (m.n ? 'on' : '') + '">N</b><b class="' + (m.c ? 'on' : '') + '">C</b></span><span class="sr-only">' + esc(lab) + '</span></li>';
+    }).join('');
+    var quarters = function (arr, what) {
+      return '<ul class="pf-q">' + arr.map(function (n, q) {
+        var future = q > S.lastQ || q < S.firstQ, cls = future ? 'is-future' : n ? 'is-ok' : 'is-miss';
+        return '<li class="' + cls + '"><strong>Q' + (q + 1) + '</strong><span>' + (n ? n + ' ' + what + (n > 1 ? 's' : '') : future ? '—' : 'none') + '</span></li>';
+      }).join('') + '</ul>';
+    };
+    var elapsed = S.elapsed, rule = function (r) { return '<p class="pf-rule">' + esc(r.text) + ' ' + srcLink(r.src) + '</p>'; };
+    return '<p class="pf-printhead" id="pf-printhead"></p><div class="pf-top no-print">' + yearSel + '<p class="muted">Counts for ' + y + ' from what you log here.</p></div>' +
+      '<div class="pf-stats">' +
+        '<a class="card pf-stat" href="#/track/portfolio/cases"><strong>' + S.cases.length + '</strong><span>cases</span><small>' + S.newC + ' new · ' + (S.cases.length - S.newC) + ' continuing · ' + S.pt + ' psychotherapy</small></a>' +
+        '<a class="card pf-stat" href="#/track/portfolio/supervision"><strong>' + S.sup.length + '</strong><span>supervision sessions</span><small>' + (elapsed > 0 ? S.met + ' of ' + elapsed + ' months fully met' : 'year not started') + '</small></a>' +
+        '<a class="card pf-stat" href="#/track/portfolio/journal"><strong>' + S.jc.length + '</strong><span>journal appraisals</span><small>' + S.jq.filter(Boolean).length + ' of ' + S.elapsedQ + ' quarter' + (S.elapsedQ === 1 ? '' : 's') + '</small></a>' +
+        '<a class="card pf-stat" href="#/track/portfolio/talks"><strong>' + S.talks.length + '</strong><span>presentations</span><small>' + S.men.length + ' mentoring session' + (S.men.length === 1 ? '' : 's') + '</small></a>' +
+      '</div>' +
+      '<section class="card pf-sec"><h2>Supervision, month by month</h2>' + rule(PF.rules.supervision) + '<ul class="pf-months">' + monthCells + '</ul><p class="pf-legend"><b class="on">N</b> new case · <b class="on">C</b> continuing case · green = both done</p><p><a class="btn" href="#/track/portfolio/supervision/new">Log a supervision</a> <a class="btn" href="#/forms/a03-12">Supervision Monitoring Form</a></p></section>' +
+      '<section class="card pf-sec"><h2>Mentoring</h2>' + rule(PF.rules.mentoring) + quarters(S.mq, 'session') + '<p><a class="btn" href="#/track/portfolio/talks/new-mentor">Log mentoring</a> <a class="btn" href="#/forms/a03-11">Mentoring Monitoring Form</a></p></section>' +
+      '<section class="card pf-sec"><h2>Journal club</h2>' + rule(PF.rules.journal) + quarters(S.jq, 'appraisal') + '<p><a class="btn" href="#/track/portfolio/journal/new">Appraise an article</a> <a class="btn" href="#/forms/a03-8">Journal Presentation Evaluation Form</a></p></section>' +
+      '<section class="card pf-sec"><h2>Cases by post</h2>' + (S.cases.length ? bars(S.byPost, postName) : '<p class="muted">No cases logged for ' + y + ' yet.</p>') + '<p><a class="btn" href="#/track/portfolio/cases/new">Log a case</a></p></section>' +
+      (S.cases.length ? '<section class="card pf-sec"><h2>Cases by diagnosis group</h2>' + bars(S.byDx, function (k) { return k; }) + '</section>' : '') +
+      '<section class="card pf-sec"><h2>Presentations</h2>' + rule(PF.rules.grandRounds) + (S.talks.length ? bars(S.byTalk, function (k) { return talkKind(k).t; }) : '<p class="muted">None logged for ' + y + ' yet.</p>') +
+        (S.grBest != null ? '<p class="pf-gr ' + (S.grBest >= 75 ? 'is-ok' : 'is-miss') + '">Best Grand Rounds score: <strong>' + S.grBest + '%</strong> ' + (S.grBest >= 75 ? '(passed)' : '(below 75%)') + '</p>' : '') + '</section>' +
+      '<section class="card pf-sec pf-export no-print"><h2>Summary for your evaluation</h2><p>Counts and completion only: no case codes, no names and none of your notes. Add a code your Training Office will recognise, such as your batch number, in place of your name.</p>' +
+        '<label class="pf-codein">Your code<input id="pf-mycode" maxlength="24" autocomplete="off" value="' + esc(store.get('pf.code', '')) + '" placeholder="e.g. R1-2027-04"></label><p class="pf-err" id="pf-code-err" role="alert"></p>' +
+        '<p><button type="button" class="btn btn--solid" id="pf-csv">Download summary (CSV)</button> <button type="button" class="btn" id="pf-print">Print summary</button></p>' +
+        '<p class="muted">Your full entries are kept in the app’s backup (About › Backup), not in this summary.</p></section>';
+  }
+  function pfRows(kind) {
+    var list = pfList(kind === 'talks' ? 'talks' : PF_FORMS[kind].list).slice().sort(byDateDesc);
+    var row = function (href, title, meta) { return '<li><a class="pf-row" href="' + href + '"><strong>' + title + '</strong><span>' + meta + '</span></a></li>'; };
+    if (kind === 'cases') return list.map(function (c) { return row('#/track/portfolio/cases/' + esc(c.id), esc(c.code) + ' · ' + esc(postName(c.post)), esc(fmtDate(c.date)) + ' · ' + esc(c.dx) + ' · ' + (c.type === 'cont' ? 'continuing' : 'new') + (c.pt ? ' · psychotherapy' : '')); });
+    if (kind === 'sup') return list.map(function (s) { return row('#/track/portfolio/supervision/' + esc(s.id), (s.kind === 'cont' ? 'Continuing case' : 'New case') + (s.fmt === 'group' ? ' · group' : ''), esc(fmtDate(s.date)) + ' · ' + esc(s.who || '') + (s.code ? ' · ' + esc(s.code) : '')); });
+    if (kind === 'jc') return list.map(function (j) { return row('#/track/portfolio/journal/' + esc(j.id), esc(j.title), esc(fmtDate(j.date)) + (j.design ? ' · ' + esc(j.design) : '') + (j.verdict ? ' · ' + esc(j.verdict) : '')); });
+    return list.map(function (t) { return row('#/track/portfolio/talks/' + esc(t.id), esc(t.title), esc(fmtDate(t.date)) + ' · ' + esc(talkKind(t.kind).t) + (t.score !== '' && t.score != null ? ' · ' + esc(t.score) + '%' : '')); });
+  }
+  function pfListView(kind, empty, addHref, addLabel, intro) {
+    var rows = pfRows(kind);
+    return (intro ? '<p class="muted">' + intro + '</p>' : '') + '<p><a class="btn btn--solid" href="' + addHref + '">' + addLabel + '</a></p>' +
+      (rows.length ? '<ul class="pf-list">' + rows.join('') + '</ul>' : '<div class="empty"><h2>' + esc(empty) + '</h2></div>');
+  }
+  function portfolioView(sub, id) {
+    var tabs = [['', 'Summary'], ['cases', 'Cases'], ['supervision', 'Supervision'], ['journal', 'Journal club'], ['talks', 'Talks & mentoring']];
+    var nav = '<nav class="pf-tabs" aria-label="Portfolio">' + tabs.map(function (tb) {
+      var on = (sub || '') === tb[0];
+      return '<a class="pf-tab' + (on ? ' is-on' : '') + '" href="#/track/portfolio' + (tb[0] ? '/' + tb[0] : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + tb[1] + '</a>';
+    }).join('') + '</nav>';
+    var find = function (k) { return pfList(k).filter(function (e) { return e.id === id; })[0]; };
+    var body;
+    if (sub === 'cases') body = id === 'new' ? pfForm('cases') : find('cases') ? pfForm('cases', find('cases')) :
+      pfListView('cases', 'No cases yet', '#/track/portfolio/cases/new', 'Log a case', 'De-identified case log by post and diagnosis. Case codes only; never names or initials (<a href="#/s/s08/8.3">8.3</a>).');
+    else if (sub === 'supervision') body = id === 'new' ? pfForm('sup') : find('sup') ? pfForm('sup', find('sup')) :
+      pfListView('sup', 'No supervision sessions yet', '#/track/portfolio/supervision/new', 'Log a supervision', 'In the Clinical Supervision Notes format of <a href="#/s/s08/8.6">8.6</a>. Open a session to copy its notes.');
+    else if (sub === 'journal') body = id === 'new' ? pfForm('jc') : find('jc') ? pfForm('jc', find('jc')) :
+      pfListView('jc', 'No appraisals yet', '#/track/portfolio/journal/new', 'Appraise an article', 'Structured appraisal as <a href="#/s/s08/8.3">8.3.4</a> asks: design, sample size, biases, statistical validity and applicability to our patients, with an NNT/NNH calculator.');
+    else if (sub === 'talks') {
+      if (id === 'new' || id === 'new-talk') body = pfForm('talks');
+      else if (id === 'new-mentor') body = pfForm('mentor');
+      else if (find('talks')) body = pfForm('talks', find('talks'));
+      else if (find('mentor')) body = pfForm('mentor', find('mentor'));
+      else {
+        var ms = pfList('mentor').slice().sort(byDateDesc);
+        body = pfListView('talks', 'No presentations yet', '#/track/portfolio/talks/new-talk', 'Log a presentation', 'Grand Rounds, case conferences, case presentations and other talks (<a href="#/s/s08/8.3">8.3</a>).') +
+          '<h2 class="pf-h2">Mentoring sessions</h2><p class="muted">At least one formal session a quarter (<a href="#/s/s08/8.5">8.5</a>).' + (myAssign() ? ' Your mentor: ' + esc(myAssign().mentor) + '.' : '') + '</p><p><a class="btn btn--solid" href="#/track/portfolio/talks/new-mentor">Log mentoring</a></p>' +
+          (ms.length ? '<ul class="pf-list">' + ms.map(function (m) { return '<li><a class="pf-row" href="#/track/portfolio/talks/' + esc(m.id) + '"><strong>' + esc(m.who || 'Mentoring') + '</strong><span>' + esc(fmtDate(m.date)) + ' · ' + esc(m.kind || '') + '</span></a></li>'; }).join('') + '</ul>' : '<div class="empty"><h2>No mentoring sessions yet</h2></div>');
+      }
+    } else body = pfSummary();
+    return '<div class="pf">' + nav + body + '</div>';
+  }
+  function pfCsv() {
+    var S = pfStats(pfYear()), code = String(store.get('pf.code', '') || '').trim(), rows = [];
+    var add = function (k, v) { rows.push([k, v]); };
+    add('Program', 'MMWGH ' + (window.HOSPITAL ? HOSPITAL.program : ''));
+    add('Resident code', code); add('Year', S.y); add('Generated', todayISO()); add('App version', APP_META.version);
+    add('Cases: total', S.cases.length); add('Cases: new', S.newC); add('Cases: continuing', S.cases.length - S.newC); add('Cases: psychotherapy', S.pt);
+    add('Cases: presented to a supervisor', S.cases.filter(function (c) { return c.supd; }).length);
+    PF.posts.forEach(function (p) { if (S.byPost[p.code]) add('Cases at ' + p.name, S.byPost[p.code]); });
+    PF.dx.forEach(function (d) { if (S.byDx[d]) add('Cases: ' + d, S.byDx[d]); });
+    add('Supervision: sessions', S.sup.length);
+    add('Supervision: months counted (from first entry)', S.elapsed);
+    add('Supervision: months with a new-case session', S.mN); add('Supervision: months with a continuing-case session', S.mC); add('Supervision: months meeting 8.6 (both)', S.met);
+    S.months.forEach(function (m, k) { if (k <= S.lastM && k >= S.firstM) add('Supervision ' + monthName(k), 'new ' + m.n + ' / continuing ' + m.c); });
+    add('Mentoring: sessions', S.men.length); add('Mentoring: quarters with a session', S.mq.filter(Boolean).length + ' of ' + S.elapsedQ);
+    add('Journal club: appraisals', S.jc.length); add('Journal club: quarters with an appraisal', S.jq.filter(Boolean).length + ' of ' + S.elapsedQ);
+    PF.talks.forEach(function (t) { if (S.byTalk[t.k]) add('Presentations: ' + t.t, S.byTalk[t.k]); });
+    if (S.grBest != null) add('Grand Rounds: best score (%)', S.grBest);
+    var q = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    return '﻿Item,Value\r\n' + rows.map(function (r) { return q(r[0]) + ',' + q(r[1]); }).join('\r\n') + '\r\n';
+  }
+  function pfDownload(name, text, type) {
+    try {
+      var blob = new Blob([text], { type: type }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      toast('Summary downloaded.');
+    } catch (e) { toast('Couldn’t create the file on this device.'); }
+  }
+  function pfCodeOk() {
+    var el = document.getElementById('pf-mycode'), err = document.getElementById('pf-code-err'), v = el ? el.value.trim() : '';
+    if (v && looksLikeName(v)) { if (err) err.textContent = 'That looks like a name. Use a code such as R1-2027-04 instead.'; if (el) el.focus(); return false; }
+    if (err) err.textContent = ''; store.set('pf.code', v); return true;
+  }
+  function pfAfter() {
+    var ys = document.getElementById('pf-year');
+    if (ys) ys.addEventListener('change', function () { store.set('pf.year', +ys.value); route({ keepScroll: true }); });
+    var csv = document.getElementById('pf-csv');
+    if (csv) csv.addEventListener('click', function () { if (pfCodeOk()) pfDownload('MMWGH-portfolio-summary-' + pfYear() + '.csv', pfCsv(), 'text/csv'); });
+    var pr = document.getElementById('pf-print');
+    if (pr) pr.addEventListener('click', function () {
+      if (!pfCodeOk()) return;
+      var c = store.get('pf.code', ''), h = document.getElementById('pf-printhead');
+      if (h) h.textContent = 'Residency Portfolio summary · ' + pfYear() + (c ? ' · ' + c : '') + ' · printed ' + fmtDate(todayISO());
+      document.body.classList.add('printing-pf'); window.print();
+      setTimeout(function () { document.body.classList.remove('printing-pf'); }, 600);
+    });
+    var f = document.getElementById('pf-form');
+    if (!f) return;
+    var kind = f.getAttribute('data-kind'), F = PF_FORMS[kind], err = document.getElementById('pf-err');
+    var out = document.getElementById('pf-nnt-out');
+    if (out) f.addEventListener('input', function () { out.textContent = nntText(pfRead(f, F)); });
+    if (out) f.addEventListener('change', function () { out.textContent = nntText(pfRead(f, F)); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = pfRead(f, F), bad = null;
+      F.fields().forEach(function (fd) { if (fd[2] === 'code' && r[fd[0]] && looksLikeName(r[fd[0]]) && !bad) bad = fd[0]; });
+      if (bad) { err.textContent = 'That looks like a name. Use a code such as MW-B12 instead.'; f.elements[bad].focus(); return; }
+      if (kind === 'cases' && !/\d/.test(r.code) && r.code.length <= 4 && /^[A-Za-zÑñ.]+$/.test(r.code)) { err.textContent = 'That looks like initials. Use a code with a number, such as MW-B12.'; f.elements.code.focus(); return; }
+      var list = pfList(F.list), id = f.getAttribute('data-id') || (kind.charAt(0) + Date.now().toString(36));
+      r.id = id; r.t = Date.now();
+      var i = -1; list.forEach(function (x, k) { if (x.id === id) i = k; });
+      if (i >= 0) list[i] = r; else list.push(r);
+      pfSave(F.list, list); toast('Saved.'); location.hash = pfBack(kind);
+    });
+    var del = document.getElementById('pf-del');
+    if (del) del.addEventListener('click', function () {
+      if (!window.confirm('Delete this ' + F.title + '?')) return;
+      var id = f.getAttribute('data-id'); pfSave(F.list, pfList(F.list).filter(function (x) { return x.id !== id; })); location.hash = pfBack(kind);
+    });
+    var cp = document.getElementById('pf-copy');
+    if (cp) cp.addEventListener('click', function () { copyText(supNotes(pfRead(f, F))); });
+  }
+  function pfRead(f, F) {
+    var r = {};
+    F.fields().forEach(function (fd) {
+      var k = fd[0], ty = fd[2];
+      if (ty === 'nnt') { ['cer', 'eer'].forEach(function (x) { r[x] = f.elements[x].value.trim(); }); var g = f.querySelector('input[name="good"]:checked'); r.good = g ? g.value : 'bad'; return; }
+      if (ty === 'check') { r[k] = !!f.elements[k].checked; return; }
+      if (ty === 'seg') { var c = f.querySelector('input[name="' + k + '"]:checked'); r[k] = c ? c.value : ''; return; }
+      var v = f.elements[k].value.trim(); r[k] = ty === 'code' ? v.toUpperCase() : v;
+    });
+    return r;
+  }
 
   /* ----- Fill-in forms (Appendices III and V): built from the transcribed form blocks.
      ____ → text box, [ ] / ( ) → tick box, rating columns (O/A/P/E/N/NA, 4/3/2/1/N/A, 5…1, descriptor columns) → one choice per row,
