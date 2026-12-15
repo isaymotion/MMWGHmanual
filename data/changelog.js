@@ -4,6 +4,16 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.18.0',
+    date: '2026-12-16',
+    title: "Residency Portfolio",
+    items: [
+      { type: 'feature', text: "Residency Portfolio: a new Portfolio tab in My residency. Log de-identified cases by post and diagnosis (codes only, never names), supervision sessions in the Clinical Supervision Notes format of 8.6 (with Copy notes), journal club appraisals as 8.3.4 asks, with an NNT/NNH calculator, and presentations and mentoring sessions.", href: '#/track/portfolio' },
+      { type: 'feature', text: "The Portfolio summary checks the manual's rules for you: a new-case and a continuing-case supervision every month, mentoring and journal club every quarter, and a Grand Rounds score of at least 75%.", href: '#/track/portfolio' },
+      { type: 'feature', text: "Summary for your evaluation: download a CSV or print a one-page summary with counts and completion only (no case codes, names or notes), under a code you choose. Your full entries stay on this device and in your backups." }
+    ]
+  },
+  {
     version: '1.17.0',
     date: '2026-12-12',
     title: "Colour themes",

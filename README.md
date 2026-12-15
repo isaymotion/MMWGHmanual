@@ -29,6 +29,8 @@ Photos of people, ages, schooling, faculty CVs (Appendix I) and the signed agree
 14. Fill-in evaluation forms (Appendices III & V), compact phone top bar ✔ (v1.14.0)
 15. Private calendar + supervisors and mentors, Kaplan Quiz Bee link ✔ (v1.15.0–1.15.2)
 16. "What changed from the printed manual" page (`#/changes`) + final whole-app check ✔ (v1.16.0)
+17. Colour themes in the Aa panel ✔ (v1.17.0)
+18. Residency Portfolio in My residency (`#/track/portfolio`): case log, supervision log, journal club appraisal with NNT/NNH, presentations and mentoring, counts-only summary export ✔ (v1.18.0)
 
 **Status (December 2026):** complete. Every section and appendix, the study tools and the private-data features are in. Later updates will keep the roster, calendar and quiz content current.
 
