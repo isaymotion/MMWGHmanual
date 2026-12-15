@@ -1,6 +1,6 @@
 # HANDOFF — MMWGH Residency Manual app (isaymotion/MMWGHmanual)
 
-_Last updated 2026-12-12 · app **v1.16.0** · related: KaplanStudy **v90.5.0**. All 16 passes are done; the app is complete. Further work is maintenance only (see §7)._
+_Last updated 2026-12-12 · app **v1.17.0** · related: KaplanStudy **v90.5.0**. All 16 passes are done, plus colour themes (v1.17.0); the app is complete. Further work is maintenance only (see §7)._
 
 ## 1. Project and audience
 - A GitHub Pages PWA of the official **MMWGH PPMH-RTP Manual 2026**.
@@ -140,6 +140,7 @@ Google Fonts are blocked in the sandbox, so the font console and proxy messages 
 | 14 | 17 fill-in forms, compact phone top bar, My residency tab | 1.14.0 |
 | 15 | Private calendar (2027 Grand Rounds, graduation 4/22, oral exam 9/20–24) + supervisors/mentors; TBA events; Kaplan Quiz Bee item and link | 1.15.0–1.15.2 |
 | 16 | "What changed" page `#/changes` (linked from What's new, About, menu, search); form pages + favicons added to `sw.js` CORE; Quiz "Review missed" empty state; README status; all 42 routes checked light/dark | 1.16.0 |
+| — | Colour themes: shared `js/skins.js` (12 skins) in the Aa panel and About › Settings; stored as `mrm:v1:skin`; same file rolled out to all shared-shell apps on 2026-12-15 | 1.17.0 |
 
 **KaplanStudy** (repo isaymotion/KaplanStudy; attach it with add_repo)
 - v90.5.0 added `js/bee.js`: `KS.beeModule(api)`, route `#/bee`.
@@ -148,16 +149,63 @@ Google Fonts are blocked in the sandbox, so the font console and proxy messages 
 - QA script: `tools/qa_bee_kaplanstudy.py` (edit the root path first).
 
 ## 7. Next steps
+### Pass 17 (next update) — Residency Portfolio → v1.18.0
+One place for everything a resident shows at an evaluation. A new **Portfolio** tab in My residency (`#/track/portfolio[/cases|hours|articles|summary]`), beside Checklist, Research, Calendar and Mentors. It combines three tools:
+1. **Case log.** Fields: `{id, date, post, year, setting:'ward|ER|OPU|consult', ageGroup, sex, dxCategory, role:'primary|assist|observed', supervisor, tags[], note}`.
+   - Posts come from DutySched's list (copy `posts` from `isaymotion/DutySched` `data/hospital.js` into this app's `data/hospital.js`): MW, FW, GND, ACIU1, ACIU2, ER, OPU, plus "Other".
+   - **De-identified only.** No names, initials, hospital numbers, birth dates or addresses. Show a warning on save when the note looks like it holds an identifier; see the case-deidentification-check skill for the patterns.
+2. **Competency tracker.**
+   - Supervision and psychotherapy hours: `{id, date, kind:'supervision|psychotherapy', modality, minutes, supervisor, caseId?}`.
+   - Show totals per quarter and per year level, plus case counts by post × year and by diagnosis category.
+   - Map entries to the manual's competency framework (§7 Resident's Competency Evaluation Form; §8 competencies; App. III forms). Use targets **only where the manual prints them**; never invent minimum numbers. List any missing targets as owner questions.
+3. **Journal club appraiser** (§8.3.4: quarterly; appraisal of design, sample size, biases, statistical validity, clinical applicability).
+   - Fields: `{id, citation, doi?, design, answers{}, verdict, takeHome, presentedOn?}`.
+   - The question sets per study design (RCT, cohort, case-control, cross-sectional, systematic review/meta-analysis, diagnostic accuracy) are written in our own words. Don't copy CASP or other copyrighted checklists.
+   - Export one appraisal as a printable page for the presentation.
+4. **Summary** (`/summary`): case counts by post and year, hours totals, appraised articles. Print-ready (A4), with name, year level and date range, to bring to evaluations.
+5. **Duty integration (auto-tag the post).** A case's post defaults to the resident's duty post on that date.
+   - DutySched v1.3.0 stores only `roster`, `unavail` and `hol`; it has **no saved assignment schedule yet**. First add to DutySched:
+     - a saved month schedule `{month:'2027-01', rows:[{date, res, post, overnight}]}`;
+     - a **"Send my duties"** export file: `{app:'dutysched', kind:'duties', format:1, res, rows}`.
+   - The Portfolio then imports that file. Installed iPhone apps don't share storage even on the same github.io origin, so a file import is the reliable path. Reading `duty:v1:*` from localStorage is only a bonus when both apps run in the same browser.
+   - If there is no duty for that date, the resident picks the post by hand; record the source as `postSource:'duty|manual'`.
+6. **Storage, backup and privacy.**
+   - Keys: `mrm:v1:pf-cases`, `pf-hours`, `pf-articles`, `pf-me` (name/year for the summary). All under the prefix, so the backup covers them.
+   - Nothing goes in the public repo, the changelog or the private file.
+7. **Build order:**
+   1. Data and storage.
+   2. Case log and its de-identification warning.
+   3. Hours.
+   4. Appraiser.
+   5. Summary and print.
+   6. DutySched export (bump DutySched to 1.4.0), then the Portfolio import.
+   7. Add to search, What's new, README and `qa17.py` (add, edit, delete, totals, import, print), then run all QA and release.
+8. **Ask the owner first:**
+   - Does the program require minimum case counts or hours per year/post?
+   - Which psychotherapy modalities count?
+   - Must supervisors sign entries? (Print with a signature line.)
+   - Which diagnosis categories to use (DSM-5-TR chapters?).
+   - Who assigns the duty posts in DutySched? (Chief resident Doc Andrei.)
+
+### Other pending
 1. **When the owner supplies them:**
-   - The official Quiz Bee chapter → week split: set it as the default in KaplanStudy `bee.js` `weeks()`.
-   - The 1st Quarter SMR date and the May days for two residents' Grand Rounds: add them to `private/calendar.json`, rebuild, send.
+   - The Quiz Bee chapter → week split: KaplanStudy `bee.js` `weeks()`.
+   - The 1st Quarter SMR date and the May Grand Rounds days: `private/calendar.json`, then rebuild and send.
 2. **Open owner decisions:**
-   - Make the MOA and attestation pages public? They are private for now.
-   - Keep the graduate roster in §11 public?
-   - The handoff's "PLO 11" item: no "PLO 11" text was found in the app data (Appendix II uses ILO11/ILO12), so it is left off `#/changes`. Ask the owner where it is printed.
-3. **Maintenance recipe:** any new correction or update → add a line to `data/changes.js` (public facts only, no resident names) and a changelog item, then release.
+   - Make the MOA/attestation pages public?
+   - Keep the §11 graduate roster public?
+   - Where is "PLO 11" printed? It wasn't found in the app data, so it is left off `#/changes`.
+3. **Colour themes, follow-ups:**
+   - Some app-specific buttons keep the app's colour in every skin (e.g. DSM's pink CTA, Stahl's green). Map them under `:root[data-skin]` if the owner wants.
+   - 13 older apps have no Aa panel and need a design refresh first: 102526, genogram, MHact, MHDOH, DOHMentalHealth, PPTpractice, RXgenerator, ScripturePaws, UptownPayment, whogoesfirst, reviewpsychinterview, MemorablePsychiatry, StahlReviewer. case-psychinterview has the tokens but no Aa button.
+4. **Maintenance:** each correction gets a line in `data/changes.js` (public facts only) and a changelog item, then release.
 
 ## 8. Pitfalls learned
+- **Colour themes:**
+  - Never edit `js/skins.js` by hand. Palettes live in `tools/skins/palettes.py` (also in the isaymotion-app-design skill).
+  - Run `check.py` (must print "fails 0") → `build.py <app>/js/skins.js` → copy the same file to every app.
+  - `add_to_app.py <app> [--dry]` wires a standard-shell app. `release_minor.py <app>` bumps the minor version and adds the What's new entry. `test_skins.py <app> <outdir> <prefix>` tests it.
+  - Language apps (Tagalog, Aklanon, Hablemos, Japanese), LittleGarden and KansaiTrip (owner spotootie) were wired by hand: they store the skin in their settings object or own keys.
 - **Route check:** `python3 tools/qa16_routes.py mmwghmanual <outdir> '<#/r1,#/r2,…>'` screenshots each route at 390×844 in light and dark and prints `errors [...]` ("missing" routes, page and console errors). Appendix ids are in `MANUAL_TOC.appendices`, not `sections`. `#/quiz/missed` now has an empty state, so only unknown keys show "not found".
 - **Blocked or missing tools:**
   - `gh api` to enable Pages is blocked; leave it to the owner.
@@ -172,18 +220,10 @@ Google Fonts are blocked in the sandbox, so the font console and proxy messages 
   - Re-rendering wipes status text, so set it after `route()`.
   - AFTER hooks run before route's scroll and focus, so use `requestAnimationFrame` for scroll and focus.
 - Subagents sometimes skip proofreading against the images; spot-check tables yourself.
-- **Manual inconsistencies kept as printed** (the owner has been told):
-  - Names and titles:
-    - Cruzada D./L.; Galicia Y./U.; Yu Chua / Yu-Chua.
-    - Rabadon MO IV vs MS III; Sagabaen "Jr."; Lindain's title.
-  - History and staffing: §2 faculty counts vs the roster; "1850s" vs 1882.
-  - Rotations: Addiction 3 vs 2 months; Forensic 2nd year vs 2nd–3rd year; the Toxicology mapping.
-  - Rules: probation "two" vs "three" ratings; nothing on grades below 70; "PLO 11".
-  - Forms: oral exam "4C/4D"; Grand Rounds Attitude 20 vs 16.
-  - Statistics: App. IX totals 14,209 vs 14,184 and 19,236 vs 19,240.
-  - Cross-references: 10.2.3 cites the AI policy as §7.4 (it is §7.6).
+- **Manual inconsistencies kept as printed:** the public list is in `data/changes.js` (`asPrinted`). For the owner only, the specifics are:
+  - Cruzada D./L.; Galicia Y./U.; Yu Chua/Yu-Chua; Rabadon MO IV vs MS III; Sagabaen "Jr."; Lindain's title.
   - App. IV: Triunfante's agenda area; Abaya has no adviser.
 
 ## 9. Files to re-attach
 - `MMWGH Manual private data (locked).json` (latest, sent 2026-12-12, 8.8 MB) **plus the passphrase**: only for private-data changes.
-- `MMWGH_PPMH_RTP_Manual_2026_FINAL-FINAL.pdf`: only if manual content is redone. Not needed for Pass 16.
+- `MMWGH_PPMH_RTP_Manual_2026_FINAL-FINAL.pdf`: only if manual content is redone. Not needed for Pass 17 except to check the §7/§8 competency wording (the app text has it).
