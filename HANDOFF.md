@@ -204,7 +204,7 @@ One place for everything a resident shows at an evaluation. A new **Portfolio** 
 - **Colour themes:**
   - Never edit `js/skins.js` by hand. Palettes live in `tools/skins/palettes.py` (also in the isaymotion-app-design skill).
   - Run `check.py` (must print "fails 0") → `build.py <app>/js/skins.js` → copy the same file to every app.
-  - `add_to_app.py <app> [--dry]` wires a standard-shell app. `release_minor.py <app>` bumps the minor version and adds the What's new entry. `test_skins.py <app> <outdir> <prefix>` tests it.
+  - `SKINS_JS=mmwghmanual/js/skins.js python3 tools/skins/add_to_app.py <app> [--dry]` wires a standard-shell app. `release_minor.py <app>` bumps the minor version and adds the What's new entry. `test_skins.py <app> <outdir> <prefix>` tests it.
   - Language apps (Tagalog, Aklanon, Hablemos, Japanese), LittleGarden and KansaiTrip (owner spotootie) were wired by hand: they store the skin in their settings object or own keys.
 - **Route check:** `python3 tools/qa16_routes.py mmwghmanual <outdir> '<#/r1,#/r2,…>'` screenshots each route at 390×844 in light and dark and prints `errors [...]` ("missing" routes, page and console errors). Appendix ids are in `MANUAL_TOC.appendices`, not `sections`. `#/quiz/missed` now has an empty state, so only unknown keys show "not found".
 - **Blocked or missing tools:**
