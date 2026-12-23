@@ -165,7 +165,7 @@
     }
     var opts = document.querySelectorAll('[data-theme-opt]');
     for (var i = 0; i < opts.length; i++) opts[i].setAttribute('aria-pressed', opts[i].getAttribute('data-theme-opt') === mode ? 'true' : 'false');
-    var radios = document.querySelectorAll('input[name="theme"]');   // the Theme segment on the About page
+    var radios = document.querySelectorAll('input[name="theme"], input[name="panelTheme"]');   // the Theme segment on the About page and in the Display sheet
     for (var j = 0; j < radios.length; j++) radios[j].checked = radios[j].value === mode;
   }
   function setTheme(mode) {
@@ -209,18 +209,26 @@
     if (!btn) return;
     var panel = document.createElement('div');
     panel.className = 'text-size-panel'; panel.id = 'textSizePanel'; panel.hidden = true;
-    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', t('textsize.title'));
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', t('display.title'));
     document.body.appendChild(panel);
     function build() {
       var cur = String(store.get('textSize', '100'));
-      panel.setAttribute('aria-label', t('textsize.title'));
-      panel.innerHTML = '<p class="text-size-panel__title">' + esc(t('textsize.title')) + '</p><div class="seg">' + TEXT_SIZES.map(function (z, i) {
+      panel.setAttribute('aria-label', t('display.title'));
+      var th = document.documentElement.getAttribute('data-theme') || 'auto';
+      panel.innerHTML = '<div class="sheet__grip" aria-hidden="true"></div><div class="sheet__head"><h2 class="sheet__title">' + esc(t('display.title')) + '</h2><button type="button" class="btn sheet__done" data-close-panel>' + esc(t('display.done')) + '</button></div>' +
+        '<p class="text-size-panel__title">' + esc(t('textsize.title')) + '</p><div class="seg">' + TEXT_SIZES.map(function (z, i) {
         return '<label><input type="radio" name="textSize" value="' + z[0] + '"' + (cur === z[0] ? ' checked' : '') + '><span style="font-size:' + (0.82 + i * 0.1).toFixed(2) + 'rem">' + esc(t(z[1])) + '</span></label>';
-      }).join('') + '</div>' + (window.Skins ? Skins.pickerHTML(t('skin.title')) : '');
+      }).join('') + '</div>' +
+        '<p class="text-size-panel__title">' + esc(t('theme.title')) + '</p><div class="seg">' + ['auto', 'light', 'dark'].map(function (m) {
+          return '<label><input type="radio" name="panelTheme" value="' + m + '"' + (th === m ? ' checked' : '') + '><span>' + esc(t('theme.' + m)) + '</span></label>';
+        }).join('') + '</div>' + (window.Skins ? Skins.pickerHTML(t('skin.title')) : '');
     }
     function open() { build(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); var f = panel.querySelector('input:checked'); if (f) f.focus(); }
     function close() { if (panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
     btn.addEventListener('click', function (e) { e.stopPropagation(); if (panel.hidden) open(); else close(); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('[data-close-panel]')) { close(); btn.focus(); } });
+    panel.addEventListener('change', function (e) { if (e.target.name === 'panelTheme') setTheme(e.target.value); });
+    window.openDisplayPanel = function () { setTimeout(open, 0); };
     panel.addEventListener('change', function (e) {
       if (e.target.name === 'skin') Skins.set(e.target.value);
       if (e.target.name === 'textSize') { store.set('textSize', e.target.value); applyTextSize(e.target.value); syncSizeRadios(e.target.value); }
@@ -304,6 +312,13 @@
   document.getElementById('nav-close').addEventListener('click', function () { closeDrawer(); if (menuBtn) menuBtn.focus(); });
   backdrop.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) { closeDrawer(); if (menuBtn) menuBtn.focus(); } });
+  sidenav.addEventListener('click', function (e) {
+    var m = e.target.closest('[data-more]');
+    if (!m) return;
+    closeDrawer();
+    if (m.getAttribute('data-more') === 'display' && window.openDisplayPanel) window.openDisplayPanel();
+    if (m.getAttribute('data-more') === 'backup') { var bk = document.getElementById('backup'); if (bk) bk.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
   sidenav.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') === location.hash) closeDrawer(); });
   /* ---------- Sidebar button: three views on iPad and desktop ----------
      Wide screens (sidebar docked, 1100px and up): sidebar shown -> sidebar hidden -> full screen -> shown.
@@ -450,6 +465,10 @@
         return '<li><a class="nav-item" href="' + esc(a.href) + '" target="_blank" rel="noopener">' + icon('external') + '<span>' + esc(a.name) + '</span><span class="sr-only"> ' + esc(t('nav.newTab')) + '</span></a></li>';
       }).join('') + '</ul></div>';
     }
+    html += '<div class="nav-group nav-group--more"><ul>' +
+      '<li><button type="button" class="nav-item" data-more="display"><span class="nav-item__aa" aria-hidden="true">A<small>A</small></span><span>' + esc(t('more.display')) + '</span></button></li>' +
+      '<li><button type="button" class="nav-item" data-more="backup"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(t('more.backup')) + '</span></button></li>' +
+      '</ul></div>';
     document.getElementById('sidenav-body').innerHTML = html;
     var tabs = document.querySelectorAll('.tabbar [data-tab]');
     var key = currentKey();
@@ -562,36 +581,41 @@
     }
   });
   suggestBox.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  /* Phones: the search field lives behind the top bar's search icon and opens full screen */
+  function isPhone() { return window.matchMedia('(max-width: 720px)').matches; }
+  function openSearch() { document.body.classList.add('search-open'); qInput.focus(); if (qInput.value.trim()) openSuggest(qInput.value); }
+  function closeSearch() { document.body.classList.remove('search-open'); closeSuggest(); }
+  window.openSearch = function () { if (inFocus()) exitFocus(); if (isPhone()) openSearch(); else { qInput.focus(); qInput.select(); } };
+  var searchBtn = document.getElementById('search-btn'), searchCancel = document.getElementById('search-cancel');
+  if (searchBtn) searchBtn.addEventListener('click', function () { openSearch(); });
+  if (searchCancel) searchCancel.addEventListener('click', function () { qInput.value = ''; closeSearch(); if (searchBtn) searchBtn.focus(); });
+  qInput.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('search-open')) closeSearch(); });
+  window.addEventListener('hashchange', function () { if (document.body.classList.contains('search-open')) closeSearch(); });
   qInput.addEventListener('blur', function () { setTimeout(closeSuggest, 120); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target.matches && e.target.matches('input, textarea, select'))) { e.preventDefault(); if (inFocus()) exitFocus(); qInput.focus(); qInput.select(); }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target.matches && e.target.matches('input, textarea, select'))) { e.preventDefault(); window.openSearch(); qInput.select(); }
   });
+
+  /* ===== Hub home pieces (Dec 2026): eyebrow + headline + search field, one main card, tiles, one What's-new line ===== */
+  function homeTop(eyebrow, headline) {
+    return '<div class="home2__head"><p class="home2__eyebrow">' + esc(eyebrow) + '</p><h1 class="home2__h">' + esc(headline) + '</h1></div>' +
+      '<button type="button" class="home2__search" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>' + esc(t('search.placeholder')) + '</span></button>';
+  }
+  function homeCard(href, kicker, title, meta) {
+    return '<a class="resume" href="' + esc(href) + '"><span class="resume__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="resume__body"><span class="resume__k">' + esc(kicker) + '</span><span class="resume__t">' + esc(title) + '</span>' + (meta ? '<span class="resume__m">' + esc(meta) + '</span>' : '') + '</span><svg class="resume__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+  }
+  function hubTile(href, ico, title, meta) { return '<a class="hub" href="' + esc(href) + '">' + icon(ico, 'hub__ico') + '<span class="hub__t">' + esc(title) + '</span>' + (meta ? '<span class="hub__m">' + esc(meta) + '</span>' : '') + '</a>'; }
+  function homeNews() {
+    var e = CHANGELOG[0]; if (!e) return '';
+    return '<a class="home2__news" href="#/whats-new">' + (unseenNews().length ? '<span class="home2__dot" aria-hidden="true"></span>' : '') + '<span>' + esc(tf('home.newIn', { version: e.version, title: e.title })) + '</span><span class="home2__see">' + esc(t('home.see')) + '</span></a>';
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-open-search]') && window.openSearch) window.openSearch(); });
 
   /* ===== Views ===== */
   var VIEWS = {};
   var AFTER = {};      // optional: AFTER.myScreen = function (arg) { ...wire events after render... }
   var TITLES = { home: '' };   // key -> page title (the shell's own titles come from SHELL_TITLES)
   var SHELL_TITLES = { 'whats-new': 'nav.whatsNew', about: 'nav.about', search: 'search.title' };
-
-  VIEWS.home = function () {
-    var tiles = NAV.filter(function (n) { return n.tile !== false && n.href !== '#/'; });
-    var first = tiles[0];
-    var latest = CHANGELOG[0];
-    return '<section class="hero"><div class="wrap hero__inner">' +
-        '<h1>' + esc(APP_NAME) + '</h1>' +
-        '<p class="hero__lead">The official Psychiatry and Public Mental Health Residency Training Program manual, in your pocket.</p>' +
-        (first ? '<p><a class="btn btn--solid" href="' + esc(first.href) + '">' + esc(navLabel(first)) + '</a></p>' : '') +
-      '</div></section>' +
-      '<div class="wrap home">' +
-        (tiles.length
-          ? '<h2 class="home__h">' + esc(t('home.explore')) + '</h2><div class="cards">' + tiles.map(function (n) {
-              return '<a class="card tile" href="' + esc(n.href) + '">' + icon(n.icon, 'tile__ico') + '<h3>' + esc(navLabel(n)) + '</h3></a>';
-            }).join('') + '</div>'
-          : '<div class="empty"><h2>' + esc(t('home.emptyTitle')) + '</h2><p>' + esc(t('home.emptyText')) + '</p></div>') +
-        '<a class="card news-strip" href="#/whats-new"><span class="badge" data-badge="news" hidden></span><strong>' + esc(t('nav.whatsNew')) + '</strong>' +
-          (latest ? '<span class="muted">' + esc(tf('home.latest', { title: latest.title, version: latest.version })) + '</span>' : '') + '</a>' +
-      '</div>';
-  };
 
   VIEWS['whats-new'] = function () {
     var unseen = {};
@@ -975,26 +999,20 @@
   };
 
   VIEWS.home = function () {
-    var lr = lastRead(), lrSec = lr && secById(lr.id), first = TOC.sections[0];
-    var latest = CHANGELOG[0], ready = ALL_SECS.filter(function (s) { return !!MAN[s.id]; }).length;
-    return '<section class="hero"><div class="wrap hero__inner">' +
-        '<p class="sec-kicker">' + esc(window.HOSPITAL ? window.HOSPITAL.shortName : 'MMWGH') + ' · ' + esc(TOC.edition) + '</p>' +
-        '<h1>Residency Manual</h1>' +
-        '<p class="hero__lead">The official manual of the Psychiatry and Public Mental Health Residency Training Program of ' + esc(window.HOSPITAL ? window.HOSPITAL.name : 'MMWGH') + ', made for reading on your phone.</p>' +
-        '<p><a class="btn btn--solid" href="' + (lrSec ? '#/s/' + lrSec.id : '#/s/' + first.id) + '">' + esc(lrSec ? 'Continue: ' + secLabel(lrSec) : 'Start reading') + '</a> <a class="btn" href="#/contents">Contents</a></p>' +
-      '</div></section>' +
-      '<div class="wrap home">' +
-        '<div class="home-tools">' +
-          '<a class="card" href="#/answers">' + icon('ask', '') + '<strong>Quick answers</strong><span>' + QA.length + ' answers, each linked to the manual</span></a>' +
-          '<a class="card" href="#/quiz">' + icon('check', '') + '<strong>Quiz</strong><span>' + QUIZ.length + ' questions to check yourself</span></a>' +
-          (TRK ? '<a class="card" href="#/track">' + icon('track', '') + '<strong>My residency</strong><span>' + (trackYear() ? esc(TRK.years[trackYear() - 1].label) + ': ' + yearPct(trackYear()).pct + '% done' : 'Your year-level checklist and research tracker') + '</span></a>' : '') +
-          '<a class="card" href="#/saved">' + icon('mark', '') + '<strong>Saved</strong><span>' + (marks().length || Object.keys(notes()).length ? marks().length + ' bookmarks · ' + Object.keys(notes()).length + ' notes' : 'Bookmarks and notes') + '</span></a>' +
+    var lr = lastRead(), lrSec = lr && secById(lr.id), first = TOC.sections[0], sec = lrSec || first;
+    var ready = ALL_SECS.filter(function (s) { return !!MAN[s.id]; }).length, nM = marks().length, nN = Object.keys(notes()).length;
+    return '<div class="wrap home2">' + homeTop((window.HOSPITAL ? window.HOSPITAL.shortName : 'MMWGH') + ' · ' + TOC.edition, 'The Residency Manual, in your pocket') +
+        homeCard('#/s/' + sec.id, lrSec ? 'Continue reading' : 'Start reading', secLabel(sec)) +
+        '<div class="hubs">' +
+          hubTile('#/answers', 'ask', 'Quick answers', QA.length + ' answers') +
+          hubTile('#/quiz', 'check', 'Quiz', QUIZ.length + ' questions') +
+          (TRK ? hubTile('#/track', 'track', 'My residency', trackYear() ? TRK.years[trackYear() - 1].label + ' · ' + yearPct(trackYear()).pct + '% done' : 'Checklist and research') : '') +
+          hubTile('#/saved', 'mark', 'Saved', nM || nN ? nM + ' bookmarks · ' + nN + ' notes' : 'Bookmarks and notes') +
         '</div>' +
-        '<h2 class="home__h">Sections</h2><div class="toc">' + TOC.sections.map(secRow).join('') + '<a class="row toc-row" href="#/appendices"><span class="row__num">14</span><span><h3>Appendices</h3><p>' + TOC.appendices.length + ' appendices</p></span></a></div>' +
+        '<h2 class="home2__sub">Sections</h2><div class="toc">' + TOC.sections.map(secRow).join('') + '<a class="row toc-row" href="#/appendices"><span class="row__num">14</span><span><h3>Appendices</h3><p>' + TOC.appendices.length + ' appendices</p></span></a></div>' +
         '<p class="muted home__progress">' + ready + ' of ' + ALL_SECS.length + ' parts added so far.</p>' +
         (privCounts().packs ? '' : '<a class="card news-strip" href="#/private">' + icon('lock', 'nav-ico') + '<strong>Private data</strong><span class="muted">Import the department’s file to see photos and personal details.</span></a>') +
-        '<a class="card news-strip" href="#/whats-new"><span class="badge" data-badge="news" hidden></span><strong>' + esc(t('nav.whatsNew')) + '</strong>' +
-          (latest ? '<span class="muted">' + esc(tf('home.latest', { title: latest.title, version: latest.version })) + '</span>' : '') + '</a>' +
+        homeNews() +
       '</div>';
   };
 
