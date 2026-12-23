@@ -963,9 +963,20 @@
     }
     if (sub === 'note') { var ta = document.getElementById('sec-note'); if (ta) window.requestAnimationFrame(function () { window.scrollTo(0, ta.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3); ta.focus({ preventScroll: true }); }); return; }
     if (!sub) return;
-    var el = document.getElementById(subSlug(sub));
+    var el = partEl(sub);
     if (el) window.requestAnimationFrame(function () { window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - headerH() - 8); });
   };
+  /* The part a link points to. Deeper numbers (7.7.3) are plain headings without an id, so look for the heading or
+     lead-in that starts with that number, then fall back to the parent part (7.7). */
+  function partEl(sub) {
+    sub = String(sub);
+    var el = document.getElementById(subSlug(sub)); if (el) return el;
+    var hit = Array.prototype.filter.call(main.querySelectorAll('.reading h2, .reading h3, .reading h4, .reading h5, .reading p, .reading li, .reading summary'), function (e) {
+      var t = e.textContent.trim(); return t.indexOf(sub) === 0 && !/^\.?\d/.test(t.slice(sub.length));
+    })[0];
+    if (hit) return hit;
+    var up = sub.replace(/[.-][^.-]*$/, ''); return up && up !== sub ? partEl(up) : null;
+  }
 
   TITLES['private'] = 'Private data';
   VIEWS['private'] = function () {
