@@ -4,6 +4,15 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.23.2',
+    date: '2026-12-24',
+    title: 'Section 11 roster is for members',
+    items: [
+      { type: 'correction', text: 'The roster of graduates in Section 11 now opens for members only, like the other pages that name people.', href: '#/s/s11' },
+      { type: 'correction', text: 'For the admin: after you choose a private data file, the result and the Send to the cloud button now appear right there.', href: '#/private' }
+    ]
+  },
+  {
     version: '1.23.1',
     date: '2026-12-24',
     title: 'Names are no longer in the public files',

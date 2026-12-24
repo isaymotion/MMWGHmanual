@@ -794,17 +794,18 @@
     }).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
   }
   function privImport(file) {
-    function say(m, err) { var st = document.getElementById('pv-status'); if (st) { st.textContent = m; st.classList.toggle('is-error', !!err); } }
-    if (!file) return;
+    function say(m, err) { pvFileSay(m, err); }
+    picking = false; if (!file) return;
+    say('Reading “' + file.name + '”…');
     var passEl = document.getElementById('pv-pass'), pass = passEl ? passEl.value : '';
     var r = new FileReader();
     r.onerror = function () { say('That file could not be read.', true); };
     r.onload = function () {
-      var p; try { p = JSON.parse(r.result); } catch (e) { say('That is not an MMWGH Manual private data file.', true); return; }
+      var p; try { p = JSON.parse(r.result); } catch (e) { say('That is not an MMWGH Manual private data file. Choose the file whose name ends in .json.', true); return; }
       if (validNamed(p)) {   // the named pages file is not locked, so it needs no passphrase
         privPut({ pack: 'named-pages', title: 'Named pages', issued: String(p.issued || ''), imported: new Date().toISOString(), images: {}, people: {}, text: p.text }, function (ok) {
           if (!ok) { say('This browser would not save the file (private browsing or storage full?).', true); return; }
-          privLoad(function () { route({ keepScroll: true }); pvSay('Added the named pages. Tap Send to the cloud to share them with members.'); });
+          privLoad(function () { cloudNote = ''; route({ keepScroll: true }); pvFileSay('Added the named pages. One step left: tap Send to the cloud.', false, true); });
         });
         return;
       }
@@ -816,7 +817,7 @@
         var pack = { pack: p.pack, title: String(p.title || p.pack), issued: String(p.issued || ''), imported: new Date().toISOString(), images: c.images || {}, people: c.people || {}, calendar: c.calendar || null, assign: c.assign || null };
         privPut(pack, function (ok) {
           if (!ok) { say('This browser would not save the file (private browsing or storage full?).', true); return; }
-          privLoad(function () { route({ keepScroll: true }); pvSay('Unlocked “' + pack.title + '”. Tap Send to the cloud to share it with members.'); });
+          privLoad(function () { cloudNote = ''; route({ keepScroll: true }); pvFileSay('Unlocked “' + pack.title + '”. One step left: tap Send to the cloud.', false, true); });
         });
       }).catch(function (e) {
         say(e && e.message === 'nocrypto' ? 'This browser cannot unlock the file. Open the app from its https:// address and try again.' : 'Wrong passphrase, or the file is damaged. Check the passphrase and try again.', true);
@@ -1045,12 +1046,18 @@
     return 'Something went wrong (' + c.slice(0, 80) + '). Try again.';
   }
   function pvSay(m, err) { cloudNote = m; var st = document.getElementById('pv-status'); if (st) { st.textContent = m; st.classList.toggle('is-error', !!err); } }
+  var picking = false;   // the phone's file picker is open: do not redraw the page under it, or the chosen file is lost
+  function pvFileSay(m, err, show) {   // messages about a chosen file appear in the admin card, next to the buttons
+    var st = document.getElementById('pv-file-status'); if (!st) { pvSay(m, err); return; }
+    st.textContent = m; st.classList.toggle('is-error', !!err);
+    if (show || err) (show ? document.getElementById('pv-admin') : st).scrollIntoView({ block: show ? 'start' : 'center' });
+  }
   function putP(p) { return new Promise(function (res, rej) { privPut(p, function (ok) { if (ok) res(); else rej({ code: 'storage' }); }); }); }
   function delP(id) { return new Promise(function (res) { privDel(id, res); }); }
   function reloadP() { return new Promise(function (res) { privLoad(res); }); }
   function cloudPacks() { return Object.keys(PRIV.packs).map(function (k) { return PRIV.packs[k]; }).filter(function (p) { return p.cloud; }); }
   function forgetPages(state) { return Promise.all(cloudPacks().map(function (p) { return delP(p.pack); })).then(reloadP).then(function () { if (state) store.set('cloud', { state: state }); else store.del('cloud'); }); }
-  function redraw() { var k = parts()[0] || 'home'; if (!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '') && k !== 'forms' && (k !== 'quiz' || !parts()[1])) route({ keepScroll: true }); }
+  function redraw() { if (picking) return; var k = parts()[0] || 'home'; if (!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '') && k !== 'forms' && (k !== 'quiz' || !parts()[1])) route({ keepScroll: true }); }
 
   function fetchPack(api, code, m) {
     var out = [], next = 0, got = 0;
@@ -1074,7 +1081,10 @@
         if (s.state !== 'member') { if (s.state === 'pending') { cset({ state: 'pending' }); return false; } return forgetPages('removed').then(function () { return true; }); }
         cset({ state: 'member', admin: s.admin || api.user().owner });
         return api.index(c.code).then(function (ix) {
-          var want = (ix && ix.packs) || [], have = PRIV.packs, todo = want.filter(function (m) { return !have[m.pack] || have[m.pack].rid !== m.rid; });
+          var want = (ix && ix.packs) || [], have = PRIV.packs, todo = want.filter(function (m) {
+            var h = have[m.pack]; if (h && !h.cloud && cst().admin && Date.parse(h.imported) > (ix.updated || 0)) return false;   // the admin just added a newer file here: keep it until it is sent
+            return !h || h.rid !== m.rid;
+          });
           var gone = cloudPacks().filter(function (p) { return !want.some(function (m) { return m.pack === p.pack; }); });
           return todo.reduce(function (pr, m) { return pr.then(function () { return fetchPack(api, c.code, m); }); }, Promise.resolve())
             .then(function () { return Promise.all(gone.map(function (p) { return delP(p.pack); })); })
@@ -1139,7 +1149,7 @@
     var send = toSend();
     return head + who + '<div class="card pv-card"><h2>' + (n.packs ? 'The members’ pages are open' : 'You’re in') + '</h2><p>' + (n.packs ? n.images + (n.images === 1 ? ' photo or page' : ' photos and pages') + ' on this device. New versions arrive by themselves, and everything works offline.' : 'Nothing has been added yet. The pages appear here once the admin sends them.') + '</p>' +
         '<div class="pv-actions">' + btn('pv-check', 'Check for updates', true) + '</div>' + (c.err ? '<p class="backup__status is-error">' + esc(c.err) + '</p>' : '') + st + '</div>' +
-      (c.admin ? '<div class="card pv-card" id="pv-admin"><h2>Admin: send pages to everyone</h2>' +
+      (c.admin ? '<div class="card pv-card" id="pv-admin"><h2>Admin: send pages to everyone</h2><p class="backup__status" id="pv-file-status" role="status" aria-live="polite"></p>' +
         (send.length ? '<p>Ready on this device: ' + send.map(function (p) { return '<strong>' + esc(p.title) + '</strong>'; }).join(', ') + '.</p><div class="pv-actions">' + btn('pv-send', 'Send to the cloud', true) + '</div>' : '<p>Everything on this device came from the cloud. ' + (n.packs ? '' : 'To send the photos and CVs, open this page on the device where you first imported them, or add the file below.') + '</p>') +
         '<details class="pv-more"><summary>Add or replace a private data file</summary><p class="muted">Only for the admin, when the department issues a new file.</p><label class="pv-pass" for="pv-pass"><span>Passphrase of the file (the named pages file needs none)</span><input type="password" id="pv-pass" autocomplete="off" autocapitalize="none" spellcheck="false"></label>' +
         '<div class="pv-actions"><input type="file" id="pv-file" class="sr-only" accept=".json,application/json"><label class="btn" for="pv-file">Choose file</label></div></details></div>' : '') + tail;
@@ -1174,7 +1184,7 @@
       sendPacks(api, cst().code, toSend())
         .then(function () { return cloudCheck(true); }).then(function () { if (!cst().err) { cloudNote = 'Sent. Every member gets these pages the next time they open the app.'; again(); } }).catch(fail(b));
     });
-    var fi = document.getElementById('pv-file'); if (fi) fi.addEventListener('change', function () { privImport(fi.files && fi.files[0]); fi.value = ''; });
+    var fi = document.getElementById('pv-file'); if (fi) { fi.addEventListener('click', function () { picking = true; }); fi.addEventListener('cancel', function () { picking = false; }); } if (fi) fi.addEventListener('change', function () { privImport(fi.files && fi.files[0]); fi.value = ''; });
   };
   function cloudStrip() {   // Home, until the members' pages are on this device
     var c = cst(); if (privCounts().packs && !(isMember() && c.err)) return '';
