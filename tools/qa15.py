@@ -22,6 +22,6 @@ async def main():
         d=await dl.value; path=await d.path(); txt=open(path).read(); print('ics', d.suggested_filename, txt.count('BEGIN:VEVENT'), 'events', 'DTSTART;VALUE=DATE:20270722' in txt)
         await pg.goto(U+'#/track/mentors'); await pg.wait_for_timeout(400); print('mentors cards', await pg.locator('.mnt').count(), '| mine:', (await pg.locator('.mnt-dl').inner_text()).replace('\n',' '))
         await pg.screenshot(path=Q+'c-mnt.png')
-        await pg.goto(U+'#/track/calendar/past'); await pg.wait_for_timeout(300); print('with past', await pg.locator('.cal-ev').count())
+        await pg.goto(U+'#/track/calendar/past'); await pg.wait_for_timeout(300); print('tba', await pg.locator('.cal-ev__d:has-text("TBA")').count(), 'Sample', await pg.locator('.cal-ev:has-text("Sample") .cal-ev__d').inner_text()); print('with past', await pg.locator('.cal-ev').count())
         print('errors', errs); await b.close()
 asyncio.run(main())
