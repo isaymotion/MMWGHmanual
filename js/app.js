@@ -2475,4 +2475,49 @@
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
+
+  /* ===== New version notice (1.23.3) =====
+     An app left open, or resumed from the Home Screen, keeps running the files it started with. Now and then it asks the
+     site for data/app-meta.js (never from a cache) and, if the version there is higher, shows a bar. Tapping it waits for
+     the new service worker to take over (it downloads the new files first), then reloads. Nothing is reloaded unasked. */
+  (function () {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+    var mine = (window.APP_META || {}).version || '', last = 0, bar = null, swapped = false, sw = navigator.serviceWorker, had = !!(sw && sw.controller);
+    function newer(a, b) {
+      var x = String(a).split('.'), y = String(b).split('.');
+      for (var i = 0; i < 3; i++) { var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0); if (d) return d > 0; }
+      return false;
+    }
+    if (sw) sw.addEventListener('controllerchange', function () { if (had) swapped = true; had = true; });   // the new files are already in place
+    function reg() { return sw && sw.getRegistration ? sw.getRegistration().catch(function () { return null; }) : Promise.resolve(null); }
+    function show(v) {
+      if (bar) return;
+      bar = document.createElement('button'); bar.type = 'button'; bar.id = 'update-bar'; bar.className = 'update-bar';
+      bar.textContent = 'Version ' + v + ' is out. Tap to update.';
+      bar.addEventListener('click', function () {
+        bar.disabled = true; bar.textContent = 'Updating…';
+        var done = false, go = function () { if (!done) { done = true; location.reload(); } };
+        if (swapped || !sw) { go(); return; }
+        sw.addEventListener('controllerchange', go);
+        setTimeout(go, 20000);   // slow connection: reload anyway, the files come from the network first
+        reg().then(function (r) {
+          if (!r) { go(); return; }
+          if (r.installing || r.waiting) return;   // already on its way: wait for it to take over
+          return r.update().then(function () { if (!r.installing && !r.waiting) go(); });   // nothing newer to install: just reload
+        }).catch(go);
+      });
+      document.body.appendChild(bar);
+      if (sw && !swapped) reg().then(function (r) { if (r) r.update().catch(function () {}); });   // start fetching the new files now
+    }
+    function check() {
+      if (bar || document.hidden || navigator.onLine === false || Date.now() - last < 5 * 60 * 1000) return;
+      last = Date.now();
+      fetch('data/app-meta.js?check=' + last, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        var m = /version:\s*'(\d+\.\d+\.\d+)'/.exec(t); if (m && newer(m[1], mine)) show(m[1]);
+      }).catch(function () {});
+    }
+    window.addEventListener('load', function () { setTimeout(check, 3000); });
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('online', check);
+  })();
 })();

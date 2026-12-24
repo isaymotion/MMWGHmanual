@@ -778,3 +778,7 @@ html.focus-mode .site-foot{padding-bottom:calc(24px + env(safe-area-inset-bottom
 .pv-card h2{margin:0 0 6px}.pv-card p{margin:0 0 14px}.pv-card .backup__status:empty{display:none}.pv-card .backup__status{margin:12px 0 0;color:var(--ink-2);opacity:1}.pv-card .backup__status.is-error{color:var(--ink);font-weight:600}.pv-card .pv-actions+p{margin:12px 0 0}.pv-more{margin-top:14px}.pv-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 
 #pv-admin{scroll-margin-top:calc(var(--bar-h,64px) + 72px)}#pv-file-status{margin:0 0 12px}
+/* New version notice (1.23.3): stays until tapped; sits just under the top bar, clear of the tab bar, toasts and the New here card */
+.update-bar{position:fixed;left:50%;width:max-content;top:calc(var(--sat,0px) + 66px);transform:translateX(-50%);z-index:75;border:0;cursor:pointer;background:var(--ink);color:var(--paper);padding:12px 18px;min-height:44px;border-radius:22px;font:600 .9rem/1.3 var(--sans);max-width:calc(100% - 32px);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.update-bar:disabled{opacity:.8;cursor:default}
+@media print{.update-bar{display:none!important}}

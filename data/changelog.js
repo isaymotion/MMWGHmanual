@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.23.3',
+    date: '2026-12-24',
+    title: 'The app tells you when a new version is out',
+    items: [
+      { type: 'feature', text: 'When a newer version of the manual is published, a small bar appears: “Version … is out. Tap to update.” Tap it and the app reloads with the new version. Your notes, bookmarks and progress stay.' }
+    ]
+  },
+  {
     version: '1.23.2',
     date: '2026-12-24',
     title: 'Section 11 roster is for members',
