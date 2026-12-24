@@ -42,6 +42,7 @@ Manual content lives in `data/toc.js` (all sections) and `data/sections/*.js`; q
 - Menu: docked sidebar on desktop (with a hide/show button), slide-in drawer on phones (☰), plus a bottom tab bar on phones (Home, Answers, Quiz, Saved, My residency).
 - Quick answers, Quiz, Saved (bookmarks and notes), My residency (checklist, research tracker, private calendar and mentors) and fill-in forms.
 - What changed: where the app differs from the printed manual (roster update, spelling fixes, items kept as printed).
+- **How to Use** (menu > How to Use): short guides to each part of the app, with a guided tour on the real screens. The words and steps are in `data/howto.js`; `js/tour.js` is the shared engine and is the same file in every app.
 - Search from the top bar (press `/`), with suggestions and a full results page at `#/search/<query>`.
 - Back and forward buttons in the top bar, `Alt+Left` / `Alt+Right`, and scroll position restored when you go back.
 - Light, dark or match-device theme, a text-size control (Aa), and an English / Tagalog language setting. All are remembered on the device and can be changed in **About > Settings**.
