@@ -775,6 +775,8 @@
     return !!(p && p.kind === 'mmwgh-manual-private' && p.format === 2 && typeof p.pack === 'string' && /^[\w-]{1,40}$/.test(p.pack) &&
       p.enc && p.enc.alg === 'AES-GCM' && p.enc.kdf === 'PBKDF2-SHA256' && +p.enc.iter >= 100000 && p.enc.salt && p.enc.iv && typeof p.data === 'string');
   }
+  /* The passages that name people: { kind: 'mmwgh-manual-named', text: { blocks, qa, quiz } }. The admin keeps this file; never put it in the repository. */
+  function validNamed(p) { return !!(p && p.kind === 'mmwgh-manual-named' && p.text && p.text.blocks && typeof p.text.blocks === 'object' && Array.isArray(p.text.qa) && Array.isArray(p.text.quiz)); }
   function validContent(c) {
     if (!c || typeof c !== 'object') return false;
     var ok = true;
@@ -795,11 +797,18 @@
     function say(m, err) { var st = document.getElementById('pv-status'); if (st) { st.textContent = m; st.classList.toggle('is-error', !!err); } }
     if (!file) return;
     var passEl = document.getElementById('pv-pass'), pass = passEl ? passEl.value : '';
-    if (!pass) { say('Type the passphrase first, then choose the file.', true); if (passEl) passEl.focus(); return; }
     var r = new FileReader();
     r.onerror = function () { say('That file could not be read.', true); };
     r.onload = function () {
       var p; try { p = JSON.parse(r.result); } catch (e) { say('That is not an MMWGH Manual private data file.', true); return; }
+      if (validNamed(p)) {   // the named pages file is not locked, so it needs no passphrase
+        privPut({ pack: 'named-pages', title: 'Named pages', issued: String(p.issued || ''), imported: new Date().toISOString(), images: {}, people: {}, text: p.text }, function (ok) {
+          if (!ok) { say('This browser would not save the file (private browsing or storage full?).', true); return; }
+          privLoad(function () { route({ keepScroll: true }); pvSay('Added the named pages. Tap Send to the cloud to share them with members.'); });
+        });
+        return;
+      }
+      if (!pass) { say('Type the passphrase first, then choose the file.', true); if (passEl) passEl.focus(); return; }
       if (!validEnvelope(p)) { say('That is not an MMWGH Manual private data file (or it is an old, unlocked version).', true); return; }
       say('Unlocking…');
       privDecrypt(p, pass).then(function (c) {
@@ -1083,14 +1092,10 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') cloudCheck(); });
 
-  /* Admin: send everything private that is on this device, plus the named pages, in one go. */
+  /* Admin: send everything private that is on this device in one go. */
   function asciiJSON(o) { return JSON.stringify(o).replace(/[\u007f-\uffff]/g, function (ch) { return '\\u' + ('0000' + ch.charCodeAt(0).toString(16)).slice(-4); }); }   // one byte per character, so a cut never lands inside one
   function newRid() { var a = new Uint32Array(3); window.crypto.getRandomValues(a); return 'p' + a[0].toString(36) + a[1].toString(36) + a[2].toString(36); }
   function toSend() { return Object.keys(PRIV.packs).map(function (k) { return PRIV.packs[k]; }).filter(function (p) { return !p.cloud; }); }
-  function namedPack() {   // data/named.json is in the repository only until the first upload
-    return window.fetch('data/named.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
-      .then(function (t0) { return t0 && t0.blocks ? { pack: 'named-pages', title: 'Named pages', issued: todayISO(), images: {}, people: {}, text: t0 } : null; });
-  }
   function sendPacks(api, code, packs) {
     var made = [], old = [], listed = false;
     return api.index(code).then(function (ix) {
@@ -1136,7 +1141,7 @@
         '<div class="pv-actions">' + btn('pv-check', 'Check for updates', true) + '</div>' + (c.err ? '<p class="backup__status is-error">' + esc(c.err) + '</p>' : '') + st + '</div>' +
       (c.admin ? '<div class="card pv-card" id="pv-admin"><h2>Admin: send pages to everyone</h2>' +
         (send.length ? '<p>Ready on this device: ' + send.map(function (p) { return '<strong>' + esc(p.title) + '</strong>'; }).join(', ') + '.</p><div class="pv-actions">' + btn('pv-send', 'Send to the cloud', true) + '</div>' : '<p>Everything on this device came from the cloud. ' + (n.packs ? '' : 'To send the photos and CVs, open this page on the device where you first imported them, or add the file below.') + '</p>') +
-        '<details class="pv-more"><summary>Add or replace a private data file</summary><p class="muted">Only for the admin, when the department issues a new file.</p><label class="pv-pass" for="pv-pass"><span>Passphrase of the file</span><input type="password" id="pv-pass" autocomplete="off" autocapitalize="none" spellcheck="false"></label>' +
+        '<details class="pv-more"><summary>Add or replace a private data file</summary><p class="muted">Only for the admin, when the department issues a new file.</p><label class="pv-pass" for="pv-pass"><span>Passphrase of the file (the named pages file needs none)</span><input type="password" id="pv-pass" autocomplete="off" autocapitalize="none" spellcheck="false"></label>' +
         '<div class="pv-actions"><input type="file" id="pv-file" class="sr-only" accept=".json,application/json"><label class="btn" for="pv-file">Choose file</label></div></details></div>' : '') + tail;
   };
   AFTER['private'] = function () {
@@ -1166,7 +1171,7 @@
     on('pv-send', function (b) {
       if (!window.confirm('Send these pages to the cloud? Every member of the department can then open them, including the CVs and signed agreements.')) return;
       b.disabled = true;
-      namedPack().then(function (np) { return sendPacks(api, cst().code, toSend().concat(np ? [np] : [])); })
+      sendPacks(api, cst().code, toSend())
         .then(function () { return cloudCheck(true); }).then(function () { if (!cst().err) { cloudNote = 'Sent. Every member gets these pages the next time they open the app.'; again(); } }).catch(fail(b));
     });
     var fi = document.getElementById('pv-file'); if (fi) fi.addEventListener('change', function () { privImport(fi.files && fi.files[0]); fi.value = ''; });

@@ -4,6 +4,14 @@
    then bump APP_META.version, VERSION in sw.js, and "Latest version" in the footer / README. */
 window.APP_CHANGELOG = [
   {
+    version: '1.23.1',
+    date: '2026-12-24',
+    title: 'Names are no longer in the public files',
+    items: [
+      { type: 'correction', text: 'Pages that name residents and faculty now reach members only through the cloud. The admin adds them from a private file on Members’ pages.', href: '#/private' }
+    ]
+  },
+  {
     version: '1.23.0',
     date: '2026-12-24',
     title: 'Members’ pages: sign in with Google',

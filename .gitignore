@@ -2,3 +2,6 @@
 *private*data*.json
 *private*.json
 _qa/
+
+data/named.json
+*private*.json

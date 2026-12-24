@@ -9,6 +9,7 @@ The official Psychiatry and Public Mental Health Residency Training Program manu
 Photos, ages, schooling, faculty CVs, signed agreements, the calendar, the mentor list and every passage that names a resident or faculty member are **not** in this repository. They are in Firebase (project "batch-tickler", under `programs/{join code}/manual` and `manualParts`) and open only after a Google sign-in by someone in **Psych Tickler's** member list. Code: `js/cloud.js`, the MEMBERS' PAGES part of `js/app.js`, `data/cloud.js`, and `firestore.rules` (one file for all the apps that share the project).
 
 - In `data/sections/*.js`, a block with `"priv": "s12.3"` is the public stand-in; the members' version has the same key in the uploaded pack. **Never write a person's name in this repository.**
+- The passages that name people come from a private file the admin keeps (`kind: mmwgh-manual-named`). Add it under **Add or replace a private data file**; it needs no passphrase. Never commit it.
 - An admin sends or replaces packs on the Members' pages screen (**Send to the cloud**). Packs are cut into pieces of 900,000 characters.
 - Devices keep the pages in IndexedDB (`mmwghmanual-private`) for offline use. They are erased on sign-out or when the person is removed. They are never in app backups.
 
