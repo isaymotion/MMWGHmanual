@@ -4,9 +4,13 @@ The official Psychiatry and Public Mental Health Residency Training Program manu
 
 **Live site:** https://isaymotion.github.io/MMWGHmanual/ (after GitHub Pages is switched on; see below)
 
-## Private data (photos and personal details)
+## Members' pages (names, photos, CVs)
 
-Photos of people, ages, schooling, faculty CVs (Appendix I) and the signed agreement pages (Appendices VI–VII) are **not** in this repository. They go in a separate file, `MMWGH Manual private data.json`, which is locked with a passphrase (AES-GCM, PBKDF2-SHA256) and which the department shares privately with program members. Each person imports it in the app (**Private data** in the menu). It is stored only in that browser (IndexedDB `mmwghmanual-private`), is never uploaded, and is not included in app backups. Never upload that file to this repository.
+Photos, ages, schooling, faculty CVs, signed agreements, the calendar, the mentor list and every passage that names a resident or faculty member are **not** in this repository. They are in Firebase (project "batch-tickler", under `programs/{join code}/manual` and `manualParts`) and open only after a Google sign-in by someone in **Psych Tickler's** member list. Code: `js/cloud.js`, the MEMBERS' PAGES part of `js/app.js`, `data/cloud.js`, and `firestore.rules` (one file for all the apps that share the project).
+
+- In `data/sections/*.js`, a block with `"priv": "s12.3"` is the public stand-in; the members' version has the same key in the uploaded pack. **Never write a person's name in this repository.**
+- An admin sends or replaces packs on the Members' pages screen (**Send to the cloud**). Packs are cut into pieces of 900,000 characters.
+- Devices keep the pages in IndexedDB (`mmwghmanual-private`) for offline use. They are erased on sign-out or when the person is removed. They are never in app backups.
 
 ## Build status (8 passes)
 
@@ -50,7 +54,7 @@ Manual content lives in `data/toc.js` (all sections) and `data/sections/*.js`; q
 - What's new page with a "new" badge for entries you have not seen.
 - Backup: export everything the app saves on this device to a file, import it elsewhere, and undo the last import.
 - Accessible by default: skip link, visible focus, reduced-motion support, safe-area padding for notched phones.
-- No build step and no dependencies. Progress and settings are saved in the browser on each device.
+- No build step. The only bundled library is the Firebase SDK, loaded only for members' pages. Progress and settings are saved in the browser on each device.
 
 ## Files to upload
 

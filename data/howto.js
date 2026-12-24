@@ -64,11 +64,12 @@ window.HOWTO = {
       tour: [{ at: '#/forms', target: 'main a[href="#/forms/a03-1"]', title: 'Choose a form', text: 'Fill it in here, then print it or save it as a PDF.' }]
     },
     {
-      id: 'private', title: 'Photos and personal details', summary: 'Why some parts look empty',
+      id: 'private', title: 'Open the members’ pages', summary: 'Names, photos, CVs, calendar and mentors',
       body: [
-        'Photos and personal details of faculty and residents are not published with this app. The program shares them with its members in a locked file, and sends the passphrase separately.',
-        'If you have both, open **Private data** in the menu and follow the steps there. The details stay in your browser and are not included in your backup.',
-        { note: 'Do not forward the file, the passphrase or screenshots of these pages.' }
+        'Anything that names people is for approved members of the department. Everything else in the manual is open to everyone.',
+        { steps: ['Open **Members’ pages** in the menu.', 'Tap **Sign in with Google** and use the same account as in Psych Tickler.', 'Type the Psych Tickler join code, once on each device.', 'Wait for the download to finish. After that the pages work offline, and new versions arrive by themselves.'] },
+        'If you are not in Psych Tickler yet, ask to join there first. One approval opens both apps.',
+        { note: 'Do not share screenshots of these pages. Sign out before you lend or sell your device; that erases them from it.' }
       ]
     }
   ]

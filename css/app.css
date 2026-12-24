@@ -773,3 +773,6 @@ html.focus-mode .site-foot{padding-bottom:calc(24px + env(safe-area-inset-bottom
 .focus-exit:hover,.focus-exit:focus-visible{opacity:1}
 @media (prefers-reduced-motion:reduce){.focus-exit{transition:none}}
 @media print{.focus-exit{display:none!important}}
+
+/* Members' pages (1.23.0) */
+.pv-card h2{margin:0 0 6px}.pv-card p{margin:0 0 14px}.pv-card .backup__status:empty{display:none}.pv-card .backup__status{margin:12px 0 0;color:var(--ink-2);opacity:1}.pv-card .backup__status.is-error{color:var(--ink);font-weight:600}.pv-card .pv-actions+p{margin:12px 0 0}.pv-more{margin-top:14px}.pv-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}

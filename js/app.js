@@ -120,7 +120,7 @@
     { label: 'Quiz', tkey: 'nav.quiz', href: '#/quiz', icon: 'check', group: 'Start', tile: false },
     { label: 'Saved', tkey: 'nav.saved', href: '#/saved', icon: 'mark', group: 'Start', tile: false },
     /* one entry per manual section and the appendices are added by manualNav() below */
-    { label: 'Private data', href: '#/private', icon: 'lock', group: 'App', tile: false },
+    { label: 'Members’ pages', href: '#/private', icon: 'lock', group: 'App', tile: false },
     { label: 'What changed', href: '#/changes', icon: 'info', group: 'App', tile: false },
     { label: 'How to Use', href: '#/how-to-use', icon: 'help', group: 'App', tile: false },
     { label: 'What’s new', tkey: 'nav.whatsNew', href: '#/whats-new', icon: 'news', group: 'App', tile: false, badge: 'news' },
@@ -713,11 +713,11 @@
     Array.prototype.splice.apply(NAV, [at, 0].concat(items));
   })();
 
-  /* ----- Private data file (kept in this browser's IndexedDB, never in the repo, never in backups) -----
+  /* ----- Private packs (kept in this browser's IndexedDB, never in the repo, never in backups). They come from Firebase, see MEMBERS' PAGES; an admin can also add a locked file: -----
      File format: { "kind": "mmwgh-manual-private", "format": 1, "pack": "<id>", "title": "...", "issued": "YYYY-MM-DD",
                     "images": { "<key>": "data:image/jpeg;base64,..." }, "people": { "<id>": { ...fields } } }
      Several files can be imported; each replaces any earlier file with the same "pack" id. */
-  var PRIV = { packs: {}, images: {}, people: {}, calendar: [], assign: null, ready: false };
+  var PRIV = { packs: {}, images: {}, people: {}, calendar: [], assign: null, text: {}, ready: false };
   var PDB = 'mmwghmanual-private', PSTORE = 'packs';
   function pdbOpen(cb) {
     try {
@@ -728,14 +728,16 @@
     } catch (e) { cb(null); }
   }
   function privMerge() {
-    PRIV.images = {}; PRIV.people = {}; PRIV.calendar = []; PRIV.assign = null;
+    PRIV.images = {}; PRIV.people = {}; PRIV.calendar = []; PRIV.assign = null; PRIV.text = {}; var qa = [], qz = [];
     Object.keys(PRIV.packs).sort().forEach(function (k) {
       var p = PRIV.packs[k];
       if (p.calendar && Array.isArray(p.calendar.events)) PRIV.calendar = PRIV.calendar.concat(p.calendar.events.filter(function (e) { return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.title; }));
       if (p.assign && Array.isArray(p.assign.rows)) PRIV.assign = p.assign;
       Object.keys(p.images || {}).forEach(function (i) { PRIV.images[i] = p.images[i]; });
       Object.keys(p.people || {}).forEach(function (i) { PRIV.people[i] = p.people[i]; });
+      if (p.text) { Object.keys(p.text.blocks || {}).forEach(function (i) { PRIV.text[i] = p.text.blocks[i]; }); qa = qa.concat(p.text.qa || []); qz = qz.concat(p.text.quiz || []); }
     });
+    manualRefresh(qa, qz);
   }
   function privLoad(cb) {
     pdbOpen(function (db) {
@@ -805,7 +807,7 @@
         var pack = { pack: p.pack, title: String(p.title || p.pack), issued: String(p.issued || ''), imported: new Date().toISOString(), images: c.images || {}, people: c.people || {}, calendar: c.calendar || null, assign: c.assign || null };
         privPut(pack, function (ok) {
           if (!ok) { say('This browser would not save the file (private browsing or storage full?).', true); return; }
-          privLoad(function () { route({ keepScroll: true }); say('Unlocked and imported “' + pack.title + '”. It stays on this device only.'); });
+          privLoad(function () { route({ keepScroll: true }); pvSay('Unlocked “' + pack.title + '”. Tap Send to the cloud to share it with members.'); });
         });
       }).catch(function (e) {
         say(e && e.message === 'nocrypto' ? 'This browser cannot unlock the file. Open the app from its https:// address and try again.' : 'Wrong passphrase, or the file is damaged. Check the passphrase and try again.', true);
@@ -820,7 +822,7 @@
   /* ----- Block renderer ----- */
   function lockCard(cap, kind) {
     return '<figure class="fig fig--locked"><a class="locked" href="#/private">' + icon('lock', 'locked__ico') +
-      '<span><strong>' + esc(kind || 'Photo') + ' kept private</strong><br>Import the department’s private data file to see it on this device.</span></a>' +
+      '<span><strong>' + esc(kind || 'Photo') + ' kept private</strong><br>Sign in under Members’ pages to see it.</span></a>' +
       (cap ? '<figcaption>' + rich(cap) + '</figcaption>' : '') + '</figure>';
   }
   /* Appendix I: a faculty member's CV pages (private images listed in PRIV.people[id].cv). */
@@ -828,12 +830,16 @@
   /* Scanned pages kept in the private data file (CVs, signed agreements): a printable panel, or a lock line if not imported. */
   function privPages(keys, label, printLabel, cls) {
     var srcs = (keys || []).map(function (k) { return PRIV.images[k]; }).filter(Boolean);
-    if (!srcs.length) return '<a class="person__cvlock" href="#/private">' + icon('lock', 'fig__lock') + esc(label) + ' kept in the private data file</a>';
+    if (!srcs.length) return '<a class="person__cvlock" href="#/private">' + icon('lock', 'fig__lock') + esc(label) + ' · for members, sign in to see it</a>';
     return '<details class="formpages ' + cls + '"><summary>' + esc(label) + ' · ' + srcs.length + (srcs.length === 1 ? ' page ' : ' pages ') + icon('lock', 'fig__lock') + '</summary>' +
       '<p class="formpages__bar"><button type="button" class="btn btn--solid" data-print-form>' + esc(printLabel) + '</button></p>' +
       srcs.map(function (s, i) { return '<img src="' + esc(s) + '" alt="' + esc(label) + ' page ' + (i + 1) + '" decoding="async">'; }).join('') + '</details>';
   }
+  function pub(b) { return b.priv && PRIV.text[b.priv] ? PRIV.text[b.priv] : b; }   // a block that names people: the members' version once it is here
   function renderBlock(b) {
+    b = pub(b);
+    if (b.guest && Object.keys(PRIV.text).length) return '';   // a "sign in" note, not needed any more
+    if (b.priv && b.lock) return '<a class="person__cvlock" href="#/private">' + icon('lock', 'fig__lock') + esc(b.lock) + ': for members, sign in to see it</a>';
     if (b.h) return '<h2 class="sec-h" id="' + subSlug(b.h) + '"><span class="sec-h__num">' + esc(b.h) + '</span> ' + esc(b.t) + '</h2>';
     if (b.h3) return '<h3 class="sec-h3">' + esc(b.h3) + '</h3>';
     if (b.lead) return '<p class="sec-lead">' + rich(b.lead) + '</p>';
@@ -845,7 +851,7 @@
     if (b.pfig) {
       var src = PRIV.images[b.pfig];
       if (!src) return lockCard(b.cap, b.kind);
-      return '<figure class="fig"><img src="' + esc(src) + '" alt="' + esc((b.cap || '').split('.')[0]) + '" decoding="async"><span class="fig__private">' + icon('lock', 'fig__lock') + 'Private · this device only</span>' + (b.cap ? '<figcaption>' + rich(b.cap) + '</figcaption>' : '') + '</figure>';
+      return '<figure class="fig"><img src="' + esc(src) + '" alt="' + esc((b.cap || '').split('.')[0]) + '" decoding="async"><span class="fig__private">' + icon('lock', 'fig__lock') + 'Private · members only</span>' + (b.cap ? '<figcaption>' + rich(b.cap) + '</figcaption>' : '') + '</figure>';
     }
     if (b.table) {
       var tb = b.table;
@@ -883,6 +889,7 @@
     return '';
   }
   function blockText(b) {
+    b = pub(b);
     var out = [];
     ['t', 'p', 'lead', 'note', 'cap', 'h3', 'callout'].forEach(function (k) { if (b[k]) out.push(String(b[k])); });
     if (b.ul) out.push(b.ul.join(' ')); if (b.ol) out.push(b.ol.join(' '));
@@ -894,7 +901,7 @@
   }
 
   /* ----- Search index: one entry per subsection (or per section when it has none) ----- */
-  ALL_SECS.forEach(function (sec) {
+  function indexSections() { ALL_SECS.forEach(function (sec) {
     var data = MAN[sec.id];
     if (!data) { SEARCH_INDEX.push({ title: secLabel(sec) + '. ' + sec.title, text: sec.title, href: '#/s/' + sec.id, kind: isAppendix(sec) ? 'Appendix' : 'Section' }); return; }
     var cur = { title: secLabel(sec) + '. ' + sec.title, href: '#/s/' + sec.id, text: [] }, list = [cur];
@@ -904,10 +911,26 @@
     });
     list.forEach(function (e) {
       if (e === list[0] && !e.text.length && list.length > 1) e.text = [sec.title];
-      SEARCH_INDEX.push({ title: e.title, text: e.text.join(' '), href: e.href, kind: isAppendix(sec) ? 'Appendix' : 'Section ' + sec.num });
+      SEARCH_INDEX.push({ title: e.title, text: e.text.join(' '), href: e.href, kind: isAppendix(sec) ? 'Appendix' : 'Section ' + sec.num, man: true });
     });
-  });
-  SEARCH_INDEX.push({ title: 'Private data', text: 'Import the private data file: photos, ages, personal details, curriculum vitae. Stays on this device.', href: '#/private', kind: 'App' });
+  }); }
+  indexSections();
+  /* Members' text arrived or left: put the named answers and questions in their places, and rebuild the search entries. */
+  var QA0 = (window.MANUAL_QA || []).slice(), QZ0 = (window.MANUAL_QUIZ || []).slice();
+  function manualRefresh(qa, qz) {
+    function fill(dst, base, extra, ok) {
+      var all = base.concat(extra).filter(ok), ord = {}; ALL_SECS.forEach(function (x, i) { ord[x.id] = i; });
+      if (extra.length) all.sort(function (a, b) { return (ord[a.sec] - ord[b.sec]) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+      dst.length = 0; Array.prototype.push.apply(dst, all);
+    }
+    function okA(x) { return x && x.id && secById(x.sec); }
+    function okQ(x) { return okA(x) && x.options && x.options.length > 1; }
+    fill(QA, QA0, qa, okA); fill(QUIZ, QZ0, qz, okQ); window.MANUAL_QA = QA; window.MANUAL_QUIZ = QUIZ;
+    Object.keys(QA_BY_ID).forEach(function (k) { delete QA_BY_ID[k]; }); QA.forEach(function (x) { QA_BY_ID[x.id] = x; });
+    for (var i = SEARCH_INDEX.length - 1; i >= 0; i--) if (SEARCH_INDEX[i].man) SEARCH_INDEX.splice(i, 1);
+    indexSections(); indexAnswers();
+  }
+  SEARCH_INDEX.push({ title: 'Members’ pages', text: 'Sign in with Google: private data, names, photos, ages, personal details, curriculum vitae, signed agreements, calendar, mentors.', href: '#/private', kind: 'App' });
 
   /* ----- Views ----- */
   function lastRead() { var l = store.get('lastRead', null); return l && secById(l.id) ? l : null; }
@@ -981,36 +1004,175 @@
     var up = sub.replace(/[.-][^.-]*$/, ''); return up && up !== sub ? partEl(up) : null;
   }
 
-  TITLES['private'] = 'Private data';
+  /* ===================== MEMBERS' PAGES (Firebase, 1.23.0) =====================
+     Names, photos, CVs, signed pages, calendar and mentors come from Firebase after a Google sign-in. The member list is Psych Tickler's.
+     Downloaded packs are kept in IndexedDB (marked cloud: true) so the manual still works offline; they are erased on sign-out or removal.
+     Store: cloud {code, name, state: 'member' | 'pending' | 'none' | 'removed', admin, last, err}. Never part of a backup. */
+  var CCFG = window.CLOUD_CONFIG || {}, PART = 900000, CHECK_EVERY = 10 * 60 * 1000, CLOUD_KEYS = ['cloud'];
+  var cloudApi = null, cloudLoading = null, cloudLoadErr = '', cloudBusy = null, cloudNote = '', cloudStarted = false;
+  function cst() { var c = store.get('cloud', null); return c && typeof c === 'object' ? c : {}; }
+  function cset(o) { var c = cst(); Object.keys(o).forEach(function (k) { c[k] = o[k]; }); store.set('cloud', c); return c; }
+  function isMember() { var c = cst(); return c.state === 'member' && !!c.code; }
+  function normCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); }
+  function ptCode() {   // Psych Tickler in the same browser already knows the join code
+    try { var c = JSON.parse(localStorage.getItem('pt:v1:cloud') || 'null'); return c && c.state === 'member' ? normCode(c.code) : ''; } catch (e) { return ''; }
+  }
+  function loadScript(src) { return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = function () { sc.remove(); rej({ code: 'network-load' }); }; document.head.appendChild(sc); }); }
+  function cloud() {
+    if (cloudApi) return Promise.resolve(cloudApi);
+    if (!cloudLoading) cloudLoading = (window.MM_CLOUD ? Promise.resolve() : loadScript('js/vendor/firebase.js').then(function () { return loadScript('js/cloud.js'); }))
+      .then(function () { var api = window.MM_CLOUD(CCFG); return api.ready().then(function () { cloudApi = api; cloudLoadErr = ''; return api; }); })
+      .catch(function (e) { cloudLoading = null; cloudLoadErr = cloudErr(e); throw e; });
+    return cloudLoading;
+  }
+  function cloudErr(e) {
+    var c = String((e && (e.code || e.message)) || '');
+    if (/permission/i.test(c)) return 'The cloud refused that. You may not be approved yet, or the security rules have not been published.';
+    if (/signed-out/.test(c)) return 'Please sign in again to get updates.';
+    if (/popup-closed|cancelled-popup|user-cancelled/i.test(c)) return 'The sign-in window was closed before it finished.';
+    if (/part-missing|damaged/.test(c)) return 'The download was incomplete. Try again in a minute.';
+    if (/storage/.test(c)) return 'This browser would not save the pages (private browsing, or storage is full).';
+    if (/network|unavailable|offline|fetch|load/i.test(c)) return 'No connection to the cloud. Pages already on this device still work.';
+    return 'Something went wrong (' + c.slice(0, 80) + '). Try again.';
+  }
+  function pvSay(m, err) { cloudNote = m; var st = document.getElementById('pv-status'); if (st) { st.textContent = m; st.classList.toggle('is-error', !!err); } }
+  function putP(p) { return new Promise(function (res, rej) { privPut(p, function (ok) { if (ok) res(); else rej({ code: 'storage' }); }); }); }
+  function delP(id) { return new Promise(function (res) { privDel(id, res); }); }
+  function reloadP() { return new Promise(function (res) { privLoad(res); }); }
+  function cloudPacks() { return Object.keys(PRIV.packs).map(function (k) { return PRIV.packs[k]; }).filter(function (p) { return p.cloud; }); }
+  function forgetPages(state) { return Promise.all(cloudPacks().map(function (p) { return delP(p.pack); })).then(reloadP).then(function () { if (state) store.set('cloud', { state: state }); else store.del('cloud'); }); }
+  function redraw() { var k = parts()[0] || 'home'; if (!/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '') && k !== 'forms' && (k !== 'quiz' || !parts()[1])) route({ keepScroll: true }); }
+
+  function fetchPack(api, code, m) {
+    var out = [], next = 0, got = 0;
+    function one() { var i = next++; if (i >= m.n) return Promise.resolve(); return api.part(code, m.rid + '-' + i).then(function (d) { out[i] = d; got++; pvSay('Getting “' + m.title + '”: ' + Math.round(got / m.n * 100) + '%'); return one(); }); }
+    return Promise.all([one(), one(), one()]).then(function () {
+      var s = out.join(''), c; if (s.length !== m.len) throw { code: 'damaged' };
+      try { c = JSON.parse(s); } catch (e) { throw { code: 'damaged' }; }
+      if (!validContent(c)) throw { code: 'damaged' };
+      return putP({ pack: m.pack, title: m.title, issued: m.issued, imported: new Date().toISOString(), cloud: true, rid: m.rid, images: c.images || {}, people: c.people || {}, calendar: c.calendar || null, assign: c.assign || null, text: c.text || null });
+    });
+  }
+  function cloudCheck(force) {   // membership, then anything new
+    var c = cst();
+    if (!isMember() && c.state !== 'pending') return Promise.resolve(false);
+    if (cloudBusy) return cloudBusy;
+    if (!force && c.last && Date.now() - Date.parse(c.last) < CHECK_EVERY) return Promise.resolve(false);
+    cloudBusy = cloud().then(function (api) {
+      if (!api.user()) throw { code: 'signed-out' };
+      return api.status(c.code).then(function (s) {
+        if (s.state === 'none' && api.user().owner) s = { state: 'member', admin: true };
+        if (s.state !== 'member') { if (s.state === 'pending') { cset({ state: 'pending' }); return false; } return forgetPages('removed').then(function () { return true; }); }
+        cset({ state: 'member', admin: s.admin || api.user().owner });
+        return api.index(c.code).then(function (ix) {
+          var want = (ix && ix.packs) || [], have = PRIV.packs, todo = want.filter(function (m) { return !have[m.pack] || have[m.pack].rid !== m.rid; });
+          var gone = cloudPacks().filter(function (p) { return !want.some(function (m) { return m.pack === p.pack; }); });
+          return todo.reduce(function (pr, m) { return pr.then(function () { return fetchPack(api, c.code, m); }); }, Promise.resolve())
+            .then(function () { return Promise.all(gone.map(function (p) { return delP(p.pack); })); })
+            .then(function () { return todo.length || gone.length ? reloadP().then(function () { return true; }) : false; });
+        });
+      });
+    }).then(function (ch) { if (isMember()) { cset({ last: new Date().toISOString(), err: '' }); cloudNote = ch ? 'Everything is on this device now. It also works offline.' : ''; } return ch; },
+      function (e) { cset({ err: cloudErr(e) }); cloudNote = ''; return reloadP().then(function () { return false; }); })
+      .then(function (ch) { cloudBusy = null; if (ch || parts()[0] === 'private') redraw(); return ch; });
+    return cloudBusy;
+  }
+  function cloudStart() {
+    if (cloudStarted) return; cloudStarted = true;
+    var c = cst(); if (isMember() || c.state === 'pending') setTimeout(function () { cloudCheck(c.state === 'pending'); }, 600);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') cloudCheck(); });
+
+  /* Admin: send everything private that is on this device, plus the named pages, in one go. */
+  function asciiJSON(o) { return JSON.stringify(o).replace(/[\u007f-\uffff]/g, function (ch) { return '\\u' + ('0000' + ch.charCodeAt(0).toString(16)).slice(-4); }); }   // one byte per character, so a cut never lands inside one
+  function newRid() { var a = new Uint32Array(3); window.crypto.getRandomValues(a); return 'p' + a[0].toString(36) + a[1].toString(36) + a[2].toString(36); }
+  function toSend() { return Object.keys(PRIV.packs).map(function (k) { return PRIV.packs[k]; }).filter(function (p) { return !p.cloud; }); }
+  function namedPack() {   // data/named.json is in the repository only until the first upload
+    return window.fetch('data/named.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
+      .then(function (t0) { return t0 && t0.blocks ? { pack: 'named-pages', title: 'Named pages', issued: todayISO(), images: {}, people: {}, text: t0 } : null; });
+  }
+  function sendPacks(api, code, packs) {
+    var made = [], old = [];
+    return api.index(code).then(function (ix) {
+      var list = ((ix && ix.packs) || []).slice(), rev = ix ? ix.rev : 0;
+      return packs.reduce(function (pr, p) {
+        return pr.then(function () {
+          var body = asciiJSON({ images: p.images || {}, people: p.people || {}, calendar: p.calendar || null, assign: p.assign || null, text: p.text || null }), rid = newRid(), n = Math.ceil(body.length / PART), i = 0;
+          function step() {
+            if (i >= n) return Promise.resolve();
+            pvSay('Sending “' + p.title + '”: ' + Math.round(i / n * 100) + '%. Keep this page open.');
+            var id = rid + '-' + i; made.push(id);
+            return api.putPart(code, id, body.slice(i * PART, (i + 1) * PART)).then(function () { i++; return step(); });
+          }
+          return step().then(function () {
+            list.filter(function (m) { return m.pack === p.pack; }).forEach(function (m) { for (var k = 0; k < m.n; k++) old.push(m.rid + '-' + k); });
+            list = list.filter(function (m) { return m.pack !== p.pack; }).concat({ pack: p.pack, title: p.title, issued: p.issued || '', rid: rid, n: n, len: body.length, images: Object.keys(p.images || {}).length, people: Object.keys(p.people || {}).length });
+          });
+        });
+      }, Promise.resolve()).then(function () { return api.setIndex(code, rev + 1, list); });
+    }).then(function () { return Promise.all(old.map(function (id) { return api.delPart(code, id).catch(function () {}); })); },
+      function (e) { return Promise.all(made.map(function (id) { return api.delPart(code, id).catch(function () {}); })).then(function () { throw e; }); });
+  }
+
+  TITLES['private'] = 'Members’ pages';
   VIEWS['private'] = function () {
-    var c = privCounts(), packs = Object.keys(PRIV.packs).map(function (k) { return PRIV.packs[k]; });
-    return '<div class="wrap page"><header class="page__head"><h1>Private data</h1><p>Photos and personal details of faculty and residents are not published with this app.</p></header>' +
-      '<div class="callout"><p class="callout__title">How it works</p>The program shares a locked private data file (a <strong>.json</strong> file) with its members, and the passphrase separately. Type the passphrase, choose the file, and the app fills in the photographs and personal details. The unlocked details are kept only in this browser on this device. They are not uploaded anywhere and are not included in app backups.</div>' +
-      '<div class="card pv-card"><p class="pv-sum">' + (c.packs ? '<strong>On this device:</strong> ' + c.packs + (c.packs === 1 ? ' file' : ' files') + ' · ' + c.images + (c.images === 1 ? ' photo' : ' photos') + (c.people ? ' · ' + c.people + (c.people === 1 ? ' person' : ' people') : '') : 'No private data on this device yet.') + '</p>' +
-        '<label class="pv-pass" for="pv-pass"><span>Passphrase</span><input type="password" id="pv-pass" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="From the program, sent separately"></label>' +
-        '<div class="pv-actions"><input type="file" id="pv-file" class="sr-only" accept=".json,application/json"><label class="btn btn--solid" for="pv-file">Choose file and unlock</label>' +
-        (c.packs ? '<button type="button" class="btn" id="pv-clear">Remove all private data</button>' : '') + '</div>' +
-        '<p class="backup__status" id="pv-status" role="status" aria-live="polite"></p></div>' +
-      (packs.length ? '<h2>Imported files</h2>' + packs.map(function (p) {
-        return '<div class="row pv-row"><span class="row__num">' + icon('lock', 'nav-ico') + '</span><span><h3>' + esc(p.title) + '</h3><p>' + (p.issued ? 'Issued ' + esc(fmtDate(p.issued)) + ' · ' : '') + Object.keys(p.images || {}).length + ' photos' + (Object.keys(p.people || {}).length ? ' · ' + Object.keys(p.people).length + ' people' : '') + '</p></span>' +
-          '<button type="button" class="link-btn" data-pv-del="' + esc(p.pack) + '">Remove</button></div>';
-      }).join('') : '') +
-      '<h2>Please keep it private</h2><ul class="prose"><li>Do not post the file or the passphrase publicly or forward them outside the program. Never send the passphrase in the same message as the file.</li><li>Anyone who can open this app on your device can see the imported details. Remove them before lending or selling the device.</li><li>When the department sends an updated file, import it again; it replaces the older one.</li></ul></div>';
+    var c = cst(), n = privCounts(), u = cloudApi ? cloudApi.user() : null, st = '<p class="backup__status" id="pv-status" role="status" aria-live="polite">' + esc(cloudNote) + '</p>';
+    var head = '<div class="wrap page"><header class="page__head"><h1>Members’ pages</h1><p>Names, photos, faculty CVs, signed agreements, the program calendar and the mentor list. Only approved members of the department can open them.</p></header>';
+    var tail = '<h2>Please keep it private</h2><ul class="prose"><li>Do not share screenshots or printed copies outside the program.</li><li>Anyone who can open this app on your device can see these pages. Sign out before you lend or sell the device.</li><li>If you leave the department, the pages are erased the next time you open the app online.</li></ul></div>';
+    function btn(id, label, solid) { return '<button type="button" class="btn' + (solid ? ' btn--solid' : '') + '" id="' + id + '">' + esc(label) + '</button>'; }
+    function card(h, p, more) { return '<div class="card pv-card"><h2>' + esc(h) + '</h2><p>' + esc(p) + '</p>' + (more || '') + st + '</div>'; }
+    if (!cloudApi) return head + (cloudLoadErr ? card('No connection', cloudLoadErr, '<div class="pv-actions">' + btn('pv-retry', 'Try again', true) + '</div>') : '<div class="card pv-card"><p class="muted">Connecting…</p></div>') + (n.packs ? '<p class="muted">Pages already on this device still work.</p>' : '') + tail;
+    if (!u) return head + card('Sign in', c.state === 'member' ? 'Please sign in again to get updates. Pages already on this device still work.' : 'Use the Google account you use in Psych Tickler. The app never sees your password.', '<div class="pv-actions">' + btn('pv-in', 'Sign in with Google', true) + '</div>') + tail;
+    var who = '<p class="muted">Signed in as ' + esc(u.email) + '. <button type="button" class="link-btn" id="pv-out">Sign out</button></p>';
+    var join = ' <a href="' + esc(CCFG.tickler || '#') + '" target="_blank" rel="noopener">Open Psych Tickler</a>';
+    if (c.state === 'pending') return head + who + card('Waiting for approval', 'Your request in Psych Tickler has not been approved yet. These pages open by themselves once it is.', '<div class="pv-actions">' + btn('pv-check', 'Check again', true) + '</div>') + tail;
+    if (!isMember()) return head + who + (c.state === 'removed' ? '<div class="callout">This account is no longer a member of the department, so the members’ pages were removed from this device.</div>' : '') +
+      '<form class="card pv-card" id="pv-join"><h2>Enter the join code</h2><p>It is the same code as in Psych Tickler. You type it only once on this device.</p><label class="pv-pass"><span>Join code</span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="ABCD-2345" value="' + esc(ptCode()) + '"></label>' +
+        '<div class="pv-actions"><button type="submit" class="btn btn--solid">Open the members’ pages</button></div>' + st + (c.state === 'none' ? '<p>You are not in the department’s member list yet. Ask to join in Psych Tickler first, then come back here.' + join + '</p>' : '') + '</form>' + tail;
+    var send = toSend();
+    return head + who + '<div class="card pv-card"><h2>' + (n.packs ? 'The members’ pages are open' : 'You’re in') + '</h2><p>' + (n.packs ? n.images + (n.images === 1 ? ' photo or page' : ' photos and pages') + ' on this device. New versions arrive by themselves, and everything works offline.' : 'Nothing has been added yet. The pages appear here once the admin sends them.') + '</p>' +
+        '<div class="pv-actions">' + btn('pv-check', 'Check for updates', true) + '</div>' + (c.err ? '<p class="backup__status is-error">' + esc(c.err) + '</p>' : '') + st + '</div>' +
+      (c.admin ? '<div class="card pv-card" id="pv-admin"><h2>Admin: send pages to everyone</h2>' +
+        (send.length ? '<p>Ready on this device: ' + send.map(function (p) { return '<strong>' + esc(p.title) + '</strong>'; }).join(', ') + '.</p><div class="pv-actions">' + btn('pv-send', 'Send to the cloud', true) + '</div>' : '<p>Everything on this device came from the cloud. ' + (n.packs ? '' : 'To send the photos and CVs, open this page on the device where you first imported them, or add the file below.') + '</p>') +
+        '<details class="pv-more"><summary>Add or replace a private data file</summary><p class="muted">Only for the admin, when the department issues a new file.</p><label class="pv-pass" for="pv-pass"><span>Passphrase of the file</span><input type="password" id="pv-pass" autocomplete="off" autocapitalize="none" spellcheck="false"></label>' +
+        '<div class="pv-actions"><input type="file" id="pv-file" class="sr-only" accept=".json,application/json"><label class="btn" for="pv-file">Choose file</label></div></details></div>' : '') + tail;
   };
   AFTER['private'] = function () {
-    var fi = document.getElementById('pv-file'), cl = document.getElementById('pv-clear');
-    if (fi) fi.addEventListener('change', function () { privImport(fi.files && fi.files[0]); fi.value = ''; });
-    if (cl) cl.addEventListener('click', function () {
-      if (!window.confirm('Remove all private photos and details from this device? You can import the file again later.')) return;
-      privDel(null, function () { privLoad(function () { route({ keepScroll: true }); }); });
+    function on(id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', function () { fn(el); }); }
+    function again() { if (parts()[0] === 'private') route({ keepScroll: true }); }
+    function fail(b) { return function (e) { if (b) b.disabled = false; pvSay(cloudErr(e), true); }; }
+    if (!cloudApi) { if (!cloudLoadErr) cloud().then(again, again); on('pv-retry', function () { cloudLoadErr = ''; again(); }); return; }
+    var api = cloudApi, u = api.user(), jf = document.getElementById('pv-join');
+    function open(code, b) {
+      b.disabled = true; pvSay('Checking…');
+      return api.space(code).then(function (sp) {
+        if (!sp) { b.disabled = false; pvSay('No department has that code. Check it with the admin.', true); return; }
+        return api.status(code).then(function (s) {
+          if (s.state === 'none' && u.owner) s = { state: 'member', admin: true };
+          store.set('cloud', { code: s.state === 'none' ? '' : code, name: sp.name, state: s.state, admin: !!s.admin || u.owner }); cloudNote = '';
+          if (s.state === 'member') { cloudNote = 'Opening…'; cloudCheck(true); } again();
+        });
+      }).catch(fail(b));
+    }
+    on('pv-in', function (b) {
+      b.disabled = true; pvSay('Opening Google sign-in…');
+      api.signIn().then(function () { cloudNote = ''; again(); if (cst().code) return cloudCheck(true); var f = document.getElementById('pv-join'), k = ptCode(); if (f && k) { u = api.user(); open(k, f.querySelector('button')); } }).catch(fail(b));
     });
-    var dels = main.querySelectorAll('[data-pv-del]');
-    for (var i = 0; i < dels.length; i++) dels[i].addEventListener('click', function () {
-      var id = this.getAttribute('data-pv-del');
-      if (!window.confirm('Remove this private data file from this device?')) return;
-      privDel(id, function () { privLoad(function () { route({ keepScroll: true }); }); });
+    on('pv-out', function (b) { if (!window.confirm('Sign out? The members’ pages are erased from this device. In this browser, it also signs you out of Psych Tickler, Batch Tickler and DutySched.')) return; b.disabled = true; api.signOut().then(function () { return forgetPages(''); }).then(function () { cloudNote = ''; again(); }).catch(fail(b)); });
+    on('pv-check', function (b) { b.disabled = true; pvSay('Checking…'); cloudCheck(true).then(function (ch) { if (!ch && !cst().err) { cloudNote = cst().state === 'pending' ? 'Not approved yet. Try again later.' : 'You have the latest version.'; again(); } }); });
+    if (jf) jf.addEventListener('submit', function (e) { e.preventDefault(); var code = normCode(jf.code.value); if (code.length < 6) { pvSay('That code looks too short. Check it and try again.', true); return; } open(code, jf.querySelector('button')); });
+    on('pv-send', function (b) {
+      if (!window.confirm('Send these pages to the cloud? Every member of the department can then open them, including the CVs and signed agreements.')) return;
+      b.disabled = true;
+      namedPack().then(function (np) { return sendPacks(api, cst().code, toSend().concat(np ? [np] : [])); })
+        .then(function () { return cloudCheck(true); }).then(function () { if (!cst().err) { cloudNote = 'Sent. Every member gets these pages the next time they open the app.'; again(); } }).catch(fail(b));
     });
+    var fi = document.getElementById('pv-file'); if (fi) fi.addEventListener('change', function () { privImport(fi.files && fi.files[0]); fi.value = ''; });
   };
+  function cloudStrip() {   // Home, until the members' pages are on this device
+    var c = cst(); if (privCounts().packs && !(isMember() && c.err)) return '';
+    return '<a class="card news-strip" href="#/private">' + icon('lock', 'nav-ico') + '<strong>Members’ pages</strong><span class="muted">' + esc(c.state === 'pending' ? 'Waiting for approval in Psych Tickler.' : c.err || 'Sign in with Google to see names, photos, the calendar and mentors.') + '</span></a>';
+  }
 
   VIEWS.home = function () {
     var lr = lastRead(), lrSec = lr && secById(lr.id), first = TOC.sections[0], sec = lrSec || first;
@@ -1025,7 +1187,7 @@
         '</div>' +
         '<h2 class="home2__sub">Sections</h2><div class="toc">' + TOC.sections.map(secRow).join('') + '<a class="row toc-row" href="#/appendices"><span class="row__num">14</span><span><h3>Appendices</h3><p>' + TOC.appendices.length + ' appendices</p></span></a></div>' +
         '<p class="muted home__progress">' + ready + ' of ' + ALL_SECS.length + ' parts added so far.</p>' +
-        (privCounts().packs ? '' : '<a class="card news-strip" href="#/private">' + icon('lock', 'nav-ico') + '<strong>Private data</strong><span class="muted">Import the department’s file to see photos and personal details.</span></a>') +
+        cloudStrip() +
         homeNews() +
       '</div>';
   };
@@ -1103,7 +1265,8 @@
   }
 
   /* ----- Search: quick answers are searchable too ----- */
-  QA.forEach(function (x) { SEARCH_INDEX.push({ title: x.q, text: String(x.a).replace(/\*\*/g, '') + ' ' + (x.tags || []).join(' ') + ' ' + (x.topic || ''), href: '#/answers/' + x.id, kind: 'Quick answer' }); });
+  function indexAnswers() { QA.forEach(function (x) { SEARCH_INDEX.push({ title: x.q, text: String(x.a).replace(/\*\*/g, '') + ' ' + (x.tags || []).join(' ') + ' ' + (x.topic || ''), href: '#/answers/' + x.id, kind: 'Quick answer', man: true }); }); }
+  indexAnswers();
   SEARCH_INDEX.push({ title: 'Quiz', text: 'Quiz yourself on the manual: orientation basics, by section, review missed questions.', href: '#/quiz', kind: 'App' });
   SEARCH_INDEX.push({ title: 'Saved', text: 'Bookmarks and notes.', href: '#/saved', kind: 'App' });
 
@@ -1326,7 +1489,7 @@
   if (TRK) {
     ICONS.track = '<path d="M9 5h11M9 12h11M9 19h11"/><path d="M3.5 5l1.5 1.5L7.5 4M3.5 12l1.5 1.5L7.5 11M3.5 19l1.5 1.5L7.5 18"/>';
     for (var ni = 0; ni < NAV.length; ni++) if (NAV[ni].href === '#/saved') { NAV.splice(ni + 1, 0, { label: 'My residency', href: '#/track', icon: 'track', group: 'Start', tile: false }, { label: 'Calendar', href: '#/track/calendar', icon: 'cal', group: 'Start', tile: false }); break; }
-    SEARCH_INDEX.push({ title: 'Calendar: Grand Rounds schedule', text: 'Grand Rounds schedule, graduation, oral examination dates. Supervisors and mentors list. Private data file.', href: '#/track/calendar', kind: 'App' });
+    SEARCH_INDEX.push({ title: 'Calendar: Grand Rounds schedule', text: 'Grand Rounds schedule, graduation, oral examination dates. Supervisors and mentors list. Members’ pages.', href: '#/track/calendar', kind: 'App' });
     SEARCH_INDEX.push({ title: 'My residency', text: 'Checklist of rotations, courses, evaluations, exams, graduation requirements by year level. Research tracker: proposal, technical review, ethics, data gathering, case report. Portfolio: case log, supervision, journal club, presentations, mentoring.', href: '#/track', kind: 'App' });
   }
   function ticks() { var x = store.get('track', {}); return x && typeof x === 'object' ? x : {}; }
@@ -1413,7 +1576,7 @@
     return '<label class="trk-me">I am <select id="trk-me"><option value="">— choose your name —</option>' + names.map(function (n) { return '<option' + (n === me() ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>';
   }
   function privLocked(what) {
-    return '<div class="card trk-lock">' + icon('lock', 'fig__lock') + '<div><h2>' + esc(what) + ' is in the private data file</h2><p>The schedule and assignments name residents, so they are not published in the app. Import the department’s locked private data file (with the passphrase) to see them on this device.</p><p><a class="btn btn--solid" href="#/private">Private data</a></p></div></div>';
+    return '<div class="card trk-lock">' + icon('lock', 'fig__lock') + '<div><h2>' + esc(what) + ' is for members</h2><p>It names residents, so it is not published. Sign in with Google to see it here.</p><p><a class="btn btn--solid" href="#/private">Open Members’ pages</a></p></div></div>';
   }
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function fmtDay(iso, opts) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(locale(), opts || { weekday: 'short', month: 'short', day: 'numeric' }); }
@@ -1436,7 +1599,7 @@
         }).join('') + '</ul>';
       }).join('') : '<div class="empty"><h2>No upcoming events</h2></div>') +
       '<p class="cal-actions"><button type="button" class="btn" id="cal-all">Add all upcoming to my calendar</button> <a class="link-btn" href="#/track/calendar' + (showPast ? '' : '/past') + '">' + (showPast ? 'Hide past events' : 'Show past events') + '</a></p>' +
-      '<p class="muted cal-src">From the department’s schedule in the private data file (' + esc(String((PRIV.packs && Object.keys(PRIV.packs).map(function (k) { return PRIV.packs[k].issued; }).filter(Boolean)[0]) || '')) + '). Dates can change, so check announcements from the Training Office.</p>';
+      '<p class="muted cal-src">From the department’s schedule (issued ' + esc(String((PRIV.packs && Object.keys(PRIV.packs).map(function (k) { return PRIV.packs[k].issued; }).filter(Boolean)[0]) || '')) + '). Dates can change, so check announcements from the Training Office.</p>';
   }
   function daysTo(iso) {
     var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), n = new Date(); n.setHours(0, 0, 0, 0);
@@ -1454,7 +1617,7 @@
         return '<h2>' + ['', 'First years', 'Second years', 'Third years'][y] + '</h2><div class="mnt-list">' + rs.map(function (r) {
           return '<div class="card mnt' + (r.res === mine ? ' is-me' : '') + '"><h3>' + esc(r.res) + '</h3><p><span class="muted">Supervisors</span> ' + esc(r.sup1) + ' · ' + esc(r.sup2) + '<br><span class="muted">Mentor</span> ' + esc(r.mentor) + '</p></div>';
         }).join('') + '</div>';
-      }).join('') + '<p class="muted cal-src">From the department’s supervision and mentoring list in the private data file.</p>';
+      }).join('') + '<p class="muted cal-src">From the department’s supervision and mentoring list.</p>';
   }
   function icsFor(list) {
     function d(iso) { return iso.replace(/-/g, ''); }
@@ -2057,7 +2220,7 @@
   }
 
   /* Load private data, then re-render the current screen so private photos appear. */
-  privLoad(function () { if (privCounts().packs) route({ keepScroll: true }); });
+  privLoad(function () { if (privCounts().packs) route({ keepScroll: true }); cloudStart(); });
 
 
   /* ===== Study-app features (flashcards, quiz, spaced repetition) are intentionally NOT included.
@@ -2158,16 +2321,16 @@
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (k && k.indexOf(PREFIX) === 0) data[k.slice(PREFIX.length)] = localStorage.getItem(k);
+        if (k && k.indexOf(PREFIX) === 0 && CLOUD_KEYS.indexOf(k.slice(PREFIX.length)) < 0) data[k.slice(PREFIX.length)] = localStorage.getItem(k);
       }
     } catch (e) {}
     return data;
   }
   function bkReplace(data) {
     var keys = [];
-    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PREFIX) === 0) keys.push(k); }
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PREFIX) === 0 && CLOUD_KEYS.indexOf(k.slice(PREFIX.length)) < 0) keys.push(k); }
     keys.forEach(function (k) { localStorage.removeItem(k); });
-    Object.keys(data).forEach(function (k) { localStorage.setItem(PREFIX + k, data[k]); });
+    Object.keys(data).forEach(function (k) { if (CLOUD_KEYS.indexOf(k) < 0) localStorage.setItem(PREFIX + k, data[k]); });
   }
   function bkSummary(data) {
     var n = Object.keys(data || {}).filter(function (k) { return k !== 'lastBackup'; }).length;

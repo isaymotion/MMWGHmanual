@@ -1,5 +1,5 @@
 /* "What changed": where this app differs from the printed MMWGH PPMH-RTP Manual 2026 (Version 4).
-   Public facts only: no resident names, no schedule details, nothing from the private data file.
+   Public facts only: no resident names, no schedule details, nothing from the members’ pages.
    Groups: updated (content brought up to date), fixed (spelling slips corrected),
    asPrinted (kept exactly as printed while the program checks them). Each item: {where, href, text}. */
 window.MANUAL_CHANGES = {
@@ -7,7 +7,7 @@ window.MANUAL_CHANGES = {
   intro: 'The app follows the printed manual (Version 4, effective August 31, 2026) word for word, with three kinds of exceptions. They are listed here so you know when the app and the printed copy will not match.',
   updated: [
     { where: 'Section 12', href: '#/s/s12', text: 'The resident roster is updated to January 2027. Every resident has moved up one year level, the new Chief Resident is shown, the 2026 graduates are listed under Graduates, and the five first year residents of 2027 are added.' },
-    { where: 'Section 4', href: '#/s/s04', text: 'The residents in the organizational chart are updated to January 2027. The chart pages printed in the manual (residents as of July 15, 2026) are still shown as printed, with photographs, once the private data file is imported.' },
+    { where: 'Section 4', href: '#/s/s04', text: 'The residents in the organizational chart are updated to January 2027. The chart pages printed in the manual (residents as of July 15, 2026) are still shown as printed, with photographs, once you sign in under Members’ pages.' },
     { where: 'Section 2', href: '#/s/s02', text: 'Figure 11 is the June 2026 resident photograph, as printed. Its caption keeps the Chief Resident at that time; Section 12 has the current roster.' }
   ],
   fixed: [
