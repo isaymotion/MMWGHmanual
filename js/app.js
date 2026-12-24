@@ -1092,7 +1092,7 @@
       .then(function (t0) { return t0 && t0.blocks ? { pack: 'named-pages', title: 'Named pages', issued: todayISO(), images: {}, people: {}, text: t0 } : null; });
   }
   function sendPacks(api, code, packs) {
-    var made = [], old = [];
+    var made = [], old = [], listed = false;
     return api.index(code).then(function (ix) {
       var list = ((ix && ix.packs) || []).slice(), rev = ix ? ix.rev : 0;
       return packs.reduce(function (pr, p) {
@@ -1109,9 +1109,11 @@
             list = list.filter(function (m) { return m.pack !== p.pack; }).concat({ pack: p.pack, title: p.title, issued: p.issued || '', rid: rid, n: n, len: body.length, images: Object.keys(p.images || {}).length, people: Object.keys(p.people || {}).length });
           });
         });
-      }, Promise.resolve()).then(function () { return api.setIndex(code, rev + 1, list); });
+      }, Promise.resolve()).then(function () { listed = true; return api.setIndex(code, rev + 1, list); });
     }).then(function () { return Promise.all(old.map(function (id) { return api.delPart(code, id).catch(function () {}); })); },
-      function (e) { return Promise.all(made.map(function (id) { return api.delPart(code, id).catch(function () {}); })).then(function () { throw e; }); });
+      function (e) {
+        if (listed && /timeout/.test(String(e && e.code || ''))) throw e;   // the list may still arrive, so its pieces must stay
+        return Promise.all(made.map(function (id) { return api.delPart(code, id).catch(function () {}); })).then(function () { throw e; }); });
   }
 
   TITLES['private'] = 'Members’ pages';
